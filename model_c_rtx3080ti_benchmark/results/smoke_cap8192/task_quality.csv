@@ -1,0 +1,43 @@
+model,task,language,think,subgroup,language_label,metric,n,mean,ci_lo,ci_hi,n_requests,n_timeout,n_error,parse_fail_rate,json_valid_rate,mean_eval_count,mean_prompt_eval_count,mean_energy_j,mean_e2e_s,note,wer_mean,precision_defect,recall_defect
+gemma4_e4b,t1,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,37.0,231.5,229.353,2.65362,pilot/indicative,NA,NA,NA
+gemma4_e4b,t1,bn_latn,False,all,romanized Bangla (transliterated),accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,56.5,314.5,211.6765,2.99089,pilot/indicative,NA,NA,NA
+gemma4_e4b,t1,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,45.0,223.5,232.798,2.5854850000000003,pilot/indicative,NA,NA,NA
+gemma4_e4b,t2,bn,False,all,Bangla,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,2.0,93.0,135.138,2.35876,pilot/indicative,NA,NA,NA
+gemma4_e4b,t2,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,2.0,82.5,96.195,2.34663,pilot/indicative,NA,NA,NA
+gemma4_e4b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,68.0,860.0,326.726,2.7718,pilot/indicative,NA,NA,NA
+gemma4_e4b,t3,bn,False,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,60.5,627.5,273.991,2.86175,pilot/indicative,NA,NA,NA
+gemma4_e4b,t3,en,False,multi_passage_~1200tok,English,rougeL_en,1,0.218182,NA,NA,1,0,0,0.0,NA,69.0,1276.0,341.555,2.90876,pilot/indicative,NA,NA,NA
+gemma4_e4b,t3,en,False,single,English,rougeL_en,2,0.188811,0.121212,0.25641,2,0,0,0.0,NA,53.5,713.5,253.15949999999998,2.71195,pilot/indicative,NA,NA,NA
+gemma4_e4b,t4,bn,False,line,Bangla,cer_grapheme,1,0.047619,NA,NA,1,0,0,0.0,NA,19.0,105.0,572.043,12.008,pilot/indicative,0.181818,NA,NA
+gemma4_e4b,t4,bn,False,page,Bangla,cer_grapheme,1,0.126984,NA,NA,1,0,0,0.0,NA,509.0,571.0,1565.72,6.63417,pilot/indicative,0.259259,NA,NA
+gemma4_e4b,t5,en,False,all,English,field_f1,2,0.8434345,0.777778,0.909091,2,0,0,0.0,1.0,98.5,431.0,325.627,2.933835,pilot/indicative,NA,NA,NA
+gemma4_e4b,t6,bn,False,all,Bangla,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,41.5,552.0,260.88,2.848565,pilot/indicative,NA,NA,NA
+gemma4_e4b,t6,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,44.5,534.0,276.379,2.845775,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t1,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,71.5,366.5,318.25350000000003,2.8171600000000003,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t1,bn,True,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.5,0.5,7388.0,364.5,17922.199999999997,55.5615,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t1,bn_latn,False,all,romanized Bangla (transliterated),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,93.0,327.0,328.352,3.046675,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t1,bn_latn,True,all,romanized Bangla (transliterated),accuracy,2,0.0,0.0,0.0,2,0,0,0.5,0.5,6371.0,325.0,15141.300000000001,48.00505,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t1,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,41.5,226.0,246.9015,2.62583,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t1,en,True,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,1102.5,224.0,2789.435,10.051515,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t2,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,NA,2.0,123.5,185.886,2.299405,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t2,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,NA,2941.5,121.5,7128.83,22.890349999999998,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t2,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,2.0,85.5,128.405,2.334665,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t2,en,True,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.5,NA,4400.5,83.5,10281.835000000001,33.98253,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,167.0,1625.0,629.031,3.69417,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,bn,False,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,127.5,1151.5,537.9159999999999,3.26262,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,bn,True,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,5389.0,1623.0,12045.0,39.9819,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,bn,True,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,7571.0,1149.5,17546.8,56.63675,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,en,False,multi_passage_~1200tok,English,rougeL_en,1,0.174757,NA,NA,1,0,0,0.0,NA,57.0,1257.0,342.05,2.89338,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,en,False,single,English,rougeL_en,2,0.14899,0.136364,0.161616,2,0,0,0.0,NA,77.5,704.0,364.765,2.9655,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,en,True,multi_passage_~1200tok,English,rougeL_en,1,0.169811,NA,NA,1,0,0,0.0,NA,2859.0,1255.0,6743.69,22.5353,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t3,en,True,single,English,rougeL_en,2,0.1640795,0.146341,0.181818,2,0,0,0.0,NA,2598.5,702.0,6164.4400000000005,20.81005,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t4,bn,False,line,Bangla,cer_grapheme,1,0.0,NA,NA,1,0,0,0.0,NA,31.0,106.0,261.621,2.86126,pilot/indicative,0.0,NA,NA
+qwen3p5_4b,t4,bn,False,page,Bangla,cer_grapheme,1,0.0522876,NA,NA,1,0,0,0.0,NA,755.0,1234.0,2019.69,7.90268,pilot/indicative,0.140741,NA,NA
+qwen3p5_4b,t4,bn,True,line,Bangla,cer_grapheme,1,0.0,NA,NA,1,0,0,0.0,NA,4381.0,104.0,10029.8,31.7752,pilot/indicative,0.0,NA,NA
+qwen3p5_4b,t4,bn,True,page,Bangla,cer_grapheme,1,1.0,NA,NA,1,0,0,0.0,NA,8192.0,1232.0,18049.8,60.0666,pilot/indicative,1.0,NA,NA
+qwen3p5_4b,t5,en,False,all,English,field_f1,2,0.9666665,0.933333,1.0,2,0,0,0.0,1.0,141.0,837.0,576.6755,3.6447950000000002,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t5,en,True,all,English,field_f1,2,0.5,0.0,1.0,2,0,0,0.5,0.5,4943.5,835.0,11179.535,36.665,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t6,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,56.0,1187.0,387.6985,3.1102,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t6,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,895.5,1185.0,2392.59,8.885255,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t6,en,False,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,40.5,1122.0,337.737,3.02002,pilot/indicative,NA,NA,NA
+qwen3p5_4b,t6,en,True,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,274.5,1120.0,969.153,4.786995,pilot/indicative,NA,NA,NA

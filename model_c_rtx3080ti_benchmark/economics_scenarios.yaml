@@ -1,0 +1,22 @@
+# TEMPLATE: user-filled. Read ONLY by analyze_and_export.py.
+# Pre-populated values come from the Track 1 report (frozen 15 Sep 2026); do not change them.
+# Every null propagates to NA in outputs and is listed in results/missing_inputs.md.
+
+grid_tariff_bdt_per_kwh:
+  office_commercial: {value: 15.36, status: VERIFIED, source: "BERC June 2026, Track 1 App. D"}
+  factory_small_industry_ltc1: {value: 12.73, status: VERIFIED, source: "BERC June 2026, Track 1 App. D"}
+  large_industrial_mv_hv: {value: null, status: OPEN}
+diesel_bdt_per_litre: {value: 115, status: VERIFIED, source: "BPC 19-Apr-2026"}
+generator_sfc_l_per_kwh: {value: null, status: OPEN, note: "manufacturer datasheet required"}
+generator_om_bdt_per_kwh: {value: null, status: OPEN}
+alpha_backup_share: {values: [0.0, 0.05, 0.10, 0.15, 0.20, 0.25], base: 0.10, status: SCENARIO, note: "0.0 = grid-only lower bound (added 29-Oct-2026); needs no generator inputs"}
+pue_edge: {values: [1.0, 1.25, 1.5], base: null, status: SCENARIO, note: "unsourced; owned by Track 2"}
+k_wall: {value: 1.0, status: "SCENARIO: lower bound, GPU board only", note: "added 29-Oct-2026; 1.0 counts GPU energy only (no CPU/RAM/PSU). A wall_meter_csv in config.yaml replaces it with a measured value"}
+fx_bdt_per_usd: {value: 123.34, status: VERIFIED, source: "Bangladesh Bank FX spot reference rate, 14-Sep-2026 (latest observation re-verified on 16-Sep-2026), Track 1 report Sec. 4.2.1; as rounded in the report", note: "15-Sep-2026 value 123.2589 not re-confirmed; Track 1 sensitivity range 120-145"}
+api_friction_gamma: {value: null, status: OPEN, note: "offshore API VAT/AIT/withholding unresolved in Track 1"}
+hardware_capex_bdt_cif: {value: null, status: OPEN}
+hardware_tti: {value: null, status: OPEN, note: "do NOT use 31.5% (unreconciled)"}
+amortization_months: {value: 36, status: ASSUMPTION}
+utilization_cap: {value: 0.70, status: ASSUMPTION}
+always_on: {value: true, status: ASSUMPTION}
+standard_query: {t_in_en: 1200, t_out_en: 400, status: "ASSUMPTION (proposal T2.2)"}

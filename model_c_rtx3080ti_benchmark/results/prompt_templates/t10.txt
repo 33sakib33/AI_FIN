@@ -1,0 +1,15 @@
+### language=bl
+Classify the sentiment of this customer comment as positive, negative or neutral. The comment is written in Banglish (Bangla in Latin script, often mixed with English).
+Respond ONLY with JSON: {"sentiment": "positive" | "negative" | "neutral"}
+
+Comment: 
+
+{"type": "object", "properties": {"sentiment": {"type": "string", "enum": ["positive", "negative", "neutral"]}}, "required": ["sentiment"]}
+
+### language=bn
+এই গ্রাহক মন্তব্যটির অনুভূতি (sentiment) positive, negative অথবা neutral হিসেবে শ্রেণিবদ্ধ করুন।
+শুধু JSON দিন: {"sentiment": "positive" | "negative" | "neutral"}
+
+মন্তব্য: 
+
+{"type": "object", "properties": {"sentiment": {"type": "string", "enum": ["positive", "negative", "neutral"]}}, "required": ["sentiment"]}

@@ -1,0 +1,207 @@
+﻿=== L2 start 2026-10-29T16:01:37
+L2 gemma4_e4b L2_len_in1200_out400 bn think=False | n=5 tps=169.4 tok=400.0 W=165.8 err=0
+L2 gemma4_e4b L2_len_in1200_out400 en think=False | n=5 tps=143.4 tok=400.0 W=183.9 err=0
+L2 gemma4_e4b L2_len_in1200_out64 bn think=False | n=3 tps=113.6 tok=64.0 W=95.8 err=0
+L2 gemma4_e4b L2_len_in1200_out64 en think=False | n=3 tps=126.4 tok=64.0 W=94.7 err=0
+L2 gemma4_e4b L2_len_in256_out400 bn think=False | n=3 tps=151.4 tok=397.3 W=175.5 err=0
+L2 gemma4_e4b L2_len_in256_out400 en think=False | n=3 tps=166.3 tok=400.0 W=166.1 err=0
+L2 gemma4_e4b L2_len_in256_out64 bn think=False | n=3 tps=186.9 tok=64.0 W=89.2 err=0
+L2 gemma4_e4b L2_len_in256_out64 en think=False | n=3 tps=194.0 tok=64.0 W=88.9 err=0
+L2 gemma4_e4b L2_len_in4096_out400 bn think=False | n=3 tps=123.0 tok=400.0 W=204.8 err=0
+L2 gemma4_e4b L2_len_in4096_out400 en think=False | n=3 tps=188.3 tok=400.0 W=179.0 err=0
+L2 gemma4_e4b L2_len_in4096_out64 bn think=False | n=3 tps=164.7 tok=64.0 W=105.4 err=0
+L2 gemma4_e4b L2_len_in4096_out64 en think=False | n=3 tps=161.5 tok=64.0 W=105.5 err=0
+L2 gemma4_e4b vl noimg | prompt_eval=16 t_img=None status=ok
+L2 gemma4_e4b vl fixed_448x448 | prompt_eval=99 t_img=83 status=ok
+L2 gemma4_e4b vl fixed_896x896 | prompt_eval=379 t_img=363 status=ok
+L2 gemma4_12b L2_len_in1200_out400 bn think=False | n=5 tps=80.6 tok=399.8 W=223.4 err=0
+L2 gemma4_12b L2_len_in1200_out400 en think=False | n=5 tps=80.3 tok=395.6 W=223.5 err=0
+L2 gemma4_12b L2_len_in1200_out64 bn think=False | n=3 tps=82.0 tok=64.0 W=101.4 err=0
+L2 gemma4_12b L2_len_in1200_out64 en think=False | n=3 tps=80.7 tok=64.0 W=103.6 err=0
+L2 gemma4_12b L2_len_in256_out400 bn think=False | n=3 tps=82.8 tok=385.0 W=218.2 err=0
+L2 gemma4_12b L2_len_in256_out400 en think=False | n=3 tps=82.6 tok=400.0 W=221.7 err=0
+L2 gemma4_12b L2_len_in256_out64 bn think=False | n=3 tps=84.0 tok=64.0 W=80.3 err=0
+L2 gemma4_12b L2_len_in256_out64 en think=False | n=3 tps=84.2 tok=64.0 W=84.6 err=0
+L2 gemma4_12b L2_len_in4096_out400 bn think=False | n=3 tps=78.1 tok=400.0 W=236.6 err=0
+L2 gemma4_12b L2_len_in4096_out400 en think=False | n=3 tps=77.9 tok=400.0 W=233.7 err=0
+L2 gemma4_12b L2_len_in4096_out64 bn think=False | n=3 tps=78.7 tok=64.0 W=150.6 err=0
+L2 gemma4_12b L2_len_in4096_out64 en think=False | n=3 tps=79.1 tok=64.0 W=152.7 err=0
+L2 gemma4_12b vl noimg | prompt_eval=20 t_img=None status=ok
+L2 gemma4_12b vl fixed_448x448 | prompt_eval=103 t_img=83 status=ok
+L2 gemma4_12b vl fixed_896x896 | prompt_eval=383 t_img=363 status=ok
+L2 gemma4_12b ctx=2048 spill=False | n=2 tps=81.9 tok=64.0 W=124.7 err=0
+L2 gemma4_12b ctx=8192 spill=False | n=2 tps=79.8 tok=64.0 W=199.1 err=0
+L2 gemma4_12b ctx=32768 spill=False | n=2 tps=75.7 tok=64.0 W=282.6 err=0
+L2 glm_ocr vl noimg | prompt_eval=17 t_img=None status=ok
+L2 glm_ocr vl fixed_448x448 | prompt_eval=275 t_img=258 status=ok
+L2 glm_ocr vl fixed_896x896 | prompt_eval=1043 t_img=1026 status=ok
+L2 qwen3p5_4b L2_len_in1200_out400 bn think=False | n=5 tps=144.7 tok=400.0 W=184.7 err=0
+L2 qwen3p5_4b L2_len_in1200_out400 en think=False | n=5 tps=147.4 tok=320.2 W=153.1 err=0
+L2 qwen3p5_4b L2_len_in1200_out64 bn think=False | n=3 tps=142.7 tok=64.0 W=94.9 err=0
+L2 qwen3p5_4b L2_len_in1200_out64 en think=False | n=3 tps=144.0 tok=64.0 W=93.0 err=0
+L2 qwen3p5_4b L2_len_in256_out400 bn think=False | n=3 tps=146.1 tok=371.3 W=171.4 err=0
+L2 qwen3p5_4b L2_len_in256_out400 en think=False | n=3 tps=143.6 tok=282.0 W=146.4 err=0
+L2 qwen3p5_4b L2_len_in256_out64 bn think=False | n=3 tps=146.7 tok=64.0 W=91.7 err=0
+L2 qwen3p5_4b L2_len_in256_out64 en think=False | n=3 tps=143.8 tok=64.0 W=91.5 err=0
+L2 qwen3p5_4b L2_len_in4096_out400 bn think=False | n=3 tps=145.4 tok=400.0 W=193.3 err=0
+L2 qwen3p5_4b L2_len_in4096_out400 en think=False | n=3 tps=144.1 tok=312.0 W=172.9 err=0
+L2 qwen3p5_4b L2_len_in4096_out64 bn think=False | n=3 tps=139.5 tok=64.0 W=103.1 err=0
+L2 qwen3p5_4b L2_len_in4096_out64 en think=False | n=3 tps=144.8 tok=64.0 W=102.2 err=0
+L2 qwen3p5_4b L2_think_in1200_out400 bn think=True | n=3 tps=141.2 tok=8647.0 W=327.3 err=0
+L2 qwen3p5_4b L2_think_in1200_out400 en think=True | n=3 tps=142.4 tok=9490.7 W=330.2 err=0
+L2 qwen3p5_4b vl noimg | prompt_eval=19 t_img=None status=ok
+L2 qwen3p5_4b vl fixed_448x448 | prompt_eval=217 t_img=198 status=ok
+L2 qwen3p5_4b vl fixed_896x896 | prompt_eval=805 t_img=786 status=ok
+L2 qwen3p5_4b ctx=2048 spill=False | n=2 tps=134.9 tok=64.0 W=106.8 err=0
+L2 qwen3p5_4b ctx=8192 spill=False | n=2 tps=135.2 tok=64.0 W=138.0 err=0
+L2 qwen3p5_4b ctx=32768 spill=False | n=2 tps=121.7 tok=36.5 W=235.1 err=0
+L2 qwen3p5_9b L2_len_in1200_out400 bn think=False | n=5 tps=103.9 tok=400.0 W=205.6 err=0
+L2 qwen3p5_9b L2_len_in1200_out400 en think=False | n=5 tps=104.2 tok=400.0 W=210.4 err=0
+L2 qwen3p5_9b L2_len_in1200_out64 bn think=False | n=3 tps=104.2 tok=64.0 W=90.3 err=0
+L2 qwen3p5_9b L2_len_in1200_out64 en think=False | n=3 tps=102.2 tok=64.0 W=87.0 err=0
+L2 qwen3p5_9b L2_len_in256_out400 bn think=False | n=3 tps=105.7 tok=400.0 W=206.2 err=0
+L2 qwen3p5_9b L2_len_in256_out400 en think=False | n=3 tps=105.1 tok=374.0 W=197.1 err=0
+L2 qwen3p5_9b L2_len_in256_out64 bn think=False | n=3 tps=107.1 tok=64.0 W=90.6 err=0
+L2 qwen3p5_9b L2_len_in256_out64 en think=False | n=3 tps=105.4 tok=64.0 W=96.7 err=0
+L2 qwen3p5_9b L2_len_in4096_out400 bn think=False | n=3 tps=102.8 tok=400.0 W=222.6 err=0
+L2 qwen3p5_9b L2_len_in4096_out400 en think=False | n=3 tps=103.1 tok=400.0 W=221.3 err=0
+L2 qwen3p5_9b L2_len_in4096_out64 bn think=False | n=3 tps=104.9 tok=64.0 W=128.1 err=0
+L2 qwen3p5_9b L2_len_in4096_out64 en think=False | n=3 tps=103.8 tok=64.0 W=133.1 err=0
+L2 qwen3p5_9b L2_think_in1200_out400 bn think=True | n=3 tps=100.9 tok=12911.3 W=332.0 err=0
+L2 qwen3p5_9b L2_think_in1200_out400 en think=True | n=3 tps=103.3 tok=4700.3 W=323.7 err=0
+L2 qwen3p5_9b vl noimg | prompt_eval=19 t_img=None status=ok
+L2 qwen3p5_9b vl fixed_448x448 | prompt_eval=217 t_img=198 status=ok
+L2 qwen3p5_9b vl fixed_896x896 | prompt_eval=805 t_img=786 status=ok
+L2 lfm3_vl_2b L2_len_in1200_out400 bn think=False | n=5 tps=291.2 tok=400.0 W=116.8 err=0
+L2 lfm3_vl_2b L2_len_in1200_out400 en think=False | n=5 tps=286.3 tok=265.2 W=104.8 err=0
+L2 lfm3_vl_2b L2_len_in1200_out64 bn think=False | n=3 tps=265.5 tok=64.0 W=90.4 err=0
+L2 lfm3_vl_2b L2_len_in1200_out64 en think=False | n=3 tps=285.6 tok=64.0 W=90.4 err=0
+L2 lfm3_vl_2b L2_len_in256_out400 bn think=False | n=3 tps=282.6 tok=340.3 W=102.4 err=0
+L2 lfm3_vl_2b L2_len_in256_out400 en think=False | n=3 tps=267.1 tok=336.0 W=106.0 err=0
+L2 lfm3_vl_2b L2_len_in256_out64 bn think=False | n=3 tps=244.3 tok=64.0 W=89.5 err=0
+L2 lfm3_vl_2b L2_len_in256_out64 en think=False | n=3 tps=220.7 tok=64.0 W=86.3 err=0
+L2 lfm3_vl_2b L2_len_in4096_out400 bn think=False | n=3 tps=295.1 tok=400.0 W=128.9 err=0
+L2 lfm3_vl_2b L2_len_in4096_out400 en think=False | n=3 tps=289.1 tok=62.0 W=88.4 err=0
+L2 lfm3_vl_2b L2_len_in4096_out64 bn think=False | n=3 tps=290.2 tok=64.0 W=72.0 err=0
+L2 lfm3_vl_2b L2_len_in4096_out64 en think=False | n=3 tps=283.7 tok=64.0 W=89.4 err=0
+L2 lfm3_vl_2b vl noimg | prompt_eval=18 t_img=None status=ok
+L2 lfm3_vl_2b vl fixed_448x448 | prompt_eval=216 t_img=198 status=ok
+L2 lfm3_vl_2b vl fixed_896x896 | prompt_eval=804 t_img=786 status=ok
+L2 lfm3_1p7b L2_len_in1200_out400 bn think=False | n=5 tps=294.4 tok=400.0 W=116.3 err=0
+L2 lfm3_1p7b L2_len_in1200_out400 en think=False | n=5 tps=297.4 tok=400.0 W=105.9 err=0
+L2 lfm3_1p7b L2_len_in1200_out64 bn think=False | n=3 tps=259.8 tok=64.0 W=91.2 err=0
+L2 lfm3_1p7b L2_len_in1200_out64 en think=False | n=3 tps=261.5 tok=64.0 W=91.4 err=0
+L2 lfm3_1p7b L2_len_in256_out400 bn think=False | n=3 tps=276.6 tok=400.0 W=115.4 err=0
+L2 lfm3_1p7b L2_len_in256_out400 en think=False | n=3 tps=279.5 tok=400.0 W=109.0 err=0
+L2 lfm3_1p7b L2_len_in256_out64 bn think=False | n=3 tps=220.0 tok=64.0 W=89.6 err=0
+L2 lfm3_1p7b L2_len_in256_out64 en think=False | n=3 tps=220.6 tok=64.0 W=88.4 err=0
+L2 lfm3_1p7b L2_len_in4096_out400 bn think=False | n=3 tps=296.9 tok=400.0 W=123.3 err=0
+L2 lfm3_1p7b L2_len_in4096_out400 en think=False | n=3 tps=306.6 tok=400.0 W=119.2 err=0
+L2 lfm3_1p7b L2_len_in4096_out64 bn think=False | n=3 tps=294.0 tok=64.0 W=89.5 err=0
+L2 lfm3_1p7b L2_len_in4096_out64 en think=False | n=3 tps=287.5 tok=64.0 W=89.7 err=0
+L2 lfm3_1p7b L2_think_in1200_out400 bn think=True | n=3 tps=282.0 tok=11974.0 W=319.8 err=0
+L2 lfm3_1p7b L2_think_in1200_out400 en think=True | n=3 tps=283.6 tok=3844.0 W=279.4 err=0
+L2 lfm3_1p7b ctx=2048 spill=False | n=2 tps=268.2 tok=64.0 W=106.5 err=0
+L2 lfm3_1p7b ctx=8192 spill=False | n=2 tps=286.7 tok=64.0 W=103.2 err=0
+L2 lfm3_1p7b ctx=32768 spill=False | n=2 tps=261.6 tok=64.0 W=168.9 err=0
+=== L2 end 2026-10-29T17:11:48 exit=0
+=== L3 start 2026-10-29T17:11:48
+L3 qwen3p5_4b t1 romanized Bangla (transliterated) think=false | n=16 tps=133.3 tok=53.4 W=93.9 err=0
+L3 qwen3p5_4b t1 en think=false | n=16 tps=137.4 tok=37.4 W=95.9 err=0
+L3 qwen3p5_4b t1 bn think=false | n=16 tps=144.7 tok=61.9 W=96.9 err=0
+L3 qwen3p5_4b t1 romanized Bangla (transliterated) think=true | n=4 tps=143.8 tok=12004.2 W=332.6 err=0
+L3 qwen3p5_4b t1 en think=true | n=4 tps=146.7 tok=3504.0 W=279.9 err=0
+L3 qwen3p5_4b t1 bn think=true | n=4 tps=145.9 tok=6836.0 W=319.6 err=0
+L3 qwen3p5_4b t2 bn think=false | n=60 tps=162.3 tok=2.0 W=80.9 err=0
+L3 qwen3p5_4b t2 en think=false | n=60 tps=146.2 tok=2.0 W=84.2 err=0
+L3 qwen3p5_4b t2 bn think=true | n=12 tps=147.9 tok=2300.9 W=281.8 err=0
+L3 qwen3p5_4b t2 en think=true | n=12 tps=147.0 tok=2488.5 W=241.6 err=0
+L3 qwen3p5_4b t3 bn think=false | n=24 tps=144.7 tok=136.3 W=120.7 err=0
+L3 qwen3p5_4b t3 en think=false | n=24 tps=143.7 tok=74.6 W=109.0 err=0
+L3 qwen3p5_4b t3 bn think=true | n=6 tps=140.4 tok=12979.2 W=333.3 err=0
+L3 qwen3p5_4b t3 en think=true | n=6 tps=145.4 tok=2629.2 W=301.8 err=0
+L3 qwen3p5_4b t4 bn think=false | n=16 tps=138.1 tok=409.0 W=174.1 err=0
+L3 qwen3p5_4b t4 bn think=true | n=4 tps=142.2 tok=11673.8 W=330.7 err=0
+L3 qwen3p5_4b t5 en think=false | n=16 tps=150.4 tok=149.8 W=127.1 err=0
+L3 qwen3p5_4b t5 en think=true | n=4 tps=148.5 tok=3470.2 W=287.0 err=0
+L3 qwen3p5_4b t6 en think=false | n=16 tps=153.1 tok=41.6 W=105.9 err=0
+L3 qwen3p5_4b t6 bn think=false | n=16 tps=145.7 tok=53.4 W=105.8 err=0
+L3 qwen3p5_4b t6 en think=true | n=4 tps=146.1 tok=257.0 W=161.1 err=0
+L3 qwen3p5_4b t6 bn think=true | n=4 tps=149.0 tok=1553.0 W=270.0 err=0
+L3 glm_ocr t4 bn think=false | n=16 tps=323.0 tok=998.9 W=166.2 err=0
+L3 qwen3p5_9b t1 romanized Bangla (transliterated) think=false | n=16 tps=106.2 tok=67.5 W=103.1 err=0
+L3 qwen3p5_9b t1 en think=false | n=16 tps=104.5 tok=37.4 W=105.4 err=0
+L3 qwen3p5_9b t1 bn think=false | n=16 tps=106.7 tok=92.1 W=114.0 err=0
+L3 qwen3p5_9b t2 bn think=false | n=60 tps=111.1 tok=2.0 W=85.8 err=0
+L3 qwen3p5_9b t2 en think=false | n=60 tps=109.5 tok=2.0 W=83.3 err=0
+L3 qwen3p5_9b t3 bn think=false | n=24 tps=105.2 tok=133.5 W=140.4 err=0
+L3 qwen3p5_9b t3 en think=false | n=24 tps=105.7 tok=82.3 W=110.4 err=0
+L3 qwen3p5_9b t4 bn think=false | n=16 tps=104.3 tok=405.2 W=182.1 err=0
+L3 qwen3p5_9b t5 en think=false | n=16 tps=106.1 tok=130.6 W=140.9 err=0
+L3 qwen3p5_9b t6 en think=false | n=16 tps=107.1 tok=51.9 W=108.5 err=0
+L3 qwen3p5_9b t6 bn think=false | n=16 tps=107.7 tok=45.1 W=111.4 err=0
+L3 gemma4_e4b t1 romanized Bangla (transliterated) think=false | n=16 tps=208.3 tok=53.2 W=98.1 err=0
+L3 gemma4_e4b t1 en think=false | n=16 tps=206.6 tok=40.3 W=104.9 err=0
+L3 gemma4_e4b t1 bn think=false | n=16 tps=176.4 tok=45.2 W=103.5 err=0
+L3 gemma4_e4b t2 bn think=false | n=60 tps=65.1 tok=2.0 W=80.3 err=0
+L3 gemma4_e4b t2 en think=false | n=60 tps=67.0 tok=2.0 W=79.8 err=0
+L3 gemma4_e4b t3 bn think=false | n=24 tps=161.8 tok=64.3 W=104.8 err=0
+L3 gemma4_e4b t3 en think=false | n=24 tps=175.7 tok=61.5 W=107.5 err=0
+L3 gemma4_e4b t4 bn think=false | n=16 tps=126.0 tok=254.9 W=157.2 err=0
+L3 gemma4_e4b t5 en think=false | n=16 tps=273.3 tok=118.2 W=105.0 err=0
+L3 gemma4_e4b t6 en think=false | n=16 tps=216.0 tok=45.8 W=100.3 err=0
+L3 gemma4_e4b t6 bn think=false | n=16 tps=213.7 tok=42.2 W=100.7 err=0
+L3 lfm3_vl_2b t1 romanized Bangla (transliterated) think=false | n=16 tps=169.1 tok=39.7 W=93.9 err=0
+L3 lfm3_vl_2b t1 en think=false | n=16 tps=147.4 tok=37.9 W=98.2 err=0
+L3 lfm3_vl_2b t1 bn think=false | n=16 tps=186.2 tok=44.2 W=95.5 err=0
+L3 lfm3_vl_2b t2 bn think=false | n=60 tps=166.1 tok=25.4 W=81.9 err=0
+L3 lfm3_vl_2b t2 en think=false | n=60 tps=123.8 tok=27.7 W=86.2 err=0
+L3 lfm3_vl_2b t3 bn think=false | n=24 tps=280.3 tok=134.3 W=102.3 err=0
+L3 lfm3_vl_2b t3 en think=false | n=24 tps=254.9 tok=74.2 W=104.9 err=0
+L3 lfm3_vl_2b t4 bn think=false | n=16 tps=235.8 tok=559.9 W=147.3 err=0
+L3 lfm3_vl_2b t5 en think=false | n=16 tps=252.0 tok=110.1 W=105.0 err=0
+L3 lfm3_vl_2b t6 en think=false | n=16 tps=280.7 tok=48.4 W=102.5 err=0
+L3 lfm3_vl_2b t6 bn think=false | n=16 tps=277.4 tok=51.7 W=98.0 err=0
+L3 lfm3_1p7b t1 romanized Bangla (transliterated) think=false | n=16 tps=219.1 tok=70.3 W=99.0 err=0
+L3 lfm3_1p7b t1 en think=false | n=16 tps=167.7 tok=53.6 W=105.6 err=0
+L3 lfm3_1p7b t1 bn think=false | n=16 tps=229.9 tok=67.7 W=103.2 err=0
+L3 lfm3_1p7b t1 romanized Bangla (transliterated) think=true | n=4 tps=287.2 tok=7233.0 W=302.6 err=0
+L3 lfm3_1p7b t1 en think=true | n=4 tps=290.2 tok=2424.5 W=223.3 err=0
+L3 lfm3_1p7b t1 bn think=true | n=4 tps=283.6 tok=3664.0 W=267.6 err=0
+L3 lfm3_1p7b t2 bn think=false | n=60 tps=33508.6 tok=31.0 W=67.4 err=0
+L3 lfm3_1p7b t2 en think=false | n=60 tps=333406.4 tok=14.2 W=81.8 err=0
+L3 lfm3_1p7b t2 bn think=true | n=12 tps=284.1 tok=4374.7 W=266.2 err=0
+L3 lfm3_1p7b t2 en think=true | n=12 tps=268.4 tok=1619.0 W=190.1 err=0
+L3 lfm3_1p7b t3 bn think=false | n=24 tps=280.3 tok=183.1 W=95.5 err=0
+L3 lfm3_1p7b t3 en think=false | n=24 tps=83567.3 tok=96.6 W=96.0 err=0
+L3 lfm3_1p7b t3 bn think=true | n=6 tps=282.9 tok=3758.5 W=272.2 err=0
+L3 lfm3_1p7b t3 en think=true | n=6 tps=292.1 tok=1145.7 W=206.7 err=0
+L3 gemma4_12b t1 romanized Bangla (transliterated) think=false | n=16 tps=85.1 tok=49.1 W=84.6 err=0
+L3 gemma4_12b t1 en think=false | n=16 tps=84.9 tok=39.8 W=87.2 err=0
+L3 gemma4_12b t1 bn think=false | n=16 tps=85.4 tok=42.6 W=86.4 err=0
+L3 gemma4_12b t2 bn think=false | n=60 tps=102.9 tok=5.0 W=74.6 err=0
+L3 gemma4_12b t2 en think=false | n=60 tps=103.3 tok=5.0 W=75.9 err=0
+L3 gemma4_12b t3 bn think=false | n=24 tps=83.0 tok=62.1 W=100.9 err=0
+L3 gemma4_12b t3 en think=false | n=24 tps=82.4 tok=63.2 W=97.9 err=0
+L3 gemma4_12b t4 bn think=false | n=16 tps=84.3 tok=237.5 W=155.3 err=1
+L3 gemma4_12b t5 en think=false | n=16 tps=83.5 tok=102.1 W=117.5 err=0
+L3 gemma4_12b t6 en think=false | n=16 tps=83.6 tok=46.8 W=86.8 err=0
+L3 gemma4_12b t6 bn think=false | n=16 tps=84.2 tok=47.1 W=88.5 err=0
+=== L3 end 2026-10-29T20:42:25 exit=0
+=== CONC start 2026-10-29T20:42:25
+[L2] restarting ollama with OLLAMA_NUM_PARALLEL=1
+L2 lfm3_1p7b concurrency k=1 | n=5 tps=297.3 tok=400.0 W=142.9 err=0
+L2 qwen3p5_4b concurrency k=1 | n=5 tps=150.2 tok=400.0 W=187.3 err=0
+L2 qwen3p5_9b concurrency k=1 | n=5 tps=104.8 tok=400.0 W=209.1 err=0
+[L2] restarting ollama with OLLAMA_NUM_PARALLEL=4
+L2 lfm3_1p7b concurrency k=4 | n=20 tps=147.1 tok=392.1 W=177.5 err=0
+L2 qwen3p5_4b concurrency k=4 | n=20 tps=146.4 tok=400.0 W=273.9 err=0
+L2 qwen3p5_9b concurrency k=4 | n=20 tps=104.0 tok=400.0 W=287.1 err=0
+[L2] restarting ollama with OLLAMA_NUM_PARALLEL=8
+L2 lfm3_1p7b concurrency k=8 | n=40 tps=83.8 tok=400.0 W=202.3 err=0
+L2 qwen3p5_4b concurrency k=8 | n=40 tps=145.2 tok=400.0 W=301.4 err=0
+L2 qwen3p5_9b concurrency k=8 | n=40 tps=103.8 tok=400.0 W=311.9 err=0
+[L2] restoring ollama serve with default settings (OLLAMA_NUM_PARALLEL unset)
+=== CONC end 2026-10-29T21:19:52 exit=0
+[L4] params=13 fits=15 task_quality=104 cost_rows=1170 missing_keys=12 -> D:\FA_SKIB\AI_FIN\model_c_rtx3080ti_benchmark\results
+=== L4 end 2026-10-29T21:19:55 exit=0

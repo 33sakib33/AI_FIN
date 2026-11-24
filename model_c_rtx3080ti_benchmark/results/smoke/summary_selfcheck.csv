@@ -1,0 +1,40 @@
+check,ok,detail
+rows<=cap t1,True,n=30 cap=30
+cache==manifest t1,True,cache_rows=30 manifest_n=30
+rows<=cap t2,True,n=60 cap=150
+cache==manifest t2,True,cache_rows=60 manifest_n=60
+rows<=cap t3,True,n=32 cap=60
+cache==manifest t3,True,cache_rows=32 manifest_n=32
+rows<=cap t4,True,n=16 cap=30
+cache==manifest t4,True,cache_rows=16 manifest_n=16
+rows<=cap t5,True,n=30 cap=30
+cache==manifest t5,True,cache_rows=30 manifest_n=30
+rows<=cap t6,True,n=16 cap=30
+cache==manifest t6,True,cache_rows=16 manifest_n=16
+dataset l1_flores,skipped,StopIteration:  (FLORES+ is gated; accept terms + `hf auth login` to include it)
+rows<=cap l1_belebele,True,n=200 cap=300
+cache==manifest l1_belebele,True,cache_rows=200 manifest_n=200
+rows<=cap l1_gmmlu,True,n=200 cap=300
+cache==manifest l1_gmmlu,True,cache_rows=200 manifest_n=200
+rows<=cap t9,True,n=90 cap=90
+cache==manifest t9,True,cache_rows=90 manifest_n=90
+rows<=cap t11,True,n=30 cap=30
+cache==manifest t11,True,cache_rows=30 manifest_n=30
+rows<=cap t12,True,n=20 cap=30
+cache==manifest t12,True,cache_rows=20 manifest_n=20
+rows<=cap t13,True,n=30 cap=30
+cache==manifest t13,True,cache_rows=30 manifest_n=30
+rows<=cap t10,True,n=60 cap=60
+cache==manifest t10,True,cache_rows=60 manifest_n=60
+rows<=cap t6b,True,n=20 cap=30
+cache==manifest t6b,True,cache_rows=20 manifest_n=20
+rows<=cap t8,True,n=60 cap=60
+cache==manifest t8,True,cache_rows=60 manifest_n=60
+rows<=cap t4b,True,n=30 cap=30
+cache==manifest t4b,True,cache_rows=30 manifest_n=30
+rows<=cap t7,True,n=30 cap=30
+cache==manifest t7,True,cache_rows=30 manifest_n=30
+no BDT/PUE/TTI/FX columns in raw logs,True,
+raw measure rows,True,total=224 ok=224 timeout=0 error=0
+model_c_parameters rows have source_rows,True,
+anthropic_count_tokens off (zero API model calls),True,

@@ -1,0 +1,344 @@
+# Organisation archetypes for RQ3 (which option suits which organisation type) and RQ2 (returns vs cost).
+# Every leaf is {value, status, source}; numeric and boolean fields are null (OPEN) until the team fills them.
+# Units: monthly_volume_by_task = tasks attempted per month per task family (task ids as in task_registry.csv; add new
+#   families as new keys); accuracy_threshold_by_task = minimum pass rate (0-1) for the task to be acceptable; language_share
+#   = share of that volume per language code (0-1, sums to 1; bl = Banglish, en2bn / bn2en = translation direction); subgroup_share = share per subgroup for tasks scored by subgroup
+#   (0-1, sums to 1); alpha_backup_share = share of electricity from the diesel generator (0-1);
+#   outsourced_it_support_bdt_per_month = BDT/month added to B / C when in_house_it_staff is false.
+# Booleans: data_must_stay_in_BD (true excludes A1 and A2: no cloud region exists in Bangladesh, spreadsheet 'Cloud GPU
+#   prices'); in_house_it_staff; vat_registered (drives the effective offshore-payment gamma, cost_inputs_4opt.yaml).
+# tariff_category must be a key of economics_scenarios.yaml grid_tariff_bdt_per_kwh. occupation must be a key of
+#   returns_inputs.yaml wage_bdt_per_month.
+# Quality feasibility: an option / model is infeasible for a task when its pass rate < threshold, regardless of cost.
+
+archetypes:
+  sme_office:
+    label: "SME office"
+    tariff_category: {value: office_commercial, status: ASSUMPTION, source: "category by connection type; confirm against the BERC schedule"}
+    occupation: {value: data_entry_operator, status: ASSUMPTION, source: "label for the staff whose time the tasks save; wage in returns_inputs.yaml wage_bdt_per_month (mapping ASSUMPTION 2-Nov-2026)"}
+    alpha_backup_share: {value: null, status: OPEN, source: null}
+    data_must_stay_in_BD: {value: null, status: OPEN, source: null}
+    in_house_it_staff: {value: null, status: OPEN, source: null}
+    vat_registered: {value: null, status: OPEN, source: null}
+    outsourced_it_support_bdt_per_month: {value: null, status: OPEN, source: null}
+    monthly_volume_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    accuracy_threshold_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    language_share:
+      en: {value: null, status: OPEN, source: null}
+      bn: {value: null, status: OPEN, source: null}
+      bn_latn: {value: null, status: OPEN, source: null}
+      bl: {value: null, status: OPEN, source: null}
+      en2bn: {value: null, status: OPEN, source: null}
+      bn2en: {value: null, status: OPEN, source: null}
+    subgroup_share:
+      t3:
+        single: {value: null, status: OPEN, source: null}
+        "multi_passage_~1200tok": {value: null, status: OPEN, source: null}
+      t4:
+        line: {value: null, status: OPEN, source: null}
+        page: {value: null, status: OPEN, source: null}
+  mfi_branch_network:
+    label: "Microfinance institution (MFI) branch network"
+    tariff_category: {value: office_commercial, status: ASSUMPTION, source: "category by connection type; confirm against the BERC schedule"}
+    occupation: {value: data_entry_operator, status: ASSUMPTION, source: "label for the staff whose time the tasks save; wage in returns_inputs.yaml wage_bdt_per_month (mapping ASSUMPTION 2-Nov-2026)"}
+    alpha_backup_share: {value: null, status: OPEN, source: null}
+    data_must_stay_in_BD: {value: null, status: OPEN, source: null}
+    in_house_it_staff: {value: null, status: OPEN, source: null}
+    vat_registered: {value: null, status: OPEN, source: null}
+    outsourced_it_support_bdt_per_month: {value: null, status: OPEN, source: null}
+    monthly_volume_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    accuracy_threshold_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    language_share:
+      en: {value: null, status: OPEN, source: null}
+      bn: {value: null, status: OPEN, source: null}
+      bn_latn: {value: null, status: OPEN, source: null}
+      bl: {value: null, status: OPEN, source: null}
+      en2bn: {value: null, status: OPEN, source: null}
+      bn2en: {value: null, status: OPEN, source: null}
+    subgroup_share:
+      t3:
+        single: {value: null, status: OPEN, source: null}
+        "multi_passage_~1200tok": {value: null, status: OPEN, source: null}
+      t4:
+        line: {value: null, status: OPEN, source: null}
+        page: {value: null, status: OPEN, source: null}
+  bank_contact_centre:
+    label: "Commercial bank contact centre"
+    tariff_category: {value: office_commercial, status: ASSUMPTION, source: "category by connection type; confirm against the BERC schedule", note: "large sites may be on a medium-voltage commercial category"}
+    occupation: {value: call_operator, status: ASSUMPTION, source: "label for the staff whose time the tasks save; wage in returns_inputs.yaml wage_bdt_per_month (mapping ASSUMPTION 2-Nov-2026)"}
+    alpha_backup_share: {value: null, status: OPEN, source: null}
+    data_must_stay_in_BD: {value: null, status: OPEN, source: null}
+    in_house_it_staff: {value: null, status: OPEN, source: null}
+    vat_registered: {value: null, status: OPEN, source: null}
+    outsourced_it_support_bdt_per_month: {value: null, status: OPEN, source: null}
+    monthly_volume_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    accuracy_threshold_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    language_share:
+      en: {value: null, status: OPEN, source: null}
+      bn: {value: null, status: OPEN, source: null}
+      bn_latn: {value: null, status: OPEN, source: null}
+      bl: {value: null, status: OPEN, source: null}
+      en2bn: {value: null, status: OPEN, source: null}
+      bn2en: {value: null, status: OPEN, source: null}
+    subgroup_share:
+      t3:
+        single: {value: null, status: OPEN, source: null}
+        "multi_passage_~1200tok": {value: null, status: OPEN, source: null}
+      t4:
+        line: {value: null, status: OPEN, source: null}
+        page: {value: null, status: OPEN, source: null}
+  rmg_factory_qc_line:
+    label: "RMG factory quality-control line"
+    tariff_category: {value: factory_small_industry_ltc1, status: ASSUMPTION, source: "category by connection type; confirm against the BERC schedule", note: "large factories may be on large_industrial_mv_hv"}
+    occupation: {value: qc_inspector, status: ASSUMPTION, source: "label for the staff whose time the tasks save; wage in returns_inputs.yaml wage_bdt_per_month (mapping ASSUMPTION 2-Nov-2026)"}
+    alpha_backup_share: {value: null, status: OPEN, source: null}
+    data_must_stay_in_BD: {value: null, status: OPEN, source: null}
+    in_house_it_staff: {value: null, status: OPEN, source: null}
+    vat_registered: {value: null, status: OPEN, source: null}
+    outsourced_it_support_bdt_per_month: {value: null, status: OPEN, source: null}
+    monthly_volume_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    accuracy_threshold_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    language_share:
+      en: {value: null, status: OPEN, source: null}
+      bn: {value: null, status: OPEN, source: null}
+      bn_latn: {value: null, status: OPEN, source: null}
+      bl: {value: null, status: OPEN, source: null}
+      en2bn: {value: null, status: OPEN, source: null}
+      bn2en: {value: null, status: OPEN, source: null}
+    subgroup_share:
+      t3:
+        single: {value: null, status: OPEN, source: null}
+        "multi_passage_~1200tok": {value: null, status: OPEN, source: null}
+      t4:
+        line: {value: null, status: OPEN, source: null}
+        page: {value: null, status: OPEN, source: null}
+  government_service_desk:
+    label: "Government service desk"
+    tariff_category: {value: office_commercial, status: ASSUMPTION, source: "category by connection type; confirm against the BERC schedule"}
+    occupation: {value: call_operator, status: ASSUMPTION, source: "label for the staff whose time the tasks save; wage in returns_inputs.yaml wage_bdt_per_month (mapping ASSUMPTION 2-Nov-2026)"}
+    alpha_backup_share: {value: null, status: OPEN, source: null}
+    data_must_stay_in_BD: {value: null, status: OPEN, source: null}
+    in_house_it_staff: {value: null, status: OPEN, source: null}
+    vat_registered: {value: null, status: OPEN, source: null}
+    outsourced_it_support_bdt_per_month: {value: null, status: OPEN, source: null}
+    monthly_volume_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    accuracy_threshold_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    language_share:
+      en: {value: null, status: OPEN, source: null}
+      bn: {value: null, status: OPEN, source: null}
+      bn_latn: {value: null, status: OPEN, source: null}
+      bl: {value: null, status: OPEN, source: null}
+      en2bn: {value: null, status: OPEN, source: null}
+      bn2en: {value: null, status: OPEN, source: null}
+    subgroup_share:
+      t3:
+        single: {value: null, status: OPEN, source: null}
+        "multi_passage_~1200tok": {value: null, status: OPEN, source: null}
+      t4:
+        line: {value: null, status: OPEN, source: null}
+        page: {value: null, status: OPEN, source: null}
+  law_firm:
+    label: "Law firm"
+    tariff_category: {value: office_commercial, status: ASSUMPTION, source: "category by connection type; confirm against the BERC schedule"}
+    occupation: {value: paralegal, status: ASSUMPTION, source: "label for the staff whose time the tasks save; wage in returns_inputs.yaml wage_bdt_per_month (mapping ASSUMPTION 2-Nov-2026)"}
+    alpha_backup_share: {value: null, status: OPEN, source: null}
+    data_must_stay_in_BD: {value: null, status: OPEN, source: null}
+    in_house_it_staff: {value: null, status: OPEN, source: null}
+    vat_registered: {value: null, status: OPEN, source: null}
+    outsourced_it_support_bdt_per_month: {value: null, status: OPEN, source: null}
+    monthly_volume_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    accuracy_threshold_by_task:
+      t1: {value: null, status: OPEN, source: null}
+      t2: {value: null, status: OPEN, source: null}
+      t3: {value: null, status: OPEN, source: null}
+      t4: {value: null, status: OPEN, source: null}
+      t4b: {value: null, status: OPEN, source: null}
+      t5: {value: null, status: OPEN, source: null}
+      t6: {value: null, status: OPEN, source: null}
+      t6b: {value: null, status: OPEN, source: null}
+      t7: {value: null, status: OPEN, source: null}
+      t8: {value: null, status: OPEN, source: null}
+      t9: {value: null, status: OPEN, source: null}
+      t10: {value: null, status: OPEN, source: null}
+      t11: {value: null, status: OPEN, source: null}
+      t12: {value: null, status: OPEN, source: null}
+      t13: {value: null, status: OPEN, source: null}
+    language_share:
+      en: {value: null, status: OPEN, source: null}
+      bn: {value: null, status: OPEN, source: null}
+      bn_latn: {value: null, status: OPEN, source: null}
+      bl: {value: null, status: OPEN, source: null}
+      en2bn: {value: null, status: OPEN, source: null}
+      bn2en: {value: null, status: OPEN, source: null}
+    subgroup_share:
+      t3:
+        single: {value: null, status: OPEN, source: null}
+        "multi_passage_~1200tok": {value: null, status: OPEN, source: null}
+      t4:
+        line: {value: null, status: OPEN, source: null}
+        page: {value: null, status: OPEN, source: null}

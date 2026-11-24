@@ -1,0 +1,11 @@
+### language=en2bn
+Translate the following English text into Bangla. Output only the translation.
+
+
+
+
+### language=bn2en
+নিচের বাংলা লেখাটি ইংরেজিতে অনুবাদ করুন। শুধু অনুবাদটি দিন।
+
+
+

@@ -1,0 +1,45 @@
+# RQ1 forecast paths: annual change rates, applied multiplicatively from base_year:
+#   x(year) = x(base_year) x (1 + rate) ^ (year - base_year)
+# Units: share per year (0.05 = +5 %/yr; negative = falling). All null (OPEN) until sourced; the engine projects
+# base_year..end_year for every scenario that has at least one non-null rate and writes results/forecast_costs.csv.
+#   fx_bdt_per_usd             : BDT per USD (A1, A2 prices; B / C imports quoted in USD)
+#   grid_tariff                : all grid tariff categories (B, C electricity)
+#   diesel                     : diesel price (backup generation, alpha > 0)
+#   api_price_per_token        : A1 USD price per token (all models)
+#   gpu_rental_price           : A2 USD price per server-hour
+#   hardware_price_performance : landed capex per unit of capacity (B, C); negative = cheaper hardware for the same work
+#   import_duty                : TTI (total tax incidence on imports) of B / C components
+
+base_year: {value: 2026, status: DERIVED, source: "Track 1 cut-off year (15 Sep 2026)"}
+end_year: {value: 2031, status: SCENARIO, source: "RQ1 horizon 3-5 years"}
+# null rates: hold_constant = the driver stays at its 2026 value in that scenario (each forecast row lists the drivers held);
+# na = the projection is NA. Candidate evidence for the null drivers (loading_decisions_2026-11-02.md): Epoch AI about -47% per
+# quarter at fixed capability (API price); Gemini list-price increases; H100 1-yr rental +38% Oct 2025 - Mar 2026
+# (SemiAnalysis); diesel 102 -> 135 during 2026.
+null_rate_policy: {value: hold_constant, status: ASSUMPTION, source: "coordinator 2-Nov-2026: produce the FX path while other drivers stay null"}
+
+scenarios:
+  low:
+    fx_bdt_per_usd: {value: 0.0, status: SCENARIO, source: "0%/yr (loading_decisions_2026-11-02.md)"}
+    grid_tariff: {value: null, status: OPEN, source: null}
+    diesel: {value: null, status: OPEN, source: null}
+    api_price_per_token: {value: null, status: OPEN, source: null}
+    gpu_rental_price: {value: null, status: OPEN, source: null}
+    hardware_price_performance: {value: null, status: OPEN, source: null}
+    import_duty: {value: null, status: OPEN, source: null}
+  base:
+    fx_bdt_per_usd: {value: 0.044, status: DERIVED, source: "109.75 BDT/USD at end-2023 to 123.34 in Sep 2026 (loading_decisions_2026-11-02.md)"}
+    grid_tariff: {value: null, status: OPEN, source: null}
+    diesel: {value: null, status: OPEN, source: null}
+    api_price_per_token: {value: null, status: OPEN, source: null}
+    gpu_rental_price: {value: null, status: OPEN, source: null}
+    hardware_price_performance: {value: null, status: OPEN, source: null}
+    import_duty: {value: null, status: OPEN, source: null}
+  high:
+    fx_bdt_per_usd: {value: 0.088, status: SCENARIO, source: "8.8%/yr (loading_decisions_2026-11-02.md)"}
+    grid_tariff: {value: null, status: OPEN, source: null}
+    diesel: {value: null, status: OPEN, source: null}
+    api_price_per_token: {value: null, status: OPEN, source: null}
+    gpu_rental_price: {value: null, status: OPEN, source: null}
+    hardware_price_performance: {value: null, status: OPEN, source: null}
+    import_duty: {value: null, status: OPEN, source: null}

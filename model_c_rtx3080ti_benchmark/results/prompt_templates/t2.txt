@@ -1,0 +1,12 @@
+# Global-MMLU-Lite zero-shot template (identical for en and bn; options rendered A-D)
+# Sent via /api/chat as a single user message; temperature=0, seed=42; think=false unless noted.
+# Answer extraction: leading letter > 'answer is X' > last standalone A-D; num_predict=256.
+
+The following is a multiple choice question. Answer with only the letter (A, B, C, or D) of the correct option.
+
+Question: {question}
+A. {a}
+B. {b}
+C. {c}
+D. {d}
+Answer:

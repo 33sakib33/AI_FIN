@@ -1,0 +1,6 @@
+﻿[energy] run E-20261106T201839-973ec4; CPU package counter on
+[isolated] gemma4_e4b t10 bn: GPU +203 J per task, CPU +17 J per task (window 15 s, 20 windows)
+[isolated] gemma4_e4b t1 en: GPU +353 J per task, CPU +34 J per task (window 15 s, 20 windows)
+[isolated] gemma4_e4b t6b en: GPU +405 J per task, CPU +27 J per task (window 15 s, 20 windows)
+[isolated] qwen3p5_4b t12 en2bn: GPU +474 J per task, CPU +36 J per task (window 15 s, 20 windows)
+[energy] done

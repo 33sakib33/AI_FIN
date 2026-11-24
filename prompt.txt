@@ -1,0 +1,445 @@
+# Model C Benchmark Suite — Coding Agent Brief
+
+## 0. Role, purpose, and what "done" means
+
+You are building `model_c_rtx3080ti_benchmark/`, the measurement suite for **Track 2 (T2.1 power/thermal baseline, T2.2 workload throughput)** of the paper *"The Microeconomics and Physical Feasibility of Applied AI in Capital-Constrained Frontier Markets: An Empirical Techno-Economic Assessment of Bangladesh."*
+
+The paper compares three archetypes: **Model A** (offshore API), **Model B** (on-prem/colocation), and **Model C** (quantized small models on edge hardware). This suite has two jobs:
+
+1. **Measure Model C directly** on one workstation: NVIDIA RTX 3080 Ti (12 GB GDDR6X, 350 W TDP), served by Ollama at `http://localhost:11434`.
+2. **Produce Model A token-count inputs without calling any API model**, by tokenizing parallel English/Bangla text offline and combining it with published benchmark data that the user curates by hand.
+
+The suite is **not a leaderboard**. Its primary deliverable is `results/model_c_parameters.csv`: a traceable handoff of measured parameters to the Track 3 cost model (Section 11). Every number in it must trace back to rows in the raw logs.
+
+---
+
+## 1. Hard rules (highest priority; these override everything below)
+
+### 1.0 Sample-only, never whole data (applies to the code AND to you, the agent)
+This is a small-sample pilot. There are two separate rules, and both are absolute.
+
+**A. The code processes only samples. No exceptions.**
+- Every dataset is accessed only as a seeded sample, up to its cap (Section 1.4).
+- No code path may load, iterate, score, tokenize, or cache a full split. This includes the anchor task (T2) and the tokenizer study (Layer 1).
+- Allowed access patterns, in order of preference:
+  1. `streaming=True` + `itertools.islice`. For a random sample, use a streaming `shuffle(seed=42, buffer_size=...)` and then `islice`.
+  2. A slice split (`split="test[:N]"`), for small text datasets only.
+  3. **Column-select pattern**, for small single-file parquet datasets:
+     - read only the ID or stratification column (pyarrow `columns=[...]`);
+     - choose the sample indices with a fixed seed;
+     - then read only those rows.
+- Forbidden:
+  - `load_dataset(...)` without streaming or slicing;
+  - `ds.to_pandas()` or `pd.read_parquet()` on a full file;
+  - `len(ds)` on a full split;
+  - `ds.map` or `ds.filter` over a full split;
+  - downloading whole archives when per-config or per-language files exist.
+- Write sampled rows once to `./hf_slice_cache/`, together with `sample_manifest.json` recording dataset, config, split, seed, row IDs, and N. Re-runs read only the cache.
+
+**B. You (the agent) never read or print whole data.**
+- Never `Read`, `cat`, `head`, `tail`, `less`, `type`, or `print` any of the following in full: dataset files, cache files, raw logs, or `responses.jsonl`. This covers everything under `./hf_slice_cache/` and `results/raw/`.
+- Never print DataFrames, `ds[...]` rows, `df.head()`, `df.describe()`, `df.info()` on data rows, or full JSON records to stdout.
+- To learn a schema, print only:
+  - column names and dtypes/features;
+  - the sample's row count;
+  - at most one example value per column, truncated to 60 characters.
+- To debug, use only `inspect_row.py --file <f> --row <k> --trunc 200`: one row per call, and at most 3 rows per debugging session.
+- To check results, read only the compact files listed in Section 2, item 5.
+- If a step seems to require reading or processing whole data, **stop and ask the user**. Do not work around this rule.
+
+### 1.1 No API model calls
+- Never call OpenAI, Anthropic, Google, or any other hosted model's generation endpoint. Do not request, read, or store API keys for them.
+- Model A is handled offline only: tokenizers (Section 6) plus `published_reference.csv`, which the user fills in (Section 10).
+- One optional exception, **off by default**: `config.anthropic_count_tokens: false`. Only when the user sets it to `true` may you call Anthropic's token-counting endpoint, which counts tokens and does not run the model. Never turn this flag on yourself.
+
+### 1.2 Never fabricate numbers
+- Never fill `published_reference.csv`, `economics_scenarios.yaml`, prices, benchmark scores, or Track 1 values yourself, from memory or from scraping. Create the templates and leave them for the user.
+- Every downstream calculation must tolerate missing (`null`) inputs. Write `NA` and record the missing input in `results/missing_inputs.md`. Never substitute a "typical" value.
+
+### 1.3 Raw logs contain physics only
+- Raw logs record only tokens, seconds, joules/Wh, watts, MB, °C, MHz, and task scores.
+- No BDT, no tariff, no PUE, no TTI, and no FX anywhere in the measurement code or raw logs. All economics happens in `analyze_and_export.py`, reading from `economics_scenarios.yaml`.
+- Do not use a 31.5% TTI or any PUE as a constant anywhere. Track 1 classifies TTI as an unreconciled hypothesis, and PUE is a scenario parameter.
+
+### 1.4 Subsample policy
+Caps are enforced in code: `N = min(requested, cap)`. When a request exceeds a cap, clamp it and print one warning line. There are no `--full`, `--all`, or `--allow-large` flags.
+
+| Layer | Cap (config key) | Default |
+|---|---|---|
+| L1 tokenizer study (no GPU) | `tokenizer_sample_size` / `tokenizer_max_sample_size` | 200 / 300 aligned rows per corpus |
+| L2 energy calibration | fixed grid (Section 7); input text comes from the already-cached T3 sample | — |
+| L3 tasks (general) | `sample_size` / `max_sample_size` | 20 / 30 |
+| L3 anchor task (Global-MMLU-Lite) | `anchor_sample_size` / `anchor_max_sample_size` | 100 / 150 aligned en↔bn pairs, seeded random |
+
+- Never loop over `len(ds)` and never iterate a full split. There are no exceptions (Section 1.0).
+- `--dry-run` prints the full plan (layer, model, task, language, N, repeats, concurrency) and the total query count. Before any GPU work, it also prints a wall-clock estimate assuming 20 s per query, or 60 s per query for thinking-enabled runs.
+- If the total exceeds `max_total_queries` (default 4000), abort and tell the user to cut models or tasks.
+
+### 1.5 Data loading
+- Prefer `streaming=True` with `itertools.islice`. Cache only the sampled rows (JSONL plus image files) in `./hf_slice_cache/`. Re-runs read from the cache and make zero network calls. Set `HF_HUB_DISABLE_PROGRESS_BARS=1`.
+- A slice split such as `split="test[:20]"` still downloads the whole split. Use it only for small text datasets (Belebele, Global-MMLU-Lite).
+- If a dataset is gated, missing, or fails to load: log the reason, skip that dataset, and continue. Never substitute a different dataset silently.
+
+### 1.6 Verify every model tag and dataset ID before use
+- `--dry-run` must resolve every Ollama tag (`ollama show <tag>`, or the HF API for `hf.co/...` tags) and every HF dataset ID.
+- Mark each as `ok` or `not_found`. Skip anything `not_found` and report it.
+- Never replace a missing model with a "similar" one.
+
+---
+
+## 2. Context hygiene for the coding agent
+
+1. Never print dataset rows, passages, Bangla paragraphs, or base64 images to stdout. When inspecting schemas, print only `column_names`, `features`, the sample count, and values truncated with `str(v)[:60]`.
+2. All model outputs, thinking traces, and per-request metrics go to disk only: `results/raw/*.csv` and `results/raw/responses.jsonl`. Never `cat`, `head`, or `Read` those files whole.
+3. For debugging, use only `inspect_row.py --file <f> --row <k> --trunc 200`, one row at a time.
+4. Runner output (`--quiet-agent`, default on): one line per completed (layer, model, task, language) batch, showing n, mean TPS, mean tokens, mean W, and error count. No multi-line progress bars.
+5. To verify a run, read only `results/summary_*.csv`, `results/model_c_parameters.csv`, `results/missing_inputs.md`, and `results/paper_tables.tex`.
+
+---
+
+## 3. Project layout
+
+```
+config.yaml                    # hardware, caps, models, tasks, decoding settings
+economics_scenarios.yaml       # TEMPLATE, user-filled (Section 10); read only by analysis
+published_reference.csv        # TEMPLATE, user-filled (Section 10)
+verify_env.py                  # writes results/run_manifest.json; resolves tags and dataset IDs
+load_public_datasets.py        # sampled loading and caching (Section 5)
+tokenizer_study.py             # Layer 1 (Section 6), CPU only
+gpu_telemetry.py               # NVML energy counter + 100 ms sampler (Section 7.3)
+calibrate_energy.py            # Layer 2 (Section 7)
+run_tasks.py                   # Layer 3 (Section 8)
+easyocr_baseline.py            # Layer 3 OCR baseline outside Ollama
+metrics.py                     # scoring (Section 8.3)
+inspect_row.py                 # single-row debugging helper
+analyze_and_export.py          # Layer 4 (Section 11)
+```
+
+Make every runner **resumable**. Append to the raw CSVs keyed on `(layer, model, task, language, sample_id, think, concurrency, repeat)`, and skip keys already present.
+
+`run_manifest.json` records: Ollama version; NVIDIA driver and CUDA version; GPU name, power limit, and VBIOS; the digest and quantization of every model (from `ollama show`); the `datasets`, `transformers`, and `tiktoken` versions; the git commit; a hash of `config.yaml`; and the start/end timestamps. Do **not** change the GPU power limit yourself; only record it.
+
+---
+
+## 4. Model matrix (keep it small: one model per archetype)
+
+Every tag must pass Section 1.6 verification. Liquid AI models run through their `hf.co/LiquidAI/...` GGUF tags. The installed Ollama/llama.cpp version must support the LFM3 architecture; check this in `verify_env.py`.
+
+| Role | Tag (verify) | Modality | Thinking variants |
+|---|---|---|---|
+| Tiny hybrid | `hf.co/LiquidAI/LFM3-1.7B-GGUF:Q4_K_M` | text | on/off if supported |
+| Hybrid VL | `hf.co/LiquidAI/LFM3-VL-2B-GGUF:Q4_K_M` | text+image | off |
+| Mid transformer | `qwen3.5:4b` | text+image | on/off |
+| Upper transformer | `qwen3.5:9b` | text+image | off (on for L2 only) |
+| 12 GB boundary | `gemma4:12b-it-qat` (fall back to `gemma4:12b` only if the QAT tag is `not_found`, and log it) | text+image | off |
+| Small multimodal | `gemma4:e4b` | text+image | off |
+| MoE (optional) | `config.moe_model_tag`, empty by default; user supplies a verified tag | text | off |
+| OCR specialist | `glm-ocr` | image→text | — |
+| Classical OCR | `easyocr` with `['bn','en']` (PyTorch, not Ollama) | image→text | — |
+
+Additional rules:
+- `config.anchor_calibration_model`: empty by default. The user sets one open model that Artificial Analysis also scores on Global-MMLU-Lite Bengali. It is run on Task 2 only, to check that this harness reproduces the published score (Section 11.4).
+- **Thinking control:** use the `/api/chat` `think` parameter (`true`/`false`). Never use `/think` or `/no_think` text tags. Read `message.thinking` separately from `message.content`.
+- easyocr runs in its own process. It has no token columns (write `NA`). Telemetry uses the same NVML energy counter. Its cost unit is per page/line, not per token.
+
+---
+
+## 5. Datasets and tasks (Layer 3), mapped to the paper's sectors
+
+| Task | Dataset | Sector (T3.3) | Languages | Scored metric |
+|---|---|---|---|---|
+| T1 Comprehension + triage | `facebook/belebele` (`eng_Latn`, `ben_Beng`, `ben_Latn`) | Public-service triage | 3 | MCQ accuracy |
+| T2 **Anchor**: professional MCQ | `CohereLabs/Global-MMLU-Lite` (`en`, `bn`) | Comparison against published Model A scores | 2 | MCQ accuracy |
+| T3 Long-context summarisation | `csebuetnlp/xlsum` (`bengali`, `english`) | Document workflows | 2 | ROUGE-L (indicative) |
+| T4 Printed Bangla OCR | `arobin79/bangla-ocr-validation_data_printed` | Document digitisation | bn | CER/WER |
+| T5 Receipt/invoice extraction | `naver-clova-ix/cord-v2` (test) | Fintech/MFI | en | Field F1 + JSON validity |
+| T6 Surface defect QC | `introvoyz043/mvtec-ad` (verify ID) | RMG quality control | prompts in en and bn | Image-level accuracy |
+
+Per-task loading notes:
+
+- **T1 Belebele.** Use the aligned first N rows in each of the three configs, joined on the shared row/question identifiers so all three languages are 1-to-1-to-1.
+  - Prompt for JSON `{"answer": <1-4>, "triage_summary": "<same language>"}`. Score `answer` only. Log `json_valid`.
+  - Label `ben_Latn` as **"romanized Bangla (transliterated)"** in every output. It is not natural code-mixed Banglish.
+- **T2 Global-MMLU-Lite.** Draw a seeded random sample of `anchor_sample_size` `sample_id`s from the `en` test split, using the column-select pattern on `sample_id`. Then load only those rows from `en` and the matching rows from `bn`.
+  - Do not filter by subject. A random sample keeps the subject mix representative of the set the published scores use.
+  - Record the sampled IDs in `sample_manifest.json`.
+  - Zero-shot, single-letter answer, deterministic answer extraction.
+  - Write the exact prompt template to `results/prompt_templates/t2.txt` so it can be compared with the published harness.
+- **T3 XL-Sum.** The HF repo uses a loading script, and current `datasets` versions reject it.
+  - Do **not** pin an old `datasets` version. List the repo's files (print names only), then use `hf_hub_download` to fetch only the files for the `bengali` and `english` test data, and sample N rows from them.
+  - Build the ~1,200-token multi-passage mode from already-sampled rows only.
+  - ROUGE-L for Bangla must use a tokenizer suitable for Bangla (the XL-Sum authors' multilingual ROUGE implementation if installable). Otherwise record `NA`. Never use the English-only ROUGE tokenizer on Bangla.
+- **T4 Bangla OCR.** The dataset is a single parquet file with only a `train` split. Use the column-select pattern:
+  - read only the `type` column;
+  - pick N/2 `line` and N/2 `page` row indices with seed 42;
+  - then read only those rows, images included.
+
+  Report the line and page groups separately.
+- **T5 CORD.** Use the first N rows of the test split. Extract line items, subtotal, tax, and total into a fixed JSON schema, and compare against `gt_parse`.
+- **T6 MVTec.** Use only the `carpet`, `leather`, and `grid` categories, **balanced between good and defective** images, N total.
+  - If the repo layout allows it, target those categories with `data_files` rather than streaming through other categories.
+  - The output JSON is a QC report. Run it with English prompts and Bangla prompts; the Bangla run measures token cost, and detection accuracy is scored from a language-independent `defect: true/false` field.
+  - Record in the manifest that the license is non-commercial.
+
+---
+
+## 6. Layer 1: Tokenizer study (CPU only, offline)
+
+**Purpose:** cross-lingual token fertility φ for (a) every local model's tokenizer and (b) proxies for Model A's tokenizers.
+
+**Corpora** (parallel text only). Each corpus is a seeded sample of `tokenizer_sample_size` aligned rows, drawn via Section 1.0 access patterns, never the full corpus. Where possible, reuse rows already cached for T1/T2.
+- FLORES+ `eng_Latn` ↔ `ben_Beng` (`openlanguagedata/flores_plus`, dev/devtest). If it is gated or inaccessible, skip and log.
+- Belebele passages, questions, **and the four answer options** for `eng_Latn` / `ben_Beng` / `ben_Latn`. The answer options give a verbosity-free output fertility.
+- Global-MMLU-Lite question + options pairs, `en` ↔ `bn`.
+
+**Tokenizers:**
+- Each local model's original HF tokenizer (`AutoTokenizer`, repo IDs listed in `config.tokenizer_repos`).
+- `tiktoken` `o200k_base` (OpenAI proxy).
+- A Gemma tokenizer as the **Gemini proxy**. It may be license-gated; if inaccessible, skip and log. Label it "proxy" in every output.
+- Claude: only if `anthropic_count_tokens: true` (Section 1.1). Otherwise mark `excluded`.
+
+**Computation:**
+- For each tokenizer × corpus × pair: φ = tokens(BN)/tokens(EN) per aligned row. Report mean, median, and bootstrap 95% CI.
+- Count raw text only: no chat template and no special tokens.
+- Also compute: chars per token, words per token, and φ for `ben_Latn`/EN.
+- Separately measure the **fixed English overhead** of each task's prompt template (instructions + JSON schema) in tokens, per tokenizer. This lets analysis apply φ only to the Bangla content portion of a prompt.
+
+**Outputs:** `results/token_fertility.csv`, `results/template_overhead_tokens.csv`.
+
+---
+
+## 7. Layer 2: Energy and throughput calibration (the Model C cost source)
+
+### 7.1 Grid (text-capable models; thinking off unless stated)
+- **Length grid:** T_in ∈ {256, 1200, 4096} × T_out ∈ {64, 400}, in English and Bangla input text, **3 repeats** per cell. Use 5 repeats for the headline cell (T_in = 1200, T_out = 400).
+- **Context sweep (KV-cache / VRAM):** T_in ∈ {2048, 8192, 32768}, T_out = 64, with `num_ctx` set equal to the target context. Run on LFM3-1.7B, qwen3.5:4b, and gemma4:12b. Stop a model's sweep at the first context where `ollama ps` shows CPU offload, and log that context as `spill_threshold`.
+- **Concurrency sweep:** k ∈ {1, 4, 8} parallel requests at the headline cell, on LFM3-1.7B, qwen3.5:4b, and qwen3.5:9b.
+  - This requires restarting the Ollama server with `OLLAMA_NUM_PARALLEL=k`. If you cannot restart the server yourself, stop and ask the user.
+- **Thinking overhead:** one headline-cell run with thinking on, for each thinking-capable model. Record thinking tokens separately.
+- **VL image-token calibration:** one fixed image per VL model at each of two resolutions, sent with the same text prompt and with no image. Compute T_img by subtraction. Do this once per model, not per row, and record the method.
+
+### 7.2 Controlling lengths
+- **Input:** build prompts from sampled XL-Sum articles, truncated with the model's own tokenizer to the target T_in.
+- **Output:** set `num_predict = T_out` and ask for a long continuation.
+- Always use the **actual** `prompt_eval_count` and `eval_count` from the response in fits, not the targets.
+
+### 7.3 Telemetry (`gpu_telemetry.py`)
+- **Energy:** take the delta of NVML `nvmlDeviceGetTotalEnergyConsumption` (mJ) across each request. This is the primary energy measure. Do not integrate sampled power.
+- **100 ms sampler:** power (mean/peak), GPU utilisation, temperature, SM/memory clocks, and VRAM used. Fall back to `nvidia-smi` only if NVML is unavailable; log which source was used.
+- **Idle baselines**, 60 s each, recorded per model batch:
+  - `P_idle_base`: no model loaded.
+  - `P_idle_loaded`: model resident, no requests.
+- **Ollama timings:** `load_duration`, `prompt_eval_duration`, `eval_duration` (ns). Get TTFT by streaming and timing the first chunk (log the first thinking chunk and first content chunk separately).
+- **Spill:** parse the CPU/GPU split from `ollama ps` for every batch.
+- **Warm-up:** run one warm-up request after each model load. Log it with `phase=warmup` and exclude it from fits.
+- **Optional wall-power calibration:** if `config.wall_meter_csv` points to smart-plug readings with timestamps, align them and compute `k_wall = E_wall / E_gpu`. Otherwise `k_wall = NA`, and it becomes a Track 3 scenario.
+
+### 7.4 Run hygiene
+- Randomise or interleave run order across models and languages. Never run all English then all Bangla.
+- Rest 30 s between batches. Set `keep_alive=0` after each model's batch.
+- Decoding: `temperature=0`, `seed=42`. Set `num_ctx` explicitly on every request and log it.
+
+### 7.5 Fits (done in analysis, from raw L2 rows)
+Fit per model and concurrency level, by OLS:
+
+`E_req [J] = c0 + e_pre · T_in + e_dec · T_out`
+
+- Report the coefficients with 95% CIs and R².
+- Also report: prefill TPS, decode TPS, TTFT, and peak VRAM per cell.
+- Also report aggregate throughput (requests/s and output tokens/s) at each k.
+
+---
+
+## 8. Layer 3: Task feasibility runs
+
+### 8.1 Settings
+- `temperature=0`, `seed=42`.
+- Per-task `num_ctx` and `num_predict` caps set in config.
+- Ollama `format` set to the task's JSON schema wherever output is structured.
+- Timeouts: 120 s per request (300 s for 9B and above, and for thinking-on runs). Maximum one retry. On timeout, log `status=timeout` and move on.
+- Unload each model (`keep_alive=0`) after its batch.
+
+### 8.2 Applicability
+- Text-only models skip T4–T6.
+- `glm-ocr` and `easyocr` run T4 only. They also run T5 if they can produce text that the T5 parser can score; otherwise write `NA`.
+- The `--dry-run` plan must show the actual applicable (model × task) matrix, not the full cross product.
+
+### 8.3 Metrics (`metrics.py`)
+- **Belebele / Global-MMLU:** deterministic answer extraction. Count unparseable answers as wrong and log them as `parse_fail`.
+- **Bangla CER/WER:**
+  - Apply Unicode NFC.
+  - Strip ZWJ/ZWNJ.
+  - Unify nukta variants (য়, ড়, ঢ় in precomposed vs base + nukta form).
+  - Collapse whitespace.
+  - Compute CER over **grapheme clusters** (`regex` `\X`).
+  - Report line and page results separately.
+- **CORD:** field-level precision/recall/F1 over the normalised `gt_parse` fields, plus the `json_valid` rate.
+- **MVTec:** image-level accuracy, precision, and recall on `defect`.
+- **XL-Sum:** ROUGE-L with Bangla-appropriate tokenization, or `NA` (see Section 5).
+- **All tasks:** report n, mean, and bootstrap 95% CI. Never report a per-subject or per-domain accuracy with n < 20.
+
+---
+
+## 9. Raw log schema (`results/raw/requests.csv`, physics only)
+
+```
+run_id, layer, phase, model, model_digest, quant, task, sector, language, sample_id,
+think, concurrency, repeat, num_ctx, num_predict,
+input_chars, input_words, prompt_eval_count, eval_count, thinking_tokens, answer_tokens,
+image_count, image_w, image_h, t_img_est, t_img_method,
+load_ms, ttft_thinking_ms, ttft_content_ms, prompt_eval_ms, eval_ms, e2e_s,
+prefill_tps, decode_tps,
+energy_j_nvml, gpu_power_mean_w, gpu_power_peak_w, gpu_util_pct, gpu_temp_c,
+sm_clock_mhz, vram_peak_mb, ollama_gpu_pct, spill_flag,
+score, score_metric, json_valid, parse_fail, status, error_msg
+```
+
+Additional files:
+- Model outputs and thinking text: `results/raw/responses.jsonl`, keyed by the same identifiers.
+- Idle baselines: `results/raw/idle.csv`.
+
+`thinking_tokens` must be counted by tokenizing `message.thinking` with the model's HF tokenizer. Then `answer_tokens = eval_count − thinking_tokens`, and `t_think_method` is logged.
+
+---
+
+## 10. User-filled templates (create them empty; never fill them)
+
+### 10.1 `published_reference.csv`
+Columns:
+```
+provider, model, mode(reasoning|non_reasoning), benchmark, language, score, n_items,
+price_in_usd_per_mtok, price_out_usd_per_mtok, price_cached_in_usd_per_mtok,
+reasoning_multiplier_r, tokenizer_proxy(o200k|gemma|anthropic_count|none),
+source_url, access_date, track1_tier(3|4), notes
+```
+Validation rule: a row is usable only when score, prices, and mode all refer to the **same model, same mode, and same snapshot date**. Otherwise analysis flags it as `unpaired` and excludes it.
+
+### 10.2 `economics_scenarios.yaml`
+Pre-populate only the keys, with status labels and the values shown below. These values come from the Track 1 report (frozen 15 Sep 2026); do not change them.
+
+```yaml
+grid_tariff_bdt_per_kwh:
+  office_commercial: {value: 15.36, status: VERIFIED, source: "BERC June 2026, Track 1 App. D"}
+  factory_small_industry_ltc1: {value: 12.73, status: VERIFIED, source: "BERC June 2026, Track 1 App. D"}
+  large_industrial_mv_hv: {value: null, status: OPEN}
+diesel_bdt_per_litre: {value: 115, status: VERIFIED, source: "BPC 19-Apr-2026"}
+generator_sfc_l_per_kwh: {value: null, status: OPEN, note: "manufacturer datasheet required"}
+generator_om_bdt_per_kwh: {value: null, status: OPEN}
+alpha_backup_share: {values: [0.05, 0.10, 0.15, 0.20, 0.25], base: 0.10, status: SCENARIO}
+pue_edge: {values: [1.0, 1.25, 1.5], base: null, status: SCENARIO, note: "unsourced; owned by Track 2"}
+k_wall: {value: null, status: "MEASURED if wall_meter_csv provided, else SCENARIO"}
+fx_bdt_per_usd: {value: null, status: "fill from Track 1 frozen baseline"}
+api_friction_gamma: {value: null, status: OPEN, note: "offshore API VAT/AIT/withholding unresolved in Track 1"}
+hardware_capex_bdt_cif: {value: null, status: OPEN}
+hardware_tti: {value: null, status: OPEN, note: "do NOT use 31.5% (unreconciled)"}
+amortization_months: {value: 36, status: ASSUMPTION}
+utilization_cap: {value: 0.70, status: ASSUMPTION}
+always_on: {value: true, status: ASSUMPTION}
+standard_query: {t_in_en: 1200, t_out_en: 400, status: "ASSUMPTION (proposal T2.2)"}
+```
+
+---
+
+## 11. Layer 4: Analysis and exports (`analyze_and_export.py`)
+
+### 11.1 Formulas (implement exactly; any null input propagates to NA)
+
+**Model C variable energy per standard query** (from the L2 fit, at concurrency k):
+```
+E_q_J      = c0 + e_pre·(T_in_fixed + φ_in_local·T_in_bn_part) + e_dec·(φ_out_local·T_out)
+E_q_kWh    = E_q_J / 3.6e6
+T_blended  = (1−α)·T_grid + α·(diesel_price·SFC + diesel_O&M)
+c_C [BDT]  = E_q_kWh · k_wall · PUE_edge · T_blended
+```
+
+**Model C fixed monthly cost:**
+```
+F_C = capex·(1+TTI)/M + [always_on] · P_idle_loaded_W·730/1000 · k_wall · PUE_edge · T_blended
+```
+
+**Model C capacity:**
+```
+Q_max = utilization_cap · 30 · 86400 · throughput_req_per_s(k)
+```
+Report Q_max for k = 1 and for the best k.
+
+**Model A cost per standard query** (no API calls):
+```
+T_in_A  = T_in_fixed_A + φ_in_A·T_in_bn_part        # φ from Layer 1 proxy tokenizer
+T_out_A = φ_out_A · T_out · r
+C_A_usd = T_in_A·P_in/1e6 + T_out_A·P_out/1e6 + T_img_A·P_in/1e6
+C_A_bdt = C_A_usd · FX · (1+γ)
+```
+`T_img_A` comes from each provider's documented image-token formula applied to the logged image dimensions. Implement the formula only if `config.api_image_token_formulas` is provided by the user; otherwise write `NA`.
+
+**Quality adjustment:**
+```
+cost_per_success = cost / pass_rate
+```
+- For Model A on **T2**, use the published Global-MMLU-Lite Bengali score as the pass rate.
+- For tasks with no published Model A score, set Model A's pass rate to 1.0. This is a bounding assumption that biases the comparison against Model C. Label it `ASSUMPTION_BOUND` everywhere it is used.
+
+**Breakeven:**
+```
+Q*_CA = F_C / (C_A − c_C)    # only if C_A > c_C; else "C never cheaper"
+```
+If Q*_CA > Q_max, report the number of nodes needed: `ceil(Q*_CA / Q_max)`.
+
+Compute every cost output for each scenario combination (tariff category × α × PUE_edge) and for both the English and Bangla workloads.
+
+### 11.2 Output files (`results/`)
+1. `model_c_parameters.csv` — the **Track 3 handoff**. One row per model × hardware × concurrency, with columns:
+   - e_pre, e_dec, c0 (with CIs)
+   - P_idle_base, P_idle_loaded
+   - prefill/decode TPS, TTFT
+   - peak VRAM, spill_threshold
+   - throughput_req_per_s, Q_max
+   - pass rate per task (with n and CI)
+   - φ_in/φ_out per corpus
+   - `source_rows` (count) and `run_id`
+2. `token_fertility.csv`, `template_overhead_tokens.csv` (from Layer 1).
+3. `energy_calibration_fits.csv`, `context_sweep.csv`, `concurrency_sweep.csv`.
+4. `task_quality.csv` (n, mean, CI per model × task × language; OCR split by line/page).
+5. `anchor_comparison.csv`: local models' Global-MMLU-Lite bn/en scores beside the published Model A rows, plus the `anchor_calibration_model` reproduction gap (local vs published score, in points).
+6. `model_a_token_cost_inputs.csv`: T_in_A, T_out_A, and C_A_usd per published model, for EN and BN.
+7. `cost_scenarios.csv`: c_C, F_C, C_A_bdt, cost_per_success, Q*_CA, and nodes needed. Fill only where inputs exist.
+8. `missing_inputs.md`: every NA traced to its missing input key.
+9. `summary_*.csv`: compact per-layer summaries for agent verification.
+10. `paper_tables.tex`: three `booktabs` tables:
+    - (1) token fertility by tokenizer (proxies labelled);
+    - (2) Model C energy, throughput, VRAM, and Q_max;
+    - (3) task feasibility with the anchor comparison.
+
+    Footnotes must state: N per task; that `ben_Latn` is transliterated; the Gemma-as-Gemini proxy; the `ASSUMPTION_BOUND` rule; the pricing snapshot date; and the scenario status of PUE, α, and k_wall.
+
+### 11.3 Precision reporting
+Every table cell derived from samples carries n and a 95% CI. Quality results are described as pilot/indicative. Energy and throughput coefficients are reported with their fit CIs.
+
+### 11.4 Anchor check
+If `anchor_calibration_model` is set and has a published row:
+- Report the reproduction gap.
+- Because the local score is estimated on a sample, compare using its bootstrap 95% CI. If the published score falls outside that CI, add a warning to `paper_tables.tex` footnotes and to `missing_inputs.md` saying the harness is not yet comparable to the published scores.
+
+---
+
+## 12. Execution order
+
+1. `verify_env.py` → manifest. Resolve all tags and dataset IDs; report `not_found` and stop for user confirmation if any core model is missing.
+2. `--dry-run` → print the plan, query count, and wall-clock estimate.
+3. **Smoke test:** N=2, one text model (LFM3-1.7B) + one VL model (LFM3-VL-2B), one L2 cell, all applicable tasks. Confirm valid rows in each raw file and that the NVML energy deltas are non-zero.
+4. **Layer 1** (CPU; may run while the GPU is idle).
+5. **Layer 2** calibration.
+6. **Layer 3** pilot at the default N.
+7. **Layer 4** analysis.
+
+Do not raise any N beyond its cap. Do not "just run a few more" unless the user edits `config.yaml`.
+
+## 13. Final self-check (report in one short line)
+- Max rows per dataset ≤ cap (anchor ≤ `anchor_max_sample_size`, tokenizer ≤ `tokenizer_max_sample_size`).
+- No full split was loaded or iterated.
+- The cache contains only sampled rows, matching `sample_manifest.json`.
+- You never read or printed whole data files.
+- Zero API model calls made.
+- No BDT/PUE/TTI values in raw logs.
+- Raw row count = planned queries − logged timeouts/errors.
+- `model_c_parameters.csv` has no row without `source_rows`.

@@ -1,0 +1,2 @@
+model,concurrency,fit_n,fit_note,e_req_headline_mean_j,source_rows,run_id
+qwen3p5_4b,1,1,insufficient rows (n=1),1071.71,1,L2-20261029T030656-eb97bb

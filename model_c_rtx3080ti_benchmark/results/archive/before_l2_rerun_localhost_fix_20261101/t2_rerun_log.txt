@@ -1,0 +1,10 @@
+﻿=== T2 rerun start 2026-10-29T21:48:28
+L3 lfm3_vl_2b t2 bn think=false | n=60 tps=231.1 tok=167.1 W=85.5 err=0
+L3 lfm3_vl_2b t2 en think=false | n=60 tps=220.9 tok=166.6 W=83.7 err=0
+L3 lfm3_1p7b t2 bn think=false | n=60 tps=33591.7 tok=239.0 W=77.3 err=0
+L3 lfm3_1p7b t2 en think=false | n=60 tps=333459.1 tok=92.4 W=81.6 err=0
+L3 gemma4_12b t2 bn think=false | n=60 tps=103.0 tok=19.2 W=81.6 err=0
+L3 gemma4_12b t2 en think=false | n=60 tps=103.3 tok=23.2 W=84.4 err=0
+=== T2 rerun end 2026-10-29T22:25:46 exit=0
+[L4] params=13 fits=15 task_quality=104 cost_rows=1170 missing_keys=12 -> D:\FA_SKIB\AI_FIN\model_c_rtx3080ti_benchmark\results
+=== L4 end 2026-10-29T22:25:54 exit=0

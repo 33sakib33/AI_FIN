@@ -1,0 +1,124 @@
+L2 gemma4_e4b L2_len_in1200_out400 bn think=False | n=5 tps=177.7 tok=400.0 W=297.8 err=0
+L2 gemma4_e4b L2_len_in1200_out400 en think=False | n=5 tps=152.4 tok=400.0 W=329.4 err=0
+L2 gemma4_e4b L2_len_in1200_out64 bn think=False | n=3 tps=127.9 tok=64.0 W=316.8 err=0
+L2 gemma4_e4b L2_len_in1200_out64 en think=False | n=3 tps=188.2 tok=64.0 W=312.0 err=0
+L2 gemma4_e4b L2_len_in256_out400 bn think=False | n=3 tps=153.9 tok=400.0 W=327.8 err=0
+L2 gemma4_e4b L2_len_in256_out400 en think=False | n=3 tps=150.7 tok=400.0 W=331.5 err=0
+L2 gemma4_e4b L2_len_in256_out64 bn think=False | n=3 tps=231.6 tok=64.0 W=327.6 err=0
+L2 gemma4_e4b L2_len_in256_out64 en think=False | n=3 tps=231.7 tok=64.0 W=319.8 err=0
+L2 gemma4_e4b L2_len_in4096_out400 bn think=False | n=3 tps=131.7 tok=400.0 W=329.8 err=0
+L2 gemma4_e4b L2_len_in4096_out400 en think=False | n=3 tps=194.1 tok=400.0 W=326.6 err=0
+L2 gemma4_e4b L2_len_in4096_out64 bn think=False | n=3 tps=170.9 tok=64.0 W=315.5 err=0
+L2 gemma4_e4b L2_len_in4096_out64 en think=False | n=3 tps=182.5 tok=64.0 W=324.9 err=0
+L2 gemma4_e4b vl noimg | prompt_eval=16 t_img=None status=ok
+L2 gemma4_e4b vl fixed_448x448 | prompt_eval=99 t_img=83 status=ok
+L2 gemma4_e4b vl fixed_896x896 | prompt_eval=379 t_img=363 status=ok
+D:\FA_SKIB\AI_FIN\model_c_rtx3080ti_benchmark\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\FA_SKIB\.cache\huggingface\hub\models--google--gemma-4-12b-it. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+D:\FA_SKIB\AI_FIN\model_c_rtx3080ti_benchmark\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\FA_SKIB\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+L2 gemma4_12b L2_len_in1200_out400 bn think=False | n=5 tps=81.5 tok=390.2 W=319.5 err=0
+L2 gemma4_12b L2_len_in1200_out400 en think=False | n=5 tps=81.2 tok=399.2 W=320.7 err=0
+L2 gemma4_12b L2_len_in1200_out64 bn think=False | n=3 tps=83.0 tok=64.0 W=309.8 err=0
+L2 gemma4_12b L2_len_in1200_out64 en think=False | n=3 tps=82.6 tok=64.0 W=308.6 err=0
+L2 gemma4_12b L2_len_in256_out400 bn think=False | n=3 tps=83.8 tok=395.3 W=325.4 err=0
+L2 gemma4_12b L2_len_in256_out400 en think=False | n=3 tps=84.2 tok=400.0 W=328.9 err=0
+L2 gemma4_12b L2_len_in256_out64 bn think=False | n=3 tps=85.0 tok=64.0 W=223.2 err=0
+L2 gemma4_12b L2_len_in256_out64 en think=False | n=3 tps=83.9 tok=64.0 W=306.3 err=0
+L2 gemma4_12b L2_len_in4096_out400 bn think=False | n=3 tps=79.2 tok=400.0 W=325.4 err=0
+L2 gemma4_12b L2_len_in4096_out400 en think=False | n=3 tps=79.3 tok=400.0 W=325.2 err=0
+L2 gemma4_12b L2_len_in4096_out64 bn think=False | n=3 tps=80.2 tok=64.0 W=310.7 err=0
+L2 gemma4_12b L2_len_in4096_out64 en think=False | n=3 tps=80.4 tok=64.0 W=308.8 err=0
+L2 gemma4_12b vl noimg | prompt_eval=20 t_img=None status=ok
+L2 gemma4_12b vl fixed_448x448 | prompt_eval=103 t_img=83 status=ok
+L2 gemma4_12b vl fixed_896x896 | prompt_eval=383 t_img=363 status=ok
+L2 gemma4_12b ctx=2048 spill=False | n=2 tps=81.8 tok=64.0 W=265.4 err=0
+L2 gemma4_12b ctx=8192 spill=False | n=2 tps=78.7 tok=64.0 W=305.2 err=0
+L2 gemma4_12b ctx=32768 spill=False | n=2 tps=75.5 tok=64.0 W=325.6 err=0
+L2 glm_ocr vl noimg | prompt_eval=17 t_img=None status=ok
+L2 glm_ocr vl fixed_448x448 | prompt_eval=275 t_img=258 status=ok
+L2 glm_ocr vl fixed_896x896 | prompt_eval=1043 t_img=1026 status=ok
+L2 qwen3p5_4b L2_len_in1200_out400 bn think=False | n=5 tps=148.5 tok=400.0 W=334.4 err=0
+L2 qwen3p5_4b L2_len_in1200_out400 en think=False | n=5 tps=146.9 tok=311.8 W=298.3 err=0
+L2 qwen3p5_4b L2_len_in1200_out64 bn think=False | n=3 tps=145.6 tok=64.0 W=333.0 err=0
+L2 qwen3p5_4b L2_len_in1200_out64 en think=False | n=3 tps=146.7 tok=64.0 W=328.9 err=0
+L2 qwen3p5_4b L2_len_in256_out400 bn think=False | n=3 tps=148.0 tok=369.0 W=331.4 err=0
+L2 qwen3p5_4b L2_len_in256_out400 en think=False | n=3 tps=149.4 tok=283.3 W=332.5 err=0
+L2 qwen3p5_4b L2_len_in256_out64 bn think=False | n=3 tps=149.7 tok=64.0 W=329.2 err=0
+L2 qwen3p5_4b L2_len_in256_out64 en think=False | n=3 tps=151.9 tok=64.0 W=332.9 err=0
+L2 qwen3p5_4b L2_len_in4096_out400 bn think=False | n=3 tps=144.2 tok=400.0 W=332.5 err=0
+L2 qwen3p5_4b L2_len_in4096_out400 en think=False | n=3 tps=143.4 tok=370.0 W=333.9 err=0
+L2 qwen3p5_4b L2_len_in4096_out64 bn think=False | n=3 tps=147.7 tok=64.0 W=318.3 err=0
+L2 qwen3p5_4b L2_len_in4096_out64 en think=False | n=3 tps=144.9 tok=64.0 W=327.9 err=0
+L2 qwen3p5_4b L2_think_in1200_out400 bn think=True | n=3 tps=141.0 tok=16384.0 W=345.1 err=0
+L2 qwen3p5_4b L2_think_in1200_out400 en think=True | n=3 tps=147.4 tok=3990.7 W=346.5 err=0
+L2 qwen3p5_4b vl noimg | prompt_eval=19 t_img=None status=ok
+L2 qwen3p5_4b vl fixed_448x448 | prompt_eval=217 t_img=198 status=ok
+L2 qwen3p5_4b vl fixed_896x896 | prompt_eval=805 t_img=786 status=ok
+L2 qwen3p5_4b ctx=2048 spill=False | n=2 tps=147.7 tok=64.0 W=225.4 err=0
+L2 qwen3p5_4b ctx=8192 spill=False | n=2 tps=141.0 tok=64.0 W=278.3 err=0
+L2 qwen3p5_4b ctx=32768 spill=False | n=2 tps=124.6 tok=64.0 W=317.9 err=0
+L2 qwen3p5_9b L2_len_in1200_out400 bn think=False | n=5 tps=105.4 tok=400.0 W=317.4 err=0
+L2 qwen3p5_9b L2_len_in1200_out400 en think=False | n=5 tps=105.5 tok=400.0 W=337.1 err=0
+L2 qwen3p5_9b L2_len_in1200_out64 bn think=False | n=3 tps=105.1 tok=64.0 W=330.8 err=0
+L2 qwen3p5_9b L2_len_in1200_out64 en think=False | n=3 tps=105.7 tok=64.0 W=330.5 err=0
+L2 qwen3p5_9b L2_len_in256_out400 bn think=False | n=3 tps=106.5 tok=400.0 W=336.9 err=0
+L2 qwen3p5_9b L2_len_in256_out400 en think=False | n=3 tps=106.3 tok=269.0 W=336.5 err=0
+L2 qwen3p5_9b L2_len_in256_out64 bn think=False | n=3 tps=107.1 tok=64.0 W=335.3 err=0
+L2 qwen3p5_9b L2_len_in256_out64 en think=False | n=3 tps=107.8 tok=64.0 W=334.7 err=0
+L2 qwen3p5_9b L2_len_in4096_out400 bn think=False | n=3 tps=104.6 tok=400.0 W=336.8 err=0
+L2 qwen3p5_9b L2_len_in4096_out400 en think=False | n=3 tps=104.7 tok=400.0 W=335.3 err=0
+L2 qwen3p5_9b L2_len_in4096_out64 bn think=False | n=3 tps=106.2 tok=64.0 W=326.0 err=0
+L2 qwen3p5_9b L2_len_in4096_out64 en think=False | n=3 tps=106.5 tok=64.0 W=329.2 err=0
+L2 qwen3p5_9b L2_think_in1200_out400 bn think=True | n=3 tps=103.3 tok=12802.3 W=340.8 err=0
+L2 qwen3p5_9b L2_think_in1200_out400 en think=True | n=3 tps=104.8 tok=8453.0 W=340.4 err=0
+L2 qwen3p5_9b vl noimg | prompt_eval=19 t_img=None status=ok
+L2 qwen3p5_9b vl fixed_448x448 | prompt_eval=217 t_img=198 status=ok
+L2 qwen3p5_9b vl fixed_896x896 | prompt_eval=805 t_img=786 status=ok
+L2 lfm3_vl_2b L2_len_in1200_out400 bn think=False | n=5 tps=296.2 tok=400.0 W=323.0 err=0
+L2 lfm3_vl_2b L2_len_in1200_out400 en think=False | n=5 tps=296.5 tok=335.4 W=322.7 err=0
+L2 lfm3_vl_2b L2_len_in1200_out64 bn think=False | n=3 tps=287.6 tok=64.0 W=333.4 err=0
+L2 lfm3_vl_2b L2_len_in1200_out64 en think=False | n=3 tps=291.4 tok=64.0 W=326.8 err=0
+L2 lfm3_vl_2b L2_len_in256_out400 bn think=False | n=3 tps=301.8 tok=330.7 W=286.3 err=0
+L2 lfm3_vl_2b L2_len_in256_out400 en think=False | n=3 tps=301.7 tok=301.7 W=320.0 err=0
+L2 lfm3_vl_2b L2_len_in256_out64 bn think=False | n=3 tps=297.9 tok=64.0 W=316.8 err=0
+L2 lfm3_vl_2b L2_len_in256_out64 en think=False | n=3 tps=301.3 tok=64.0 W=252.0 err=0
+L2 lfm3_vl_2b L2_len_in4096_out400 bn think=False | n=3 tps=294.4 tok=400.0 W=318.9 err=0
+L2 lfm3_vl_2b L2_len_in4096_out400 en think=False | n=3 tps=289.1 tok=61.7 W=323.7 err=0
+L2 lfm3_vl_2b L2_len_in4096_out64 bn think=False | n=3 tps=292.3 tok=64.0 W=227.8 err=0
+L2 lfm3_vl_2b L2_len_in4096_out64 en think=False | n=3 tps=287.8 tok=64.0 W=323.2 err=0
+L2 lfm3_vl_2b vl noimg | prompt_eval=18 t_img=None status=ok
+L2 lfm3_vl_2b vl fixed_448x448 | prompt_eval=216 t_img=198 status=ok
+L2 lfm3_vl_2b vl fixed_896x896 | prompt_eval=804 t_img=786 status=ok
+L2 lfm3_1p7b L2_len_in1200_out400 bn think=False | n=5 tps=302.9 tok=400.0 W=320.8 err=0
+L2 lfm3_1p7b L2_len_in1200_out400 en think=False | n=5 tps=302.6 tok=400.0 W=277.6 err=0
+L2 lfm3_1p7b L2_len_in1200_out64 bn think=False | n=3 tps=295.4 tok=64.0 W=335.9 err=0
+L2 lfm3_1p7b L2_len_in1200_out64 en think=False | n=3 tps=294.9 tok=64.0 W=326.1 err=0
+L2 lfm3_1p7b L2_len_in256_out400 bn think=False | n=3 tps=307.5 tok=400.0 W=319.5 err=0
+L2 lfm3_1p7b L2_len_in256_out400 en think=False | n=3 tps=301.5 tok=400.0 W=324.4 err=0
+L2 lfm3_1p7b L2_len_in256_out64 bn think=False | n=3 tps=306.5 tok=64.0 W=327.6 err=0
+L2 lfm3_1p7b L2_len_in256_out64 en think=False | n=3 tps=312.0 tok=64.0 W=318.6 err=0
+L2 lfm3_1p7b L2_len_in4096_out400 bn think=False | n=3 tps=297.4 tok=380.7 W=322.2 err=0
+L2 lfm3_1p7b L2_len_in4096_out400 en think=False | n=3 tps=300.9 tok=400.0 W=314.0 err=0
+L2 lfm3_1p7b L2_len_in4096_out64 bn think=False | n=3 tps=297.5 tok=64.0 W=323.0 err=0
+L2 lfm3_1p7b L2_len_in4096_out64 en think=False | n=3 tps=298.5 tok=64.0 W=323.6 err=0
+L2 lfm3_1p7b L2_think_in1200_out400 bn think=True | n=3 tps=293.5 tok=11615.0 W=339.6 err=0
+L2 lfm3_1p7b L2_think_in1200_out400 en think=True | n=3 tps=299.8 tok=4943.3 W=346.3 err=0
+L2 lfm3_1p7b ctx=2048 spill=False | n=2 tps=253.0 tok=64.0 W=166.0 err=0
+L2 lfm3_1p7b ctx=8192 spill=False | n=2 tps=245.8 tok=64.0 W=216.6 err=0
+L2 lfm3_1p7b ctx=32768 spill=False | n=2 tps=255.5 tok=64.0 W=286.4 err=0
+[L2] restarting ollama with OLLAMA_NUM_PARALLEL=1
+L2 lfm3_1p7b concurrency k=1 | n=5 tps=304.6 tok=400.0 W=274.8 err=0
+L2 qwen3p5_4b concurrency k=1 | n=5 tps=148.8 tok=400.0 W=310.8 err=0
+L2 qwen3p5_9b concurrency k=1 | n=5 tps=106.1 tok=400.0 W=317.5 err=0
+[L2] restarting ollama with OLLAMA_NUM_PARALLEL=4
+L2 lfm3_1p7b concurrency k=4 | n=20 tps=149.0 tok=397.5 W=283.4 err=0
+L2 qwen3p5_4b concurrency k=4 | n=20 tps=149.4 tok=400.0 W=332.2 err=0
+L2 qwen3p5_9b concurrency k=4 | n=20 tps=105.0 tok=398.1 W=333.8 err=0
+[L2] restarting ollama with OLLAMA_NUM_PARALLEL=8
+L2 lfm3_1p7b concurrency k=8 | n=40 tps=85.5 tok=399.8 W=283.4 err=0
+L2 qwen3p5_4b concurrency k=8 | n=40 tps=145.4 tok=400.0 W=336.5 err=0
+L2 qwen3p5_9b concurrency k=8 | n=40 tps=104.7 tok=400.0 W=336.7 err=0
+[L2] restoring ollama serve with default settings (OLLAMA_NUM_PARALLEL unset)

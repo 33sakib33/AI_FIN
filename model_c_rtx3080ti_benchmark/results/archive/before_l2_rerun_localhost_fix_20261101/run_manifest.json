@@ -1,0 +1,430 @@
+{
+  "verified_at_start": "2026-10-29T13:19:11",
+  "verified_at_end": "2026-10-29T13:21:27",
+  "ollama_version": "0.40.13",
+  "gpu": {
+    "telemetry_source": "nvml",
+    "nvml_energy_counter": true,
+    "gpu_name": "NVIDIA GeForce RTX 3080 Ti",
+    "driver_version": "610.88",
+    "cuda_driver_version": "13.3",
+    "vbios_version": "94.02.71.80.52",
+    "power_limit_w": 350.0,
+    "enforced_power_limit_w": 350.0,
+    "vram_total_mb": 12288.0
+  },
+  "packages": {
+    "datasets": "5.1.0",
+    "transformers": "5.21.0",
+    "tiktoken": "0.14.0",
+    "huggingface_hub": "2.3.0",
+    "pyarrow": "26.0.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "nvidia-ml-py": "13.615.71",
+    "torch": "not_installed",
+    "easyocr": "not_installed",
+    "rouge-score": "0.1.2",
+    "regex": "2026.9.29",
+    "rapidfuzz": "3.14.6",
+    "Pillow": "13.0.0",
+    "python": "3.12.10"
+  },
+  "git_commit": "NA (git not installed)",
+  "config_sha256_16": "b4480a9da20d5b62",
+  "models": {
+    "lfm3_1p7b": {
+      "tag": "hf.co/LiquidAI/LFM3-1.7B-GGUF:Q4_K_M",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "6adbd51f10db2d188766dcf4b8c61ee965ae59070bff81da33f5e3da19de0391",
+      "quant": "Q4_K_M",
+      "family": "lfm3",
+      "parameter_size": "1.73B",
+      "architecture": "lfm3",
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ],
+      "load_test": "ok"
+    },
+    "lfm3_vl_2b": {
+      "tag": "hf.co/LiquidAI/LFM3-VL-2B-GGUF:Q4_K_M",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "28d70520a0106d67c1db1b2547ebce2fe95f48596f278e22c46b50754a64e1fb",
+      "quant": "Q4_K_M",
+      "family": "lfm3",
+      "parameter_size": "1.73B",
+      "architecture": "lfm3",
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion",
+        "vision"
+      ],
+      "load_test": "ok"
+    },
+    "qwen3p5_4b": {
+      "tag": "qwen3.5:4b",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "quant": "Q4_K_M",
+      "family": "qwen35",
+      "parameter_size": "4.2B",
+      "architecture": "qwen35",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "load_test": "ok"
+    },
+    "qwen3p5_9b": {
+      "tag": "qwen3.5:9b",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "quant": "Q4_K_M",
+      "family": "qwen35",
+      "parameter_size": "9.0B",
+      "architecture": "qwen35",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "load_test": "ok"
+    },
+    "gemma4_12b": {
+      "tag": "gemma4:12b-it-qat",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+      "quant": "Q4_0",
+      "family": "gemma4",
+      "parameter_size": "11.9B",
+      "architecture": "gemma4",
+      "capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "load_test": "ok"
+    },
+    "gemma4_e4b": {
+      "tag": "gemma4:e4b",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "quant": "Q4_K_M",
+      "family": "gemma4",
+      "parameter_size": "7.5B",
+      "architecture": "gemma4",
+      "capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "load_test": "ok"
+    },
+    "glm_ocr": {
+      "tag": "glm-ocr",
+      "status": "ok",
+      "local": true,
+      "resolved_via": "ollama show",
+      "digest": "89d735dd9c07791953756edd275e5501464df61288b1cd5486c5c50c8c058b32",
+      "quant": "F16",
+      "family": "glm4",
+      "parameter_size": "891.14M",
+      "architecture": "glm4",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ],
+      "load_test": "ok"
+    },
+    "easyocr": {
+      "tag": "easyocr",
+      "status": "not_found",
+      "engine": "easyocr",
+      "reason": "pip package missing"
+    }
+  },
+  "datasets": {
+    "t1": {
+      "id": "facebook/belebele",
+      "status": "ok",
+      "gated": false,
+      "sha": "7899cdfa4e1e0d733fd77c848e2c273cb1d32be2"
+    },
+    "t2": {
+      "id": "CohereLabs/Global-MMLU-Lite",
+      "status": "ok",
+      "gated": false,
+      "sha": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+    },
+    "t3": {
+      "id": "csebuetnlp/xlsum",
+      "status": "ok",
+      "gated": false,
+      "sha": "30fece425f9a3866e04321773ca7a80056d55ca6"
+    },
+    "t4": {
+      "id": "arobin79/bangla-ocr-validation_data_printed",
+      "status": "ok",
+      "gated": false,
+      "sha": "17f131ca421cf85365bf4f43a63c631f780b2745"
+    },
+    "t5": {
+      "id": "naver-clova-ix/cord-v2",
+      "status": "ok",
+      "gated": false,
+      "sha": "7f0115a4b758a71d6473b8d085751692da2fef98"
+    },
+    "t6": {
+      "id": "introvoyz043/mvtec-ad",
+      "status": "ok",
+      "gated": false,
+      "sha": "e98cbb65294fec2035a39d464e3089728895db82"
+    },
+    "flores": {
+      "id": "openlanguagedata/flores_plus",
+      "status": "gated_no_access",
+      "gated": true
+    }
+  },
+  "tokenizers": {
+    "lfm3_1p7b": {
+      "id": "LiquidAI/LFM3-1.7B",
+      "status": "ok",
+      "gated": false,
+      "sha": "ac2586a34f1a1c03329dbdcdefabd8b6478ddaa7"
+    },
+    "lfm3_vl_2b": {
+      "id": "LiquidAI/LFM3-VL-2B",
+      "status": "ok",
+      "gated": false,
+      "sha": "ba44bd51db20a2753f28c273a1571ccaa210d954"
+    },
+    "qwen3p5_4b": {
+      "id": "Qwen/Qwen3.5-4B",
+      "status": "ok",
+      "gated": false,
+      "sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "qwen3p5_9b": {
+      "id": "Qwen/Qwen3.5-9B",
+      "status": "ok",
+      "gated": false,
+      "sha": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "gemma4_12b": {
+      "id": "google/gemma-4-12b-it",
+      "status": "ok",
+      "gated": false,
+      "sha": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7"
+    },
+    "gemma4_e4b": {
+      "id": "google/gemma-4-e4b-it",
+      "status": "ok",
+      "gated": false,
+      "sha": "ee0ef6023621cff504d758262d4e04895a5af4a2"
+    },
+    "glm_ocr": {
+      "id": "zai-org/GLM-OCR",
+      "status": "ok",
+      "gated": false,
+      "sha": "2e85a62840ccac27daa451df36c736c4636b8628"
+    },
+    "proxy_o200k": {
+      "id": "o200k_base",
+      "status": "ok"
+    },
+    "proxy_gemma": {
+      "id": "google/gemma-4-12b-it",
+      "status": "ok",
+      "gated": false,
+      "sha": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7"
+    },
+    "proxy_anthropic_count": {
+      "id": "anthropic count_tokens",
+      "status": "excluded"
+    }
+  },
+  "anthropic_count_tokens": false,
+  "power_limit_note": "recorded only; never changed by this suite",
+  "runs": [
+    {
+      "run_id": "L2-20261029T030656-eb97bb",
+      "layer": "L2",
+      "parts": "length,thinking,vl,context",
+      "smoke": true,
+      "start": "2026-10-29T03:06:56",
+      "end": "2026-10-29T03:08:07",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 5.0
+    },
+    {
+      "run_id": "L3-smoke-20261029T030812-6a9130",
+      "layer": "L3",
+      "smoke": true,
+      "tasks": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "models": [
+        "gemma4_e4b",
+        "qwen3p5_4b"
+      ],
+      "start": "2026-10-29T03:08:12",
+      "end": "2026-10-29T03:20:32",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 5.0
+    },
+    {
+      "run_id": "L3-smoke-20261029T032435-edb9be",
+      "layer": "L3",
+      "smoke": true,
+      "tasks": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "models": [
+        "qwen3p5_4b"
+      ],
+      "start": "2026-10-29T03:24:35",
+      "end": "2026-10-29T03:40:22",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 5.0
+    },
+    {
+      "run_id": "L3-smoke-20261029T035838-f8aac4",
+      "layer": "L3",
+      "smoke": true,
+      "tasks": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "models": [
+        "qwen3p5_4b"
+      ],
+      "start": "2026-10-29T03:58:38",
+      "end": "2026-10-29T04:18:04",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 5.0
+    },
+    {
+      "run_id": "L3-smoke-20261029T155033-b91c36",
+      "layer": "L3",
+      "smoke": true,
+      "tasks": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "models": [
+        "lfm3_vl_2b",
+        "lfm3_1p7b"
+      ],
+      "start": "2026-10-29T15:50:33",
+      "end": "2026-10-29T16:00:22",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 5.0
+    },
+    {
+      "run_id": "L2-20261029T160137-cb61d2",
+      "layer": "L2",
+      "parts": "length,thinking,vl,context",
+      "smoke": false,
+      "start": "2026-10-29T16:01:37",
+      "end": "2026-10-29T17:11:48",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 60
+    },
+    {
+      "run_id": "L3-20261029T171149-1a85f8",
+      "layer": "L3",
+      "smoke": false,
+      "tasks": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "models": [
+        "qwen3p5_4b",
+        "glm_ocr",
+        "qwen3p5_9b",
+        "gemma4_e4b",
+        "lfm3_vl_2b",
+        "lfm3_1p7b",
+        "gemma4_12b"
+      ],
+      "start": "2026-10-29T17:11:49",
+      "end": "2026-10-29T20:42:24",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 60
+    },
+    {
+      "run_id": "L2-20261029T204225-3a33d1",
+      "layer": "L2",
+      "parts": "concurrency",
+      "smoke": false,
+      "start": "2026-10-29T20:42:25",
+      "end": "2026-10-29T21:19:52",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 60
+    },
+    {
+      "run_id": "L3-20261029T214828-93932e",
+      "layer": "L3",
+      "smoke": false,
+      "tasks": [
+        "t2"
+      ],
+      "models": [
+        "lfm3_vl_2b",
+        "lfm3_1p7b",
+        "gemma4_12b"
+      ],
+      "start": "2026-10-29T21:48:28",
+      "end": "2026-10-29T22:25:46",
+      "telemetry_source": "nvml",
+      "idle_baseline_s": 60
+    }
+  ]
+}

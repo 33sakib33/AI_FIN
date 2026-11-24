@@ -1,0 +1,170 @@
+model,task,language,think,subgroup,language_label,metric,n,mean,ci_lo,ci_hi,n_requests,n_timeout,n_error,parse_fail_rate,json_valid_rate,mean_eval_count,mean_prompt_eval_count,mean_energy_j,mean_e2e_s,note,macro_f1,wer_mean,precision_defect,recall_defect,macro_recall,em_mean
+gemma4_e4b,t1,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,37.0,231.5,229.353,2.65362,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t1,bn_latn,False,all,romanized Bangla (transliterated),accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,56.5,314.5,211.6765,2.99089,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t1,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,45.0,223.5,232.798,2.5854850000000003,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t10,bl,False,all,Banglish (romanized / code-mixed Bangla),accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,7.0,86.0,24.8275,0.10683414999999999,pilot/indicative,1.0,NA,NA,NA,NA,NA
+gemma4_e4b,t10,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.0,64.0,22.988500000000002,0.08678605,pilot/indicative,0.5,NA,NA,NA,NA,NA
+gemma4_e4b,t11,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,1.0,7.0,103.5,29.543499999999998,0.136554,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t12,bn2en,False,all,Bangla to English,chrf,2,59.50335,48.6823,70.3244,2,0,0,0.0,NA,24.0,52.5,54.4135,0.1730575,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t12,en2bn,False,all,English to Bangla,chrf,2,53.715,36.9823,70.4477,2,0,0,0.0,NA,27.0,45.5,72.893,0.23591299999999998,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t13,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.0,94.0,18.08,0.13199349999999999,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t2,bn,False,all,Bangla,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,2.0,93.0,135.138,2.35876,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t2,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,2.0,82.5,96.195,2.34663,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,68.0,860.0,326.726,2.7718,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,bn,False,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,60.5,627.5,273.991,2.86175,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,en,False,multi_passage_~1200tok,English,rougeL_en,1,0.218182,NA,NA,1,0,0,0.0,NA,69.0,1276.0,341.555,2.90876,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,en,False,single,English,rougeL_en,2,0.188811,0.121212,0.25641,2,0,0,0.0,NA,53.5,713.5,253.15949999999998,2.71195,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t4,bn,False,line,Bangla,cer_grapheme,1,0.047619,NA,NA,1,0,0,0.0,NA,19.0,105.0,572.043,12.008,pilot/indicative,NA,0.181818,NA,NA,NA,NA
+gemma4_e4b,t4,bn,False,page,Bangla,cer_grapheme,1,0.126984,NA,NA,1,0,0,0.0,NA,509.0,571.0,1565.72,6.63417,pilot/indicative,NA,0.259259,NA,NA,NA,NA
+gemma4_e4b,t4b,bn,False,all,Bangla,cer_grapheme,2,0.5453954999999999,0.285481,0.80531,2,0,0,0.0,NA,147.0,191.0,480.923,1.552551,pilot/indicative,NA,0.7373825,NA,NA,NA,NA
+gemma4_e4b,t5,en,False,all,English,field_f1,2,0.8434345,0.777778,0.909091,2,0,0,0.0,1.0,98.5,431.0,325.627,2.933835,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t6,bn,False,all,Bangla,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,41.5,552.0,260.88,2.848565,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t6,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,44.5,534.0,276.379,2.845775,pilot/indicative,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t6b,bn,False,all,Bangla,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,19.0,959.0,184.61700000000002,0.754155,pilot/indicative,1.0,NA,NA,NA,1.0,NA
+gemma4_e4b,t6b,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,19.0,922.0,62.1785,0.3852355,pilot/indicative,1.0,NA,NA,NA,1.0,NA
+gemma4_e4b,t7,bn,False,all,Bangla,cer_grapheme,2,0.54386,0.421053,0.666667,2,0,0,0.0,NA,8.0,137.5,53.446,0.2165955,pilot/indicative,NA,0.9,NA,NA,NA,NA
+gemma4_e4b,t8,bn,False,all,Bangla,token_f1,2,0.0,0.0,0.0,2,0,0,0.0,1.0,5.0,918.0,149.5045,0.6064944999999999,pilot/indicative,NA,NA,NA,NA,NA,0.0
+gemma4_e4b,t8,en,False,all,English,token_f1,2,0.0,0.0,0.0,2,0,0,0.0,1.0,5.0,894.5,163.36950000000002,0.6650210000000001,pilot/indicative,NA,NA,NA,NA,NA,0.0
+gemma4_e4b,t9,bl,False,all,Banglish (romanized / code-mixed Bangla),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.0,148.5,20.326999999999998,0.103009,pilot/indicative,0.5,NA,NA,NA,NA,NA
+gemma4_e4b,t9,bn,False,all,Bangla,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,9.0,132.5,17.724,0.11146,pilot/indicative,1.0,NA,NA,NA,NA,NA
+gemma4_e4b,t9,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,9.5,130.5,19.8565,0.25008600000000003,pilot/indicative,1.0,NA,NA,NA,NA,NA
+glm_ocr,t4b,bn,False,all,Bangla,cer_grapheme,2,1.075808,0.477876,1.67374,2,0,0,0.0,NA,1030.5,408.5,953.53,2.9237604999999998,pilot/indicative,NA,1.1593385,NA,NA,NA,NA
+glm_ocr,t7,bn,False,all,Bangla,cer_grapheme,2,0.9320174999999999,0.916667,0.947368,2,0,0,0.0,NA,26.5,246.5,33.489000000000004,0.1641785,pilot/indicative,NA,1.5333350000000001,NA,NA,NA,NA
+lfm3_1p7b,t1,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,1.0,65.0,421.0,176.5305,2.63857,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t1,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,3970.0,420.0,4787.745,16.461585,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t1,bn_latn,False,all,romanized Bangla (transliterated),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,83.5,327.5,194.221,2.63028,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t1,bn_latn,True,all,romanized Bangla (transliterated),accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,6663.5,326.5,7943.469999999999,25.75425,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t1,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,44.5,221.5,204.61599999999999,2.429255,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t1,en,True,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,1214.0,220.5,1509.5900000000001,6.65081,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t10,bl,False,all,Banglish (romanized / code-mixed Bangla),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,8.5,93.5,9.8505,0.0678616,pilot/indicative,0.5,NA,NA,NA,NA,NA
+lfm3_1p7b,t10,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,8.5,114.5,18.587500000000002,0.06797185,pilot/indicative,0.5,NA,NA,NA,NA,NA
+lfm3_1p7b,t11,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.0,199.0,6.041,0.05930905,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t12,bn2en,False,all,Bangla to English,chrf,2,30.76025,29.4034,32.1171,2,0,0,0.0,NA,140.0,115.0,138.707,0.4732105,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t12,en2bn,False,all,English to Bangla,chrf,2,33.0245,32.6227,33.4263,2,0,0,0.0,NA,73.0,50.0,86.159,0.2774415,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t13,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,1.0,7.0,156.0,27.1815,0.061547500000000005,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t2,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.5,NA,8.0,128.5,184.4025,2.23541,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t2,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,NA,2259.0,127.5,2743.615,10.044015,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t2,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,4.0,82.5,129.89350000000002,2.3394500000000003,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t2,en,True,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,NA,1379.5,81.5,1725.7015,7.2288,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,166.0,2079.0,349.216,2.9651,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,False,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,172.5,1473.5,391.97299999999996,2.88087,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,True,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,4189.0,2078.0,5157.13,17.6108,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,True,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,4525.5,1472.5,5589.51,18.7237,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,False,multi_passage_~1200tok,English,rougeL_en,1,0.15942,NA,NA,1,0,0,0.0,NA,113.0,1305.0,282.678,2.81602,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,False,single,English,rougeL_en,2,0.1577135,0.14876,0.166667,2,0,0,0.0,NA,93.5,727.5,255.17899999999997,2.66218,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,True,multi_passage_~1200tok,English,rougeL_en,1,0.181818,NA,NA,1,0,0,0.0,NA,1106.0,1304.0,1469.98,6.36735,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,True,single,English,rougeL_en,2,0.134112,0.1,0.168224,2,0,0,0.0,NA,962.5,726.5,1264.7,5.657579999999999,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t9,bl,False,all,Banglish (romanized / code-mixed Bangla),accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,9.5,142.5,15.370000000000001,0.0653327,pilot/indicative,1.0,NA,NA,NA,NA,NA
+lfm3_1p7b,t9,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,8.5,194.0,16.7325,0.06617965,pilot/indicative,0.5,NA,NA,NA,NA,NA
+lfm3_1p7b,t9,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,10.0,123.5,4.976,0.08399535,pilot/indicative,1.0,NA,NA,NA,NA,NA
+lfm3_vl_2b,t1,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,35.0,421.0,163.651,2.520775,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t1,bn_latn,False,all,romanized Bangla (transliterated),accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,39.5,327.5,160.8025,2.383705,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t1,en,False,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,44.0,221.5,203.709,2.3534800000000002,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t2,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,1.0,NA,8.0,128.5,203.76850000000002,2.2425100000000002,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t2,en,False,all,English,accuracy,2,0.0,0.0,0.0,2,0,0,1.0,NA,8.0,82.5,84.782,2.32995,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,123.0,2079.0,283.233,2.7927,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,bn,False,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,97.0,1473.5,292.5725,2.5658000000000003,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,en,False,multi_passage_~1200tok,English,rougeL_en,1,0.18018,NA,NA,1,0,0,0.0,NA,73.0,1305.0,236.461,2.59802,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,en,False,single,English,rougeL_en,2,0.1710735,0.109589,0.232558,2,0,0,0.0,NA,63.5,727.5,182.93599999999998,2.5258450000000003,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t4,bn,False,line,Bangla,cer_grapheme,1,0.238095,NA,NA,1,0,0,0.0,NA,38.0,105.0,223.861,2.6656,pilot/indicative,NA,0.727273,NA,NA,NA,NA
+lfm3_vl_2b,t4,bn,False,page,Bangla,cer_grapheme,1,0.348273,NA,NA,1,0,0,0.0,NA,985.0,1233.0,1228.35,5.81147,pilot/indicative,NA,0.644444,NA,NA,NA,NA
+lfm3_vl_2b,t4b,bn,False,all,Bangla,cer_grapheme,2,0.40819150000000004,0.300885,0.515498,2,0,0,0.0,NA,325.5,342.0,349.283,1.3203559999999999,pilot/indicative,NA,0.6923215,NA,NA,NA,NA
+lfm3_vl_2b,t5,en,False,all,English,field_f1,2,0.830303,0.727273,0.933333,2,0,0,0.0,1.0,88.5,834.0,287.2765,2.792075,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t6,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,48.0,1218.0,205.36399999999998,2.85634,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t6,en,False,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,48.0,1121.0,234.72050000000002,2.719975,pilot/indicative,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t6b,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,1.0,19.0,2128.0,124.2635,0.525792,pilot/indicative,0.0,NA,NA,NA,0.0,NA
+lfm3_vl_2b,t6b,en,False,all,English,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,1.0,18.5,2002.0,121.503,0.554468,pilot/indicative,0.0,NA,NA,NA,0.0,NA
+lfm3_vl_2b,t7,bn,False,all,Bangla,cer_grapheme,2,1.0723685,0.894737,1.25,2,0,0,0.0,NA,14.5,226.5,20.422,0.1220835,pilot/indicative,NA,1.0,NA,NA,NA,NA
+lfm3_vl_2b,t8,bn,False,all,Bangla,token_f1,2,0.0,0.0,0.0,2,0,0,0.0,1.0,28.5,2083.0,126.561,0.444125,pilot/indicative,NA,NA,NA,NA,NA,0.0
+lfm3_vl_2b,t8,en,False,all,English,token_f1,2,0.0,0.0,0.0,2,0,0,0.0,1.0,18.5,1973.5,118.298,0.521293,pilot/indicative,NA,NA,NA,NA,NA,0.0
+qwen3p5_4b,t1,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,71.5,366.5,318.25350000000003,2.8171600000000003,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t1,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7781.0,364.5,18822.15,58.07745,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t1,bn_latn,False,all,romanized Bangla (transliterated),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,93.0,327.0,328.352,3.046675,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t1,bn_latn,True,all,romanized Bangla (transliterated),accuracy,2,0.0,0.0,0.0,2,0,0,0.5,0.5,10467.0,325.0,25032.05,78.8827,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t1,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,41.5,226.0,246.9015,2.62583,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t1,en,True,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,1102.5,224.0,2771.61,10.010729999999999,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t10,bl,False,all,Banglish (romanized / code-mixed Bangla),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,8.0,93.0,31.936500000000002,0.15520050000000002,pilot/indicative,0.3333333333333333,NA,NA,NA,NA,NA
+qwen3p5_4b,t10,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,8.0,96.5,44.9835,0.1649385,pilot/indicative,0.5,NA,NA,NA,NA,NA
+qwen3p5_4b,t11,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.0,180.0,38.5995,0.1252585,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t12,bn2en,False,all,Bangla to English,chrf,2,53.541650000000004,41.1398,65.9435,2,0,0,0.0,NA,26.5,102.0,83.9745,0.2571805,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t12,en2bn,False,all,English to Bangla,chrf,2,30.99315,21.6726,40.3137,2,0,0,0.0,NA,48.0,49.5,120.027,0.39629749999999997,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t13,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.0,150.0,22.618000000000002,0.1272025,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t2,bn,False,all,Bangla,accuracy,2,0.0,0.0,0.0,2,0,0,0.0,NA,2.0,123.5,185.886,2.299405,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t2,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,NA,2941.5,121.5,7242.805,23.068550000000002,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t2,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,NA,2.0,85.5,128.405,2.334665,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t2,en,True,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.5,NA,8496.5,83.5,19940.664999999997,65.53199000000001,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,167.0,1625.0,629.031,3.69417,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,False,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,127.5,1151.5,537.9159999999999,3.26262,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,True,multi_passage_~1200tok,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,1,0,0,0.0,NA,5389.0,1623.0,12121.5,40.4265,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,True,single,Bangla,rougeL_bn_unavailable_needs_multilingual_rouge,0,NA,NA,NA,2,0,0,0.0,NA,11667.0,1149.5,26543.65,87.0805,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,False,multi_passage_~1200tok,English,rougeL_en,1,0.174757,NA,NA,1,0,0,0.0,NA,57.0,1257.0,342.05,2.89338,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,False,single,English,rougeL_en,2,0.14899,0.136364,0.161616,2,0,0,0.0,NA,77.5,704.0,364.765,2.9655,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,True,multi_passage_~1200tok,English,rougeL_en,1,0.169811,NA,NA,1,0,0,0.0,NA,2859.0,1255.0,6797.41,22.6459,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,True,single,English,rougeL_en,2,0.1640795,0.146341,0.181818,2,0,0,0.0,NA,2598.5,702.0,6143.08,20.9139,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t4,bn,False,line,Bangla,cer_grapheme,1,0.0,NA,NA,1,0,0,0.0,NA,31.0,106.0,261.621,2.86126,pilot/indicative,NA,0.0,NA,NA,NA,NA
+qwen3p5_4b,t4,bn,False,page,Bangla,cer_grapheme,1,0.0522876,NA,NA,1,0,0,0.0,NA,755.0,1234.0,2019.69,7.90268,pilot/indicative,NA,0.140741,NA,NA,NA,NA
+qwen3p5_4b,t4,bn,True,line,Bangla,cer_grapheme,1,0.0,NA,NA,1,0,0,0.0,NA,4381.0,104.0,10426.6,33.2582,pilot/indicative,NA,0.0,NA,NA,NA,NA
+qwen3p5_4b,t4,bn,True,page,Bangla,cer_grapheme,1,0.0448179,NA,NA,1,0,0,0.0,NA,9546.0,1232.0,21763.2,72.816,pilot/indicative,NA,0.118519,NA,NA,NA,NA
+qwen3p5_4b,t4b,bn,False,all,Bangla,cer_grapheme,2,0.11777974999999999,0.0707965,0.164763,2,0,0,0.0,NA,260.5,343.0,643.5835,1.9687480000000002,pilot/indicative,NA,0.294701,NA,NA,NA,NA
+qwen3p5_4b,t5,en,False,all,English,field_f1,2,0.9666665,0.933333,1.0,2,0,0,0.0,1.0,141.0,837.0,576.6755,3.6447950000000002,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t5,en,True,all,English,field_f1,2,1.0,1.0,1.0,2,0,0,0.0,1.0,5590.0,835.0,13004.62,42.93815,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t6,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,56.0,1187.0,387.6985,3.1102,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t6,bn,True,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,895.5,1185.0,2298.365,8.61056,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t6,en,False,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,40.5,1122.0,337.737,3.02002,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t6,en,True,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,274.5,1120.0,958.8325,4.748525,pilot/indicative,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t6b,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,38.0,2098.0,319.11749999999995,1.116225,pilot/indicative,0.5,NA,NA,NA,0.5,NA
+qwen3p5_4b,t6b,en,False,all,English,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,17.5,1999.0,277.33799999999997,0.965462,pilot/indicative,0.3333333333333333,NA,NA,NA,0.5,NA
+qwen3p5_4b,t7,bn,False,all,Bangla,cer_grapheme,2,0.747807,0.578947,0.916667,2,0,0,0.0,NA,13.5,226.5,70.4285,0.298817,pilot/indicative,NA,0.9,NA,NA,NA,NA
+qwen3p5_4b,t8,bn,False,all,Bangla,token_f1,2,0.0,0.0,0.0,2,0,0,0.0,1.0,7.0,2046.0,235.09300000000002,0.861703,pilot/indicative,NA,NA,NA,NA,NA,0.0
+qwen3p5_4b,t8,en,False,all,English,token_f1,2,0.0,0.0,0.0,2,0,0,0.0,1.0,8.0,1975.0,252.361,0.9642455,pilot/indicative,NA,NA,NA,NA,NA,0.0
+qwen3p5_4b,t9,bl,False,all,Banglish (romanized / code-mixed Bangla),accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,7.5,137.5,36.3675,0.1210375,pilot/indicative,0.5,NA,NA,NA,NA,NA
+qwen3p5_4b,t9,bn,False,all,Bangla,accuracy,2,0.5,0.0,1.0,2,0,0,0.0,1.0,8.5,166.0,21.6885,0.16455399999999998,pilot/indicative,0.5,NA,NA,NA,NA,NA
+qwen3p5_4b,t9,en,False,all,English,accuracy,2,1.0,1.0,1.0,2,0,0,0.0,1.0,9.0,119.5,37.053,0.294805,pilot/indicative,1.0,NA,NA,NA,NA,NA
+gemma4_e4b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_ws_bn,1,0.240964,NA,NA,1,0,0,0.0,NA,68.0,860.0,326.726,2.7718,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,bn,False,multi_passage_~1200tok,Bangla,chrf_bn,1,38.0065,NA,NA,1,0,0,0.0,NA,68.0,860.0,326.726,2.7718,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,bn,False,single,Bangla,rougeL_ws_bn,2,0.174485,0.131579,0.217391,2,0,0,0.0,NA,60.5,627.5,273.991,2.86175,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,bn,False,single,Bangla,chrf_bn,2,37.92985,36.4078,39.4519,2,0,0,0.0,NA,60.5,627.5,273.991,2.86175,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,en,False,multi_passage_~1200tok,English,rougeL_ws_en,1,0.2,NA,NA,1,0,0,0.0,NA,69.0,1276.0,341.555,2.90876,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,en,False,multi_passage_~1200tok,English,chrf_en,1,39.3115,NA,NA,1,0,0,0.0,NA,69.0,1276.0,341.555,2.90876,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,en,False,single,English,rougeL_ws_en,2,0.1759905,0.121212,0.230769,2,0,0,0.0,NA,53.5,713.5,253.15949999999998,2.71195,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+gemma4_e4b,t3,en,False,single,English,chrf_en,2,35.8892,30.1801,41.5983,2,0,0,0.0,NA,53.5,713.5,253.15949999999998,2.71195,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_ws_bn,1,0.204545,NA,NA,1,0,0,0.0,NA,166.0,2079.0,349.216,2.9651,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,False,multi_passage_~1200tok,Bangla,chrf_bn,1,38.54,NA,NA,1,0,0,0.0,NA,166.0,2079.0,349.216,2.9651,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,False,single,Bangla,rougeL_ws_bn,2,0.154356,0.121212,0.1875,2,0,0,0.0,NA,172.5,1473.5,391.97299999999996,2.88087,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,False,single,Bangla,chrf_bn,2,32.0753,29.514,34.6366,2,0,0,0.0,NA,172.5,1473.5,391.97299999999996,2.88087,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,True,multi_passage_~1200tok,Bangla,rougeL_ws_bn,1,0.171429,NA,NA,1,0,0,0.0,NA,4189.0,2078.0,5157.13,17.6108,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,True,multi_passage_~1200tok,Bangla,chrf_bn,1,39.0284,NA,NA,1,0,0,0.0,NA,4189.0,2078.0,5157.13,17.6108,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,True,single,Bangla,rougeL_ws_bn,2,0.1321015,0.102041,0.162162,2,0,0,0.0,NA,4525.5,1472.5,5589.51,18.7237,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,bn,True,single,Bangla,chrf_bn,2,34.300799999999995,33.5186,35.083,2,0,0,0.0,NA,4525.5,1472.5,5589.51,18.7237,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,False,multi_passage_~1200tok,English,rougeL_ws_en,1,0.144928,NA,NA,1,0,0,0.0,NA,113.0,1305.0,282.678,2.81602,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,False,multi_passage_~1200tok,English,chrf_en,1,31.01,NA,NA,1,0,0,0.0,NA,113.0,1305.0,282.678,2.81602,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,False,single,English,rougeL_ws_en,2,0.1577135,0.14876,0.166667,2,0,0,0.0,NA,93.5,727.5,255.17899999999997,2.66218,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,False,single,English,chrf_en,2,33.2685,32.9693,33.5677,2,0,0,0.0,NA,93.5,727.5,255.17899999999997,2.66218,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,True,multi_passage_~1200tok,English,rougeL_ws_en,1,0.181818,NA,NA,1,0,0,0.0,NA,1106.0,1304.0,1469.98,6.36735,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,True,multi_passage_~1200tok,English,chrf_en,1,35.6902,NA,NA,1,0,0,0.0,NA,1106.0,1304.0,1469.98,6.36735,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,True,single,English,rougeL_ws_en,2,0.134112,0.1,0.168224,2,0,0,0.0,NA,962.5,726.5,1264.7,5.657579999999999,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_1p7b,t3,en,True,single,English,chrf_en,2,31.7791,27.8509,35.7073,2,0,0,0.0,NA,962.5,726.5,1264.7,5.657579999999999,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_ws_bn,1,0.136986,NA,NA,1,0,0,0.0,NA,123.0,2079.0,283.233,2.7927,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,bn,False,multi_passage_~1200tok,Bangla,chrf_bn,1,26.516,NA,NA,1,0,0,0.0,NA,123.0,2079.0,283.233,2.7927,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,bn,False,single,Bangla,rougeL_ws_bn,2,0.1679035,0.090909,0.244898,2,0,0,0.0,NA,97.0,1473.5,292.5725,2.5658000000000003,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,bn,False,single,Bangla,chrf_bn,2,30.68,18.7647,42.5953,2,0,0,0.0,NA,97.0,1473.5,292.5725,2.5658000000000003,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,en,False,multi_passage_~1200tok,English,rougeL_ws_en,1,0.162162,NA,NA,1,0,0,0.0,NA,73.0,1305.0,236.461,2.59802,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,en,False,multi_passage_~1200tok,English,chrf_en,1,30.9787,NA,NA,1,0,0,0.0,NA,73.0,1305.0,236.461,2.59802,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,en,False,single,English,rougeL_ws_en,2,0.1710735,0.109589,0.232558,2,0,0,0.0,NA,63.5,727.5,182.93599999999998,2.5258450000000003,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+lfm3_vl_2b,t3,en,False,single,English,chrf_en,2,32.94805,30.7818,35.1143,2,0,0,0.0,NA,63.5,727.5,182.93599999999998,2.5258450000000003,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,False,multi_passage_~1200tok,Bangla,rougeL_ws_bn,1,0.191489,NA,NA,1,0,0,0.0,NA,167.0,1625.0,629.031,3.69417,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,False,multi_passage_~1200tok,Bangla,chrf_bn,1,39.1524,NA,NA,1,0,0,0.0,NA,167.0,1625.0,629.031,3.69417,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,False,single,Bangla,rougeL_ws_bn,2,0.161089,0.12987,0.192308,2,0,0,0.0,NA,127.5,1151.5,537.9159999999999,3.26262,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,False,single,Bangla,chrf_bn,2,40.2438,37.0364,43.4512,2,0,0,0.0,NA,127.5,1151.5,537.9159999999999,3.26262,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,True,multi_passage_~1200tok,Bangla,rougeL_ws_bn,1,0.292683,NA,NA,1,0,0,0.0,NA,5389.0,1623.0,12121.5,40.4265,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,True,multi_passage_~1200tok,Bangla,chrf_bn,1,43.0154,NA,NA,1,0,0,0.0,NA,5389.0,1623.0,12121.5,40.4265,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,True,single,Bangla,rougeL_ws_bn,2,0.065574,0.0,0.131148,2,0,0,0.0,NA,11667.0,1149.5,26543.65,87.0805,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,bn,True,single,Bangla,chrf_bn,2,18.76345,0.0,37.5269,2,0,0,0.0,NA,11667.0,1149.5,26543.65,87.0805,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,False,multi_passage_~1200tok,English,rougeL_ws_en,1,0.15534,NA,NA,1,0,0,0.0,NA,57.0,1257.0,342.05,2.89338,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,False,multi_passage_~1200tok,English,chrf_en,1,32.2131,NA,NA,1,0,0,0.0,NA,57.0,1257.0,342.05,2.89338,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,False,single,English,rougeL_ws_en,2,0.14899,0.136364,0.161616,2,0,0,0.0,NA,77.5,704.0,364.765,2.9655,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,False,single,English,chrf_en,2,32.6661,32.5132,32.819,2,0,0,0.0,NA,77.5,704.0,364.765,2.9655,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,True,multi_passage_~1200tok,English,rougeL_ws_en,1,0.150943,NA,NA,1,0,0,0.0,NA,2859.0,1255.0,6797.41,22.6459,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,True,multi_passage_~1200tok,English,chrf_en,1,31.5947,NA,NA,1,0,0,0.0,NA,2859.0,1255.0,6797.41,22.6459,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,True,single,English,rougeL_ws_en,2,0.1640795,0.146341,0.181818,2,0,0,0.0,NA,2598.5,702.0,6143.08,20.9139,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA
+qwen3p5_4b,t3,en,True,single,English,chrf_en,2,33.7853,32.8673,34.7033,2,0,0,0.0,NA,2598.5,702.0,6143.08,20.9139,offline re-score (rescore_t3.py); chrF on a 0-100 scale,NA,NA,NA,NA,NA,NA

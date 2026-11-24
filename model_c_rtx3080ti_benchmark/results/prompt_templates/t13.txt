@@ -1,0 +1,11 @@
+### language=bn
+নিচের বহুনির্বাচনী প্রশ্নটির সঠিক উত্তরের অক্ষর (A, B, C অথবা D) দিন।
+শুধু JSON দিন: {"answer": "A" | "B" | "C" | "D"}
+
+প্রশ্ন: 
+A. 
+B. 
+C. 
+D. 
+
+{"type": "object", "properties": {"answer": {"type": "string", "enum": ["A", "B", "C", "D"]}}, "required": ["answer"]}

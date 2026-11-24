@@ -1,0 +1,23 @@
+requests
+pyyaml
+numpy
+pandas
+scipy
+pyarrow
+datasets>=3.0
+huggingface_hub
+fsspec
+transformers
+tokenizers
+sentencepiece
+protobuf
+tiktoken
+nvidia-ml-py
+regex
+rapidfuzz
+Pillow
+rouge-score
+# Bangla ROUGE (XL-Sum authors' multilingual scorer; replaces rouge_score with a lang-aware fork):
+#   pip install "https://github.com/csebuetnlp/xl-sum/archive/refs/heads/master.zip#subdirectory=multilingual_rouge_scoring"
+# Classical OCR baseline (needs CUDA-enabled PyTorch first, e.g. from https://pytorch.org/get-started/locally/):
+#   pip install easyocr

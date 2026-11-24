@@ -1,0 +1,16 @@
+model,concurrency,fit_n,c0,e_pre,e_dec,r2,e_req_headline_mean_j,fit_note
+gemma4_12b,1,40,19.584379,0.114039,4.105975,0.997755,1802.567,OLS E_req[J] = c0 + e_pre*prompt_eval_count + e_dec*eval_count (actual counts)
+gemma4_e4b,1,40,-16.940911,0.056112,2.265222,0.892035,942.2886,OLS E_req[J] = c0 + e_pre*prompt_eval_count + e_dec*eval_count (actual counts)
+lfm3_1p7b,1,40,-2.716345,0.015581,1.11017,0.992103,455.6948,OLS E_req[J] = c0 + e_pre*prompt_eval_count + e_dec*eval_count (actual counts)
+lfm3_vl_2b,1,40,1.284905,0.017037,1.137603,0.993002,439.8993,OLS E_req[J] = c0 + e_pre*prompt_eval_count + e_dec*eval_count (actual counts)
+qwen3p5_4b,1,40,4.776148,0.047743,2.367787,0.998608,908.1735,OLS E_req[J] = c0 + e_pre*prompt_eval_count + e_dec*eval_count (actual counts)
+qwen3p5_9b,1,40,10.921265,0.075496,3.228733,0.999028,1397.93,OLS E_req[J] = c0 + e_pre*prompt_eval_count + e_dec*eval_count (actual counts)
+lfm3_1p7b,1,5,NA,NA,NA,NA,442.763,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+lfm3_1p7b,4,20,NA,NA,NA,NA,233.7056,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+lfm3_1p7b,8,40,NA,NA,NA,NA,200.108,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+qwen3p5_4b,1,5,NA,NA,NA,NA,992.2974,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+qwen3p5_4b,4,20,NA,NA,NA,NA,992.2542,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+qwen3p5_4b,8,40,NA,NA,NA,NA,1024.484,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+qwen3p5_9b,1,5,NA,NA,NA,NA,1389.716,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+qwen3p5_9b,4,20,NA,NA,NA,NA,1404.678,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling
+qwen3p5_9b,8,40,NA,NA,NA,NA,1415.416,single headline cell at k: OLS not identifiable; cost uses headline-ratio scaling

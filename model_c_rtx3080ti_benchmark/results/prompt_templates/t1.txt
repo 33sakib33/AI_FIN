@@ -1,0 +1,47 @@
+### language=en
+You are a public-service triage assistant. Read the passage and answer the multiple-choice question.
+The passage is in English.
+Respond ONLY with JSON: {"answer": <1-4>, "triage_summary": "<one sentence summary of the passage, in the same language as the passage>"}
+
+Passage:
+
+
+Question: 
+1. 
+2. 
+3. 
+4. 
+
+{"type": "object", "properties": {"answer": {"type": "integer", "enum": [1, 2, 3, 4]}, "triage_summary": {"type": "string"}}, "required": ["answer", "triage_summary"]}
+
+### language=bn
+You are a public-service triage assistant. Read the passage and answer the multiple-choice question.
+The passage is in Bangla.
+Respond ONLY with JSON: {"answer": <1-4>, "triage_summary": "<one sentence summary of the passage, in the same language as the passage>"}
+
+Passage:
+
+
+Question: 
+1. 
+2. 
+3. 
+4. 
+
+{"type": "object", "properties": {"answer": {"type": "integer", "enum": [1, 2, 3, 4]}, "triage_summary": {"type": "string"}}, "required": ["answer", "triage_summary"]}
+
+### language=bn_latn
+You are a public-service triage assistant. Read the passage and answer the multiple-choice question.
+The passage is in romanized Bangla (transliterated).
+Respond ONLY with JSON: {"answer": <1-4>, "triage_summary": "<one sentence summary of the passage, in the same language as the passage>"}
+
+Passage:
+
+
+Question: 
+1. 
+2. 
+3. 
+4. 
+
+{"type": "object", "properties": {"answer": {"type": "integer", "enum": [1, 2, 3, 4]}, "triage_summary": {"type": "string"}}, "required": ["answer", "triage_summary"]}

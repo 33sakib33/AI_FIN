@@ -1,0 +1,6 @@
+﻿[energy] run E-20261106T200653-1029b3; CPU package counter on
+[validate] gemma4_e4b t10 bn: batch 25.5 J/task, per-request 21.1 J/task, per-request/batch 0.828; batch runs [25.2, 25.7, 25.6]
+[validate] lfm3_1p7b t9 en: batch 18.8 J/task, per-request 14.4 J/task, per-request/batch 0.768; batch runs [18.8, 18.7, 18.8]
+[validate] gemma4_e4b t1 en: batch 85.9 J/task, per-request 79.4 J/task, per-request/batch 0.924; batch runs [86.6, 85.3, 85.7]
+[validate] qwen3p5_4b t5 en: batch 472.9 J/task, per-request 439.3 J/task, per-request/batch 0.929; batch runs [535.7, 437.5, 445.3]
+[energy] done

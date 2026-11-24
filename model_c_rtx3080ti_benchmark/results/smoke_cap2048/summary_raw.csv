@@ -1,0 +1,7 @@
+layer,phase,model,status,rows
+L2,measure,qwen3p5_4b,ok,1
+L2,warmup,qwen3p5_4b,ok,1
+L3,measure,gemma4_e4b,ok,24
+L3,measure,qwen3p5_4b,ok,48
+L3,warmup,gemma4_e4b,ok,3
+L3,warmup,qwen3p5_4b,ok,3

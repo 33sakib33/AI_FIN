@@ -1,0 +1,49 @@
+# Returns to organisations (RQ2) and an optional government fiscal block. Every leaf is {value, status, source[, unit]}.
+# Web inputs of 2 Nov 2026: planning/web_inputs/loading_decisions_2026-11-02.md and cloud_regional_and_labour_2026-11-02.csv.
+#
+# Wage per minute (BDT)            = wage_bdt_per_month[occupation] / (working_hours_per_month x 60)
+# Value per successful task (BDT)  = minutes_saved_per_successful_task[task] x wage per minute
+# Hurdle (BDT per successful task) = total monthly cost / (Q x pass rate)   -> returns cover cost when value >= hurdle
+# Net monthly return (BDT)         = Q x pass rate x value - total monthly cost
+# The archetype rows use the archetype's occupation; the headline table uses value_occupation_by_task.
+
+minutes_saved_per_successful_task:   # minutes of staff time saved per successful task; keys = task ids (task_registry.csv)
+  t1: {value: 3.7, unit: minutes, status: SCENARIO, source: "customer-service contact: -3.7 min per chat (Brynjolfsson, Li & Raymond 2023; non-BD); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv ai_effect_customer_support_average_handle_time; https://ar5iv.labs.arxiv.org/html/2304.11771", access_date: "2026-11-02", note: "t1 (FAQ / triage answering) is treated as a customer-service contact: the lead to confirm"}
+  t2: {value: null, unit: minutes, status: OPEN, source: null}
+  t3: {value: null, unit: minutes, status: OPEN, source: null}
+  t4: {value: 2.6, unit: minutes, status: SCENARIO, source: "form / OCR task: 6.0 min manual vs 3.4 with OCR (ICU-form study, Critical Care 2025; non-BD); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv manual_entry_time_per_patient_form / ocr_assisted_entry_time_per_patient_form; https://pmc.ncbi.nlm.nih.gov/articles/PMC11917072/", access_date: "2026-11-02"}
+  t4b: {value: 2.6, unit: minutes, status: SCENARIO, source: "form / OCR task (as t4); https://pmc.ncbi.nlm.nih.gov/articles/PMC11917072/", access_date: "2026-11-02"}
+  t5: {value: 2.6, unit: minutes, status: SCENARIO, source: "form / OCR task (receipt extraction; as t4); https://pmc.ncbi.nlm.nih.gov/articles/PMC11917072/", access_date: "2026-11-02"}
+  t6: {value: null, unit: minutes, status: OPEN, source: null}
+  t6b: {value: null, unit: minutes, status: OPEN, source: null}
+  t7: {value: 2.6, unit: minutes, status: SCENARIO, source: "form / OCR task (handwritten OCR; as t4); https://pmc.ncbi.nlm.nih.gov/articles/PMC11917072/", access_date: "2026-11-02"}
+  t8: {value: 2.6, unit: minutes, status: SCENARIO, source: "form / OCR task (form extraction; as t4); https://pmc.ncbi.nlm.nih.gov/articles/PMC11917072/", access_date: "2026-11-02"}
+  t9: {value: 3.7, unit: minutes, status: SCENARIO, source: "customer-service contact (Brynjolfsson et al. 2023; non-BD); https://ar5iv.labs.arxiv.org/html/2304.11771", access_date: "2026-11-02"}
+  t10: {value: 3.7, unit: minutes, status: SCENARIO, source: "customer-service contact (Brynjolfsson et al. 2023; non-BD); https://ar5iv.labs.arxiv.org/html/2304.11771", access_date: "2026-11-02"}
+  t11: {value: null, unit: minutes, status: OPEN, source: null}
+  t12: {value: null, unit: minutes, status: OPEN, source: null}
+  t13: {value: null, unit: minutes, status: OPEN, source: null}
+
+working_hours_per_month: {value: 208, unit: h/month, status: DERIVED, source: "48 h/week (Bangladesh Labour Act) x 4.33; loading_decisions_2026-11-02.md (to verify)", access_date: "2026-11-02"}
+
+wage_bdt_per_month:                  # gross monthly wage, BDT/month; keys = occupations (archetypes and value_occupation_by_task)
+  data_entry_operator: {value: 16500, unit: BDT/month, status: WEB-SECONDARY, source: "Paylab survey midpoint (range 11-22k, n<20); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv salary_data_entry_operator_*; https://www.paylab.com/bd/salaryinfo/administration/data-entry-operator?lang=en", access_date: "2026-11-02"}
+  call_operator: {value: 20000, unit: BDT/month, status: WEB-SECONDARY, source: "Paylab survey midpoint (range 10-30k, n<20); salary_call_operator_*; https://www.paylab.com/bd/salaryinfo/customer-support/call-operator", access_date: "2026-11-02"}
+  paralegal: {value: 20000, unit: BDT/month, status: WEB-SECONDARY, source: "Paylab survey midpoint (range 13-27k, n<20); salary_paralegal_*; https://www.paylab.com/bd/salaryinfo/law-legislation/paralegal-law-student", access_date: "2026-11-02"}
+  qc_inspector: {value: 19000, unit: BDT/month, status: WEB-SECONDARY, source: "Paylab survey midpoint (range 10-28k, n<20); salary_qc_inspector_*; https://www.paylab.com/bd/salaryinfo/production/quality-inspector", access_date: "2026-11-02"}
+  bank_officer: {value: 39000, unit: BDT/month, status: WEB-SECONDARY, source: "post-probation floor; salary_bank_entry_level_post_probation_floor; https://www.tbsnews.net/node/360154", access_date: "2026-11-02"}
+
+value_occupation_by_task:            # occupation whose time a successful task saves (headline value per success)
+  t1: {value: call_operator, status: ASSUMPTION, source: "customer-service contact (loading_decisions_2026-11-02.md)"}
+  t4: {value: data_entry_operator, status: ASSUMPTION, source: "form / OCR task"}
+  t4b: {value: data_entry_operator, status: ASSUMPTION, source: "form / OCR task"}
+  t5: {value: data_entry_operator, status: ASSUMPTION, source: "form / OCR task"}
+  t7: {value: data_entry_operator, status: ASSUMPTION, source: "form / OCR task"}
+  t8: {value: data_entry_operator, status: ASSUMPTION, source: "form / OCR task"}
+  t9: {value: call_operator, status: ASSUMPTION, source: "customer-service contact"}
+  t10: {value: call_operator, status: ASSUMPTION, source: "customer-service contact"}
+
+# Government fiscal block: OFF by default. When enabled, results/archetype_feasibility.csv gains duty revenue, tax on
+# offshore payments and forex outflow columns (rates from cost_inputs_4opt.yaml offshore_payment_friction).
+government_fiscal_block:
+  enabled: {value: false, status: SCENARIO, source: "off by default (brief)"}

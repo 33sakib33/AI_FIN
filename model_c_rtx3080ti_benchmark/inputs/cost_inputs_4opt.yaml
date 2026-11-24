@@ -1,0 +1,155 @@
+# Four-option cost model (cost_model_4opt.py): global inputs, scenario grids and method switches.
+# Every leaf is {value, status, source[, unit, note, access_date]}. null = unknown: it propagates to NA and is traced in
+# results/missing_inputs_4opt.md. Never replace a null with a "typical" value.
+# Status labels: Track 1 / Track 2: VERIFIED / VERIFIED-SECONDARY / DERIVED / ASSUMPTION / SCENARIO / OPEN / EXAMPLE.
+#   Web inputs of 2 Nov 2026 (planning/web_inputs/loading_decisions_2026-11-02.md): WEB-OFFICIAL (provider or government
+#   page read), WEB-RETAIL (retailer page), WEB-SECONDARY (press, tax guide, aggregator), WEB-SNIPPET (search snippet; only
+#   inside ranges), DERIVED (computed from these). The team still verifies every web value.
+#
+# Track 1 values (../economics_scenarios.yaml, frozen at 15 Sep 2026, never edited) stay the base case where they exist:
+# grid tariffs (commercial 15.36, LT-C1 12.73), diesel 115, alpha_backup_share (base 0.10), k_wall, FX 123.34,
+# utilization_cap, always_on. track1_gap_fills below fill only Track 1 entries that are null. Newer values for existing
+# Track 1 entries (diesel 135, FX 124.30) enter only as the dated scenario current_2026_11 (post_cutoff_overrides).
+
+hours_per_month: {value: 730, unit: h/month, status: DERIVED, source: "8760 h / 12; team cost spreadsheet Inputs!B6 (convention)"}
+
+fx_bdt_per_usd:
+  sensitivity_values: {value: [120, 145], unit: BDT/USD, status: SCENARIO, source: "Track 1 sensitivity range 120-145 (economics_scenarios.yaml fx note); loading_decisions_2026-11-02.md"}
+  spreadsheet_value: {value: 123.2589, unit: BDT/USD, status: VERIFIED, source: "team cost spreadsheet Inputs!B5 (Bangladesh Bank reference rate, 15-Sep-2026)", note: "NOT USED. Track 1 flags the 15-Sep-2026 value as not re-confirmed; the base stays 123.34 from economics_scenarios.yaml. Listed as a discrepancy in missing_inputs_4opt.md."}
+
+# Fill ONLY Track 1 entries that are null in economics_scenarios.yaml (same key names). Read by the engine as the base value.
+track1_gap_fills:
+  generator_sfc_l_per_kwh: {value: 0.35, unit: L/kWh, status: WEB-SNIPPET, source: "planning/web_inputs/bd_energy_2026-11-02.csv genset_specific_fuel_* (Cummins C22D5 / C110D5, FG Wilson, AGG datasheets; PDFs not readable, values via snippets); https://cdn.ade-power.com/assets/pdf/generators/cummins/cummins-c22d5-data-sheet.pdf", access_date: "2026-11-02", note: "range 0.27-0.63 covers 20-100 kVA sets at 25-100% load"}
+  generator_om_bdt_per_kwh: {value: 2.47, unit: BDT/kWh, status: DERIVED, source: "USD 0.02/kWh (HOMER Energy default, WEB-SECONDARY; planning/web_inputs/bd_energy_2026-11-02.csv genset_OM_cost_per_kWh_rated; https://homerenergy.com/docs/knowledgebase/article/diesel-om-costs/) x 123.34 BDT/USD", access_date: "2026-11-02", note: "range USD 0.005-0.025/kWh"}
+  grid_tariff_bdt_per_kwh.large_industrial_mv_hv: {value: 12.75, unit: BDT/kWh, status: WEB-SECONDARY, source: "HT-3 industrial 33 kV flat; planning/web_inputs/bd_energy_2026-11-02.csv tariff_HT-3_industrial_33kV_flat; https://observerbd.com/news/578190 (BERC official text unreachable)", access_date: "2026-11-02"}
+  api_friction_gamma: {value: 1.156, unit: ratio, status: SCENARIO, source: "gamma base scenario (unregistered SME: 15% reverse-charge VAT not reclaimable x 0.55% card FX spread); loading_decisions_2026-11-02.md; planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv", access_date: "2026-11-02", note: "legally uncertain"}
+
+# Offshore payment friction gamma (multiplies every A1 / A2 USD payment). Base = track1_gap_fills.api_friction_gamma.
+# Components give an effective gamma per organisation type (archetypes, vat_registered):
+#   gamma = (1 + bank_fx_spread) x (1 + card_fee) x VAT factor x WHT factor
+#   VAT factor = 1 if the buyer is VAT-registered AND vat_reclaimable_if_registered, else 1 + reverse_charge_vat_rate
+#   WHT factor = 1 / (1 - withholding_rate_nonresident) if payer_grosses_up_withholding, else 1
+offshore_payment_friction:
+  reverse_charge_vat_rate: {value: 0.15, unit: share of payment, status: WEB-SECONDARY, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv vat_imported_services_reverse_charge; https://taxsummaries.pwc.com/bangladesh/corporate/other-taxes", access_date: "2026-11-02"}
+  vat_reclaimable_if_registered: {value: true, unit: bool, status: WEB-SECONDARY, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv vat_input_credit_registered_buyer (claimable if output taxed at 15% and conditions met); https://taxsummaries.pwc.com/bangladesh/corporate/other-taxes", access_date: "2026-11-02"}
+  withholding_rate_nonresident: {value: 0.20, unit: share of payment, status: WEB-SECONDARY, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv wht_nonresident_royalty_licence; https://taxsummaries.pwc.com/bangladesh/corporate/withholding-taxes", access_date: "2026-11-02"}
+  payer_grosses_up_withholding: {value: false, unit: bool, status: SCENARIO, source: "loading_decisions_2026-11-02.md (gross-up only in the high gamma scenario)"}
+  bank_fx_spread: {value: 0.0055, unit: share of payment, status: DERIVED, source: "card rate 124.98 (Eastern Bank, https://www.ebl.com.bd/charges) vs Bangladesh Bank 124.30 (https://www.bb.org.bd/en/index.php/econdata/exchangerate); planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv", access_date: "2026-11-02"}
+  card_fee: {value: 0.0, unit: share of payment, status: DERIVED, source: "3% card markup applies to non-USD transactions only (City Bank / BRAC / EBL schedules), excluded for USD-billed APIs; loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+  gamma_scenarios:
+    low: {value: 1.0055, unit: ratio, status: SCENARIO, source: "VAT-registered firm reclaiming the 15% reverse-charge VAT; USD card; no gross-up: FX spread only (loading_decisions_2026-11-02.md)"}
+    high: {value: 1.445, unit: ratio, status: SCENARIO, source: "unregistered and grossing up a 20% non-resident withholding: 1.15 x 1/(1-0.20) x 1.0055 (loading_decisions_2026-11-02.md)"}
+
+electricity_scenarios:
+  # Time-of-use: a box that runs all day pays (peak_hours x peak + (24 - peak_hours) x off-peak) / 24 (DERIVED, flat load).
+  tou_peak_hours_per_day: {value: 6, unit: h/day, status: WEB-SECONDARY, source: "peak 17:00-23:00; planning/web_inputs/bd_energy_2026-11-02.csv tou_hours", access_date: "2026-11-02"}
+  tou:
+    office_commercial: {peak: 18.43, offpeak: 13.82, unit: BDT/kWh, status: WEB-SECONDARY, source: "LT-E commercial; planning/web_inputs/bd_energy_2026-11-02.csv tariff_LT-E_commercial_peak / offpeak; https://observerbd.com/news/578190", access_date: "2026-11-02"}
+    factory_small_industry_ltc1: {peak: 15.27, offpeak: 11.45, unit: BDT/kWh, status: WEB-SECONDARY, source: "LT-C1; planning/web_inputs/bd_energy_2026-11-02.csv tariff_LT-C1_small_industry_peak / offpeak; https://observerbd.com/news/578190", access_date: "2026-11-02"}
+    large_industrial_mv_hv: {peak: 15.93, offpeak: 11.47, unit: BDT/kWh, status: WEB-SECONDARY, source: "HT-3 33 kV; planning/web_inputs/bd_energy_2026-11-02.csv tariff_HT-3_industrial_33kV_peak / offpeak; https://observerbd.com/news/578190", access_date: "2026-11-02"}
+  electricity_vat: {value: 0.05, unit: share of the bill, status: WEB-SECONDARY, source: "about 5% (sensitivity factor); planning/web_inputs/bd_energy_2026-11-02.csv VAT_on_electricity; https://ebill.info.bd/tariff (grey source)", access_date: "2026-11-02"}
+
+a2_utilization: {value: 1.0, unit: share of 730 h rented, status: ASSUMPTION, source: "team cost spreadsheet Inputs!B9 (1.0 = rented 24/7)", note: "applies to on-demand and spot; 1-yr / 3-yr commitments are billed for all hours regardless (the engine uses 1.0 for them)"}
+
+finance:
+  lending_rate_annual: {value: 0.1183, unit: share per year, status: WEB-OFFICIAL, source: "bank weighted-average lending rate, Aug 2026; planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv wa_lending_rate_scheduled_banks; https://www.bb.org.bd/en/index.php/econdata/intrate", access_date: "2026-11-02", note: "annuity capital charge capex x (r/12) / (1 - (1 + r/12)^-months)"}
+  discount_rate_annual: {value: 0.1183, unit: share per year, status: WEB-OFFICIAL, source: "same as the lending rate (loading_decisions_2026-11-02.md); https://www.bb.org.bd/en/index.php/econdata/intrate", access_date: "2026-11-02"}
+  rate_low_case: {value: 0.0927, unit: share per year, status: WEB-OFFICIAL, source: "10-year treasury bond cut-off yield 9.268%; planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv tbond_yield_10y; https://www.bb.org.bd/en/index.php/monetaryactivity/treasury", access_date: "2026-11-02", note: "variant rate=low applies it to the annuity and the NPV discount rate"}
+  policy_rate_reference: {value: 0.095, unit: share per year, status: WEB-SECONDARY, source: "reference only (not used); https://unb.com.bd/category/Business/bb-unveils-first-quarterly-monetary-policy-keeps-policy-rate-unchanged-at-95/196649", access_date: "2026-11-02"}
+  corporate_tax_rate: {value: 0.275, unit: share, status: WEB-OFFICIAL, source: "non-listed companies (25% under cashless conditions); planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv cit_other_companies_nonlisted; https://bangladeshcustoms.gov.bd/budget/Budget_Speech_English.pdf", access_date: "2026-11-02"}
+  corporate_tax_rate_listed: {value: 0.225, unit: share, status: WEB-OFFICIAL, source: "listed companies (>=10% IPO), scenario tax=listed; cit_listed_ipo_10pct_or_more; https://bangladeshcustoms.gov.bd/budget/Budget_Speech_English.pdf", access_date: "2026-11-02"}
+  tax_depreciation_wdv:
+    computer_hardware: {value: 0.25, unit: share per year (WDV), status: VERIFIED-SECONDARY, source: "Income Tax Act 2023, Third Schedule, Part 1, para 4, item 12 (read via bdtaxation.com); spreadsheet Depreciation!B10; unchanged per loading_decisions_2026-11-02.md"}
+    ups_battery: {value: 0.30, unit: share per year (WDV), status: VERIFIED-SECONDARY, source: "Income Tax Act 2023, Third Schedule, item 8 (battery-operated apparatus, rechargeable batteries); spreadsheet Depreciation!B11"}
+    machinery: {value: 0.10, unit: share per year (WDV), status: VERIFIED-SECONDARY, source: "Income Tax Act 2023, Third Schedule, item 5 (machinery, e.g. generator); spreadsheet Depreciation!B12"}
+
+depreciation_sensitivity:
+  life_years_values: {value: [3, 5, 6], unit: years, status: SCENARIO, source: "spreadsheet Depreciation!B6:B8; loading_decisions_2026-11-02.md (C base 3, B base 5)"}
+  salvage_share_values: {value: [0.10, 0.20], unit: share of landed capex, status: SCENARIO, source: "spreadsheet Depreciation!E9 (base 0; test 0-20%)"}
+  maintenance_share_values: {value: [], unit: share of landed capex per year, status: SCENARIO, source: "the 12%/yr scenario (Lenovo) is now the profile base in hardware_profiles.yaml; no further sensitivity values"}
+
+volume_grid_tasks_per_month: {value: null, unit: tasks/month, status: OPEN, source: null, note: "optional SCENARIO list of monthly task volumes for four_option_costs.csv; when null, B / C / A2 rows are full load only. The headline table uses headline.volumes."}
+
+headline:
+  volumes: {value: [10000, 100000, 1000000], unit: tasks/month, status: SCENARIO, source: "coordinator request 2-Nov-2026 (headline volumes)"}
+  c_profile: {value: C_rtx5080_box, status: SCENARIO, source: "base box (loading_decisions_2026-11-02.md)"}
+  tariff_category: {value: office_commercial, status: SCENARIO, source: "commercial tariff (coordinator request)"}
+  exclude_family_prefix: {value: appendix_, status: ASSUMPTION, source: "appendix tasks (t4, t6) are not headline tasks"}
+
+# RQ3 (feasibility by volume, FX, energy cost and import duty): read only by `cost_model_4opt.py --mc N` and
+# `feasibility_maps.py`, never by the base run. Targets = the headline keys (non-appendix task x subgroup x language of
+# headline.c_profile). Per key, four options chosen once at the base scenario: A1-cheapest (cheapest A1 model), A1-big-lab-
+# small (cheapest of a1_big_lab_small_models that price the task's modality: image tasks need an image_formula), C base box
+# (headline.c_profile) and C low-cost box (c_profile_low_cost); the C model on each box follows c_model_rule.
+rq3:
+  a1_big_lab_small_models: {value: [OpenAI/gpt-6-luna, Anthropic/claude-haiku-5-5, Google/gemini-3.5-flash-lite], status: SCENARIO, source: "coordinator request 2-Nov-2026 (small model of each big lab; inputs/api_prices.csv provider/model)"}
+  c_profile_low_cost: {value: C_rtx5060ti_box, status: SCENARIO, source: "coordinator request 2-Nov-2026 (RTX 5060 Ti profile, hardware_profiles.yaml)"}
+  c_model_rule: {value: best_pass, alternatives: [cheapest_per_success], status: SCENARIO, source: "lead decision 2-Nov-2026: main = model with the best pass rate on each C box for the key (ties -> lower cost per success), so C's pass rate equals the A1 band_low pass; sensitivity = cheapest model per success at full load"}
+  think_basis: {value: think_false_only, alternatives: [with_thinking_runs], status: SCENARIO, source: "lead decision 2-Nov-2026: A1 is billed without thinking tokens in the base case, so the main case credits C and A1 band_low with think=false runs only; with_thinking_runs (sensitivity) allows thinking runs for the C model choice and the A1 band_low pass"}
+  c_quality_flag_threshold: {value: 0.50, unit: pass rate, status: ASSUMPTION, source: "lead decision 2-Nov-2026: c_quality_flag = quality_limited where the best local pass rate is below this value; a reporting threshold only, it excludes nothing"}
+  a1_pass_band: {value: band_low, alternatives: [band_high], status: ASSUMPTION, source: "coordinator request 2-Nov-2026: equal-quality comparison (A1 pass = best local pass rate, variant a1_pass=band_low); band_high also reported"}
+  mc_volumes: {value: [10000, 100000, 1000000, 10000000], unit: tasks/month, status: SCENARIO, source: "coordinator request 2-Nov-2026 (C cost per success per draw at these volumes)"}
+  mc_sobol_volume: {value: 100000, unit: tasks/month, status: SCENARIO, source: "coordinator request 2-Nov-2026 (Sobol target: C base box cost per success at Q = 1e5)"}
+  b_reference_profiles: {value: [B_rtxpro6000_inhouse, B_rtxpro6000_colo], status: SCENARIO, source: "coordinator request 2-Nov-2026 (in-house and colocated B fixed cost for the required-throughput break-even)"}
+  a2_reference_gpus: {value: {"L4": ["NVIDIA L4"], "L40S": ["NVIDIA L40S"], "A100 80GB": ["NVIDIA A100 80GB"], "H100": ["NVIDIA H100", "NVIDIA H100 80GB"], "RTX PRO 6000": ["NVIDIA RTX PRO 6000", "NVIDIA RTX PRO 6000 Blackwell"]}, status: SCENARIO, source: "coordinator request 2-Nov-2026; gpu column of inputs/gpu_rental_prices.csv (fractional GPU slices excluded); price per GPU-hour = row price / gpus_per_server"}
+  a2_regional_basis_prefix: {value: "region-specific", status: SCENARIO, source: "regional rows = region_basis starting with this text in inputs/gpu_rental_prices.csv (Singapore, Mumbai, Azure Central India); the cheapest on-demand price per GPU-hour among them is used"}
+  feasibility_grid:
+    volume_log10: {value: {min: 3, max: 8, points: 26}, unit: log10 tasks/month, status: SCENARIO, source: "coordinator request 2-Nov-2026 (26 log-spaced points, 1e3-1e8 tasks/month)"}
+    fx_bdt_per_usd: {value: [120.0, 122.5, 123.34, 125.0, 127.5, 130.0, 132.5, 135.0, 137.5, 140.0, 142.5, 145.0], unit: BDT/USD, status: SCENARIO, source: "coordinator request 2-Nov-2026 (120-145, step 2.5) plus the Track 1 base 123.34"}
+    api_friction_gamma: {value: [1.0055, 1.156, 1.445], unit: ratio, status: SCENARIO, source: "the three gamma scenarios (offshore_payment_friction.gamma_scenarios low, track1_gap_fills base, high)"}
+    grid_tariff_multiplier: {value: [0.90, 0.99, 1.00, 1.08, 1.17, 1.26], unit: x grid tariff, status: SCENARIO, source: "coordinator request 2-Nov-2026 (0.90-1.26 = mc_distributions.yaml range) plus the base 1.00"}
+    alpha_backup_share: {value: [0.0, 0.10, 0.25], unit: share of hours on diesel, status: SCENARIO, source: "coordinator request 2-Nov-2026 (Track 1 grid 0-0.25, base 0.10)"}
+    diesel_bdt_per_litre: {value: [115.0, 135.0], unit: BDT/L, status: SCENARIO, source: "coordinator request 2-Nov-2026 (Track 1 base 115; current 135)"}
+    capex_multiplier: {value: [0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20], unit: x landed capex, status: SCENARIO, source: "coordinator request 2-Nov-2026 (0.80-1.20: import-duty and hardware-price lever)"}
+    api_price_multiplier: {value: [0.50, 0.63, 0.79, 1.00, 1.26, 1.59, 2.00], unit: x A1 list price, status: SCENARIO, source: "coordinator request 2-Nov-2026 (0.5-2.0, log-spaced)"}
+
+model_c:
+  token_basis: {value: l3_measured, alternatives: [l3_plus_template_upper], status: ASSUMPTION, source: "results/task_quality.csv mean_prompt_eval_count / mean_eval_count (summary_L3.csv has no token columns)", note: "l3_measured = Ollama counts on the real L3 workload (warm prefix cache); l3_plus_template_upper adds results/template_overhead_tokens.csv: upper bound"}
+  # Seconds per task (capacity) = (T_in / prefill_tps + T_out / decode_tps) / throughput_scale + load-free overhead.
+  overhead_basis: {value: l2_residual, alternatives: [zero_lower_bound, l2_residual_incl_wait], status: ASSUMPTION, source: "coordinator decision 1-Nov-2026", note: "l2_residual = median over k=1 L2 length cells of e2e - T_in/prefill - T_out/decode; NA while the L2 run predates localhost_wait_fixed_date"}
+  localhost_wait_fixed_date: {value: "2026-10-31", status: VERIFIED, source: "config.yaml ollama_url changed to 127.0.0.1 on 31-Oct-2026 after the localhost delay was measured; no measurement ran on 30-31 Oct; first post-fix run is the L2 re-run of 1-Nov-2026 (pre-fix raw logs archived in results/archive/before_l2_rerun_localhost_fix_20261101)", note: "L2 / L3 runs dated before this date include the ~2 s localhost wait"}
+
+pass_rules:
+  generative_optional_threshold:
+    enabled: {value: false, status: ASSUMPTION, source: "coordinator decision 1-Nov-2026: generative tasks have no item pass rule; optional threshold off by default"}
+    t3: {value: null, unit: "item succeeds when score >= value (success_metric of task_registry.csv)", status: OPEN, source: null}
+    t12: {value: null, unit: "item succeeds when chrF score (0-100 scale) >= value", status: OPEN, source: null}
+
+model_a1:
+  token_proxy: {value: o200k, alternatives: [gemma], status: ASSUMPTION, source: "o200k_base proxies OpenAI models; the Gemma tokenizer proxies Gemini (analyze_and_export.py notes)"}
+  t_in_source_model: {value: prompt, status: DERIVED, source: "results/api_token_counts.csv source_model 'prompt'"}
+  t_out_source_model: {value: pooled, status: DERIVED, source: "results/api_token_counts.csv source_model 'pooled'"}
+  t_out_statistic: {value: median, alternatives: [mean, p90], status: ASSUMPTION, source: "coordinator decision 1-Nov-2026", note: "mean = sensitivity, p90 = upper bound"}
+  include_schema_tokens: {value: true, status: ASSUMPTION, source: "coordinator decision 1-Nov-2026: API structured-output features usually bill the JSON schema as input"}
+  # Thinking: the base bills answer tokens only (lower bound: no thinking tokens generated). Variant a1_think=on multiplies T_out
+  # by t_think_multiplier for models whose pricing page bills reasoning tokens as output (api_prices.csv, all 15 models).
+  thinking: {value: "off", alternatives: ["on"], status: SCENARIO, source: "loading_decisions_2026-11-02.md: reasoning tokens bill as output wherever the CSV says so; how many are generated per task is unmeasured for the APIs"}
+  t_think_multiplier_statistic: {value: mean, status: DERIVED, source: "results/api_token_counts.csv aggregate ratio"}
+  t_think_multiplier_source_by_task:
+    default: {value: per_task, status: SCENARIO, source: "results/api_token_counts.csv pooled t_think_multiplier"}
+    t2: {value: l2_think_cell, status: SCENARIO, source: "coordinator decision 1-Nov-2026 (T2 answers are 1 token)"}
+  l2_think_cell_task: {value: L2_think_in1200_out400, status: DERIVED, source: "Layer 2 thinking calibration cell"}
+  # A1 quality: published Global-MMLU-Lite Bengali score for T2 bn (published_reference.csv, Kaggle board); otherwise a band:
+  # upper = 1.0 (ASSUMPTION_BOUND, base), lower = best local model's pass rate for that task x language (variant a1_pass=band_low).
+  pass_band: {value: band_high, alternatives: [band_low], status: ASSUMPTION, source: "loading_decisions_2026-11-02.md"}
+  # Image tokens: formula per model in api_prices.csv (image_formula; Gemini legacy tile rule = variant a1_image=legacy_tile),
+  # applied to the mean sent image size per task x language (results/api_token_counts.csv image_w_mean / image_h_mean) x image_count.
+  image_formula_source: {value: "planning/web_inputs/api_image_tokens.csv", status: WEB-OFFICIAL, source: "provider vision docs read 2-Nov-2026 (OpenAI images-vision, Gemini media-resolution / image-understanding, Claude vision, Model Studio vision)", access_date: "2026-11-02"}
+
+# Dated A1 price changes and price variants (scenarios a1_price=<id>; each applies only to the listed models).
+a1_price_scenarios:
+  gemini-4-argon_2026-12-01: {models: [Google/gemini-4-argon], p_in_usd_per_1m: 4.00, p_out_usd_per_1m: 20.00, date: "2026-12-01", status: WEB-OFFICIAL, source: "announced increase; planning/web_inputs/api_prices_2026-11-02.csv note; https://ai.google.dev/gemini-api/docs/pricing", access_date: "2026-11-02"}
+  gemini-3.8-flash_2027-01-01: {models: [Google/gemini-3.8-flash], p_in_usd_per_1m: 1.50, p_out_usd_per_1m: 7.50, date: "2027-01-01", status: WEB-OFFICIAL, source: "announced increase; planning/web_inputs/api_prices_2026-11-02.csv note; https://ai.google.dev/gemini-api/docs/pricing", access_date: "2026-11-02"}
+  deepseek_offpeak_half: {models: [DeepSeek/deepseek-v4-pro, DeepSeek/deepseek-flash], price_multiplier: 0.5, status: SCENARIO, source: "off-peak is half the peak price; planning/web_inputs/api_prices_2026-11-02.csv note; https://api-docs.deepseek.com/quick_start/pricing", access_date: "2026-11-02"}
+
+# Post-cut-off changes enter ONLY as dated sensitivity cases, never as the base. Each case is one scenario variant that may
+# override several parameters (diesel_bdt_per_litre, generator_sfc_l_per_kwh, generator_om_bdt_per_kwh, fx_bdt_per_usd,
+# api_friction_gamma, utilization_cap, k_wall, grid_tariff_bdt_per_kwh.<category>).
+post_cutoff_overrides:
+  enabled: {value: true, status: SCENARIO, source: "coordinator 2-Nov-2026: Nov-2026 values form the scenario current_2026_11; Track 1 stays the base"}
+  cases:
+    current_2026_11:
+      date: "2026-11-01"
+      overrides:
+        diesel_bdt_per_litre: {value: 135, unit: BDT/L, status: WEB-SECONDARY, source: "since 21 Sep 2026 (EMRD notice 29 Oct 2026: unchanged for November); planning/web_inputs/bd_energy_2026-11-02.csv diesel_price_current; https://www.dhakatribune.com/bangladesh/government-affairs/423236/fuel-prices-to-remain-unchanged-in-november ; https://emrd.gov.bd/pages/notices", access_date: "2026-11-02"}
+        fx_bdt_per_usd: {value: 124.30, unit: BDT/USD, status: WEB-OFFICIAL, source: "Bangladesh Bank selling rate 1 Nov 2026; planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv fx_usd_bdt_bb_selling; https://www.bb.org.bd/en/index.php/econdata/exchangerate", access_date: "2026-11-02"}

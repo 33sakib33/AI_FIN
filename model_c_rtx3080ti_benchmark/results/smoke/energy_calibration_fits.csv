@@ -1,0 +1,3 @@
+model,concurrency,fit_kind,fit_n,fit_note,e_req_headline_mean_j,source_rows,run_id
+lfm3_1p7b,1,length_grid_ols,1,insufficient rows (n=1),487.459,1,L2-20261029T132532-7abd2a
+qwen3p5_4b,1,length_grid_ols,1,insufficient rows (n=1),1071.71,1,L2-20261029T030656-eb97bb

@@ -1,0 +1,11 @@
+### language=en
+Summarise the following news article in English, in at most two sentences. Output only the summary.
+
+
+
+
+### language=bn
+Summarise the following news article in Bangla, in at most two sentences. Output only the summary.
+
+
+

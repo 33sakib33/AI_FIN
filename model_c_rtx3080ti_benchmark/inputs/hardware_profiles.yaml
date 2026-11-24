@@ -1,0 +1,285 @@
+# Hardware profiles for the owned options: B (owned server) and C (small quantised model on a local GPU box).
+# Values: planning/web_inputs/loading_decisions_2026-11-02.md (base-value decisions) and the source CSVs it cites (accessed
+# 2 Nov 2026). Every leaf is {value, unit, status, source, access_date[, note]}; null = unknown -> NA (traced).
+# Status labels: WEB-OFFICIAL / WEB-RETAIL / WEB-SECONDARY / WEB-SNIPPET / DERIVED / ASSUMPTION / SCENARIO (+ Track 1 labels).
+#
+# Landed capex per component (BDT), by capex_basis:
+#   bd_retail : bd_retail_bdt (Bangladesh retail quote, duty-inclusive; VAT status not stated on the retailer pages)
+#   cif_tti   : CIF x (1 + TTI) + logistics_bdt (CIF = cif_bdt, else cif_usd x FX)
+# Fixed monthly cost per box = capital charge + maintenance_share_per_year x landed / 12 + idle electricity
+#   (+ colocation_bdt_per_month); staff_bdt_per_month is per deployment. fixed_monthly_ex_energy_bdt leaves out electricity.
+# Capital charge: annuity at finance.lending_rate_annual (cost_inputs_4opt.yaml); straight-line when no rate is set.
+# Model C boxes run the measured RTX 3080 Ti energy fit; throughput_scale multiplies prefill and decode speed (1 = measured).
+# pue / pue_low / pue_high: base and sensitivity range of the facility PUE for this profile (variants pue=low / pue=high).
+# tax_class picks the Income Tax Act 2023 WDV rate (cost_inputs_4opt.yaml finance.tax_depreciation_wdv) for the NPV.
+
+profiles:
+  C_rtx5080_box:
+    option: C
+    label: "Base box: RTX 5080 class (16 GB), closest current card to the measured RTX 3080 Ti (discontinued; 3080 Ti listed at 129,900 BDT, out of stock)"
+    throughput_scale: {value: 1.0, unit: "x measured RTX 3080 Ti prefill and decode speed", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md: assumed to deliver at least the measured RTX 3080 Ti throughput", access_date: "2026-11-02"}
+    energy_note: "energy per task = measured RTX 3080 Ti k=1 fit (floored at idle draw x seconds), NOT rescaled to this card (labelled)"
+    life_years: {value: 3, unit: "years", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 5 and 6)", access_date: "2026-11-02"}
+    salvage_share: {value: 0.0, unit: "share of landed capex", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 0.1 and 0.2)", access_date: "2026-11-02"}
+    maintenance_share_per_year: {value: 0.12, unit: "share of landed capex per year", status: SCENARIO, source: "Wani, Ellison & Upton (2026), Lenovo Press LP2368 (12%/yr), per planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    staff_bdt_per_month: {value: 3100, unit: "BDT/month per deployment", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md: 10% of a sysadmin (Paylab range 16-46k, midpoint 31k); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv salary_system_administrator; https://www.paylab.com/bd/salaryinfo/information-technology/systems-administrator?lang=en", access_date: "2026-11-02"}
+    pue: {value: 1.25, unit: "ratio", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (office air-conditioning removes the GPU heat)", access_date: "2026-11-02"}
+    pue_low: {value: 1.0, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    pue_high: {value: 1.5, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    total_landed_check_bdt: {value: 393549, unit: BDT, status: DERIVED, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sum of components; checked by the engine)"}
+    components:
+      gpu_rtx5080_16gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 238000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv rtx_5080_16gb_price (Star Tech, in stock); https://www.startech.com.bd/asus-prime-geforce-rtx-5080-16gb-gddr7-oc-edition-graphics-card", access_date: "2026-11-02", note: "low quote 210,000 (PQS)"}
+      cpu_ryzen7_9700x:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 25500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv cpu_ryzen7_9700x_price; https://www.startech.com.bd/amd-ryzen-7-9700x-gaming-processor", access_date: "2026-11-02"}
+      board_am5_b850:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 19100, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv motherboard_am5_b850_price; https://www.pqs.com.bd/motherboard", access_date: "2026-11-02"}
+      ssd_nvme_1tb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 26500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ssd_nvme_1tb_price; https://www.pqs.com.bd/ssd", access_date: "2026-11-02"}
+      case_atx:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 7799, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv case_atx_midtower_price; https://www.startech.com.bd/deepcool-ch510-wh-atx-casing", access_date: "2026-11-02"}
+      ram_ddr5_32gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 40000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ram_ddr5_32gb_price; https://www.pqs.com.bd/ram", access_date: "2026-11-02", note: "high quote 66,500 (Star Tech)"}
+      psu_850w_gold:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 12650, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv psu_850w_gold_price; https://www.pqs.com.bd/power-supply", access_date: "2026-11-02"}
+      ups_1kva_online:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: ups_battery
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 24000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ups_1kva_online_price; https://www.pqs.com.bd/ups", access_date: "2026-11-02"}
+  C_rtx5060ti_box:
+    option: C
+    label: "Low-cost box: RTX 5060 Ti 16 GB"
+    throughput_scale: {value: 0.491228, unit: "x measured RTX 3080 Ti prefill and decode speed", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md: memory bandwidth 448 / 912 GB/s vs the RTX 3080 Ti (NVIDIA product specs, citation pending)", access_date: "2026-11-02"}
+    energy_note: "energy per task = measured RTX 3080 Ti k=1 fit (floored at idle draw x seconds), NOT rescaled to this card (labelled)"
+    life_years: {value: 3, unit: "years", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 5 and 6)", access_date: "2026-11-02"}
+    salvage_share: {value: 0.0, unit: "share of landed capex", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 0.1 and 0.2)", access_date: "2026-11-02"}
+    maintenance_share_per_year: {value: 0.12, unit: "share of landed capex per year", status: SCENARIO, source: "Wani, Ellison & Upton (2026), Lenovo Press LP2368 (12%/yr), per planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    staff_bdt_per_month: {value: 3100, unit: "BDT/month per deployment", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md: 10% of a sysadmin (Paylab range 16-46k, midpoint 31k); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv salary_system_administrator; https://www.paylab.com/bd/salaryinfo/information-technology/systems-administrator?lang=en", access_date: "2026-11-02"}
+    pue: {value: 1.25, unit: "ratio", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (office air-conditioning removes the GPU heat)", access_date: "2026-11-02"}
+    pue_low: {value: 1.0, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    pue_high: {value: 1.5, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    total_landed_check_bdt: {value: 271049, unit: BDT, status: DERIVED, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sum of components; checked by the engine)"}
+    components:
+      gpu_rtx5060ti_16gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 115500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv rtx_5060ti_16gb_price (Star Tech, in stock); https://www.startech.com.bd/pny-geforce-rtx-5060-ti-16gb-oc-dual-fan-graphics-card", access_date: "2026-11-02"}
+      cpu_ryzen7_9700x:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 25500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv cpu_ryzen7_9700x_price; https://www.startech.com.bd/amd-ryzen-7-9700x-gaming-processor", access_date: "2026-11-02"}
+      board_am5_b850:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 19100, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv motherboard_am5_b850_price; https://www.pqs.com.bd/motherboard", access_date: "2026-11-02"}
+      ssd_nvme_1tb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 26500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ssd_nvme_1tb_price; https://www.pqs.com.bd/ssd", access_date: "2026-11-02"}
+      case_atx:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 7799, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv case_atx_midtower_price; https://www.startech.com.bd/deepcool-ch510-wh-atx-casing", access_date: "2026-11-02"}
+      ram_ddr5_32gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 40000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ram_ddr5_32gb_price; https://www.pqs.com.bd/ram", access_date: "2026-11-02", note: "high quote 66,500 (Star Tech)"}
+      psu_850w_gold:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 12650, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv psu_850w_gold_price; https://www.pqs.com.bd/power-supply", access_date: "2026-11-02"}
+      ups_1kva_online:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: ups_battery
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 24000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ups_1kva_online_price; https://www.pqs.com.bd/ups", access_date: "2026-11-02"}
+  B_rtxpro6000_inhouse:
+    option: B
+    label: "Owned server, 1x RTX PRO 6000 Blackwell 96 GB, in-house server room"
+    life_years: {value: 5, unit: "years", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 3 and 6)", access_date: "2026-11-02"}
+    salvage_share: {value: 0.0, unit: "share of landed capex", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 0.1 and 0.2)", access_date: "2026-11-02"}
+    maintenance_share_per_year: {value: 0.12, unit: "share of landed capex per year", status: SCENARIO, source: "Wani, Ellison & Upton (2026), Lenovo Press LP2368, per planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    staff_bdt_per_month: {value: 12500, unit: "BDT/month per deployment", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md: 25% of a DevOps engineer (Paylab 21-79k, midpoint 50k); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv salary_devops_engineer; https://www.paylab.com/bd/salaryinfo/information-technology/devops-engineer?lang=en", access_date: "2026-11-02"}
+    idle_power_w: {value: null, unit: "W at the wall", status: OPEN, source: null, note: "measure with the rented-GPU test"}
+    pue: {value: 1.8, unit: "ratio", status: WEB-SECONDARY, source: "planning/web_inputs/loading_decisions_2026-11-02.md: in-house room (measured small rooms 1.5-2.1); planning/web_inputs/bd_energy_2026-11-02.csv PUE_small_server_rooms_measured; https://bies.lbl.gov/publications/energy-efficiency-small-server-rooms", access_date: "2026-11-02"}
+    pue_low: {value: 1.5, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    pue_high: {value: 2.5, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    total_landed_check_bdt: {value: 2861649, unit: BDT, status: DERIVED, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sum of components; checked by the engine)"}
+    components:
+      gpu_rtx_pro_6000_96gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 2670000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/loading_decisions_2026-11-02.md base (two retailers 2.67-2.70M); planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv rtx_pro_6000_blackwell_ws_96gb_price 2,665,000 (PCB Store) https://pcbstore.com.bd/product/nvidia-rtx-6000-blackwell-pro-workstation-graphics-card and maxq 2,700,000 (Potaka IT)", access_date: "2026-11-02", note: "spec base 2,670,000; source rows 2,665,000 / 2,700,000"}
+      cpu_ryzen7_9700x:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 25500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv cpu_ryzen7_9700x_price; https://www.startech.com.bd/amd-ryzen-7-9700x-gaming-processor", access_date: "2026-11-02"}
+      board_am5_b850:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 19100, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv motherboard_am5_b850_price; https://www.pqs.com.bd/motherboard", access_date: "2026-11-02"}
+      ssd_nvme_1tb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 26500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ssd_nvme_1tb_price; https://www.pqs.com.bd/ssd", access_date: "2026-11-02"}
+      case_atx:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 7799, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv case_atx_midtower_price; https://www.startech.com.bd/deepcool-ch510-wh-atx-casing", access_date: "2026-11-02"}
+      ram_ddr5_64gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 67800, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ram_ddr5_64gb_price; https://potakait.com/corsair-vengeance-64gb-6000-mhz-ram", access_date: "2026-11-02"}
+      psu_placeholder:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 12650, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv psu_850w_gold_price; https://www.pqs.com.bd/power-supply", access_date: "2026-11-02", note: "PLACEHOLDER: a >=1,200 W PSU is needed and its price was not collected (flagged in the spec)"}
+      ups_2kva_online:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: ups_battery
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 32300, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ups_2kva_online_price; https://www.startech.com.bd/online-ups", access_date: "2026-11-02"}
+  B_rtxpro6000_colo:
+    option: B
+    label: "Owned server, 1x RTX PRO 6000 Blackwell 96 GB, colocated (4U, Alpha.net.bd)"
+    life_years: {value: 5, unit: "years", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 3 and 6)", access_date: "2026-11-02"}
+    salvage_share: {value: 0.0, unit: "share of landed capex", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 0.1 and 0.2)", access_date: "2026-11-02"}
+    maintenance_share_per_year: {value: 0.12, unit: "share of landed capex per year", status: SCENARIO, source: "Wani, Ellison & Upton (2026), Lenovo Press LP2368, per planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    staff_bdt_per_month: {value: 12500, unit: "BDT/month per deployment", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md: 25% of a DevOps engineer (Paylab 21-79k, midpoint 50k); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv salary_devops_engineer; https://www.paylab.com/bd/salaryinfo/information-technology/devops-engineer?lang=en", access_date: "2026-11-02"}
+    idle_power_w: {value: null, unit: "W at the wall", status: OPEN, source: null, note: "measure with the rented-GPU test"}
+    colocation_bdt_per_month: {value: 30000, unit: "BDT/month per box", status: DERIVED, source: "planning/web_inputs/loading_decisions_2026-11-02.md: 4U x Tk 7,500 per U per month (WEB-RETAIL); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv colocation_1U_monthly; http://www.alpha.net.bd/Colocation", access_date: "2026-11-02"}
+    pue: {value: null, unit: ratio, status: OPEN, source: null, note: "colocation power billing not stated: electricity NA, fixed_monthly_ex_energy_bdt still computed"}
+    pue_low: {value: null, unit: ratio, status: OPEN, source: null}
+    pue_high: {value: null, unit: ratio, status: OPEN, source: null}
+    total_landed_check_bdt: {value: 2861649, unit: BDT, status: DERIVED, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sum of components; checked by the engine)"}
+    components:
+      gpu_rtx_pro_6000_96gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 2670000, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/loading_decisions_2026-11-02.md base (two retailers 2.67-2.70M); planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv rtx_pro_6000_blackwell_ws_96gb_price 2,665,000 (PCB Store) https://pcbstore.com.bd/product/nvidia-rtx-6000-blackwell-pro-workstation-graphics-card and maxq 2,700,000 (Potaka IT)", access_date: "2026-11-02", note: "spec base 2,670,000; source rows 2,665,000 / 2,700,000"}
+      cpu_ryzen7_9700x:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 25500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv cpu_ryzen7_9700x_price; https://www.startech.com.bd/amd-ryzen-7-9700x-gaming-processor", access_date: "2026-11-02"}
+      board_am5_b850:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 19100, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv motherboard_am5_b850_price; https://www.pqs.com.bd/motherboard", access_date: "2026-11-02"}
+      ssd_nvme_1tb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 26500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ssd_nvme_1tb_price; https://www.pqs.com.bd/ssd", access_date: "2026-11-02"}
+      case_atx:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 7799, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv case_atx_midtower_price; https://www.startech.com.bd/deepcool-ch510-wh-atx-casing", access_date: "2026-11-02"}
+      ram_ddr5_64gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 67800, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ram_ddr5_64gb_price; https://potakait.com/corsair-vengeance-64gb-6000-mhz-ram", access_date: "2026-11-02"}
+      psu_placeholder:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 12650, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv psu_850w_gold_price; https://www.pqs.com.bd/power-supply", access_date: "2026-11-02", note: "PLACEHOLDER: a >=1,200 W PSU is needed and its price was not collected (flagged in the spec)"}
+      ups_2kva_online:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: ups_battery
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 32300, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ups_2kva_online_price; https://www.startech.com.bd/online-ups", access_date: "2026-11-02"}
+  B_l40s_import_inhouse:
+    option: B
+    label: "Owned server, 1x L40S 48 GB imported (CIF x (1 + TTI)), in-house room"
+    life_years: {value: 5, unit: "years", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 3 and 6)", access_date: "2026-11-02"}
+    salvage_share: {value: 0.0, unit: "share of landed capex", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (sensitivity 0.1 and 0.2)", access_date: "2026-11-02"}
+    maintenance_share_per_year: {value: 0.12, unit: "share of landed capex per year", status: SCENARIO, source: "Wani, Ellison & Upton (2026), Lenovo Press LP2368, per planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    staff_bdt_per_month: {value: 12500, unit: "BDT/month per deployment", status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md: 25% of a DevOps engineer (Paylab 21-79k, midpoint 50k); planning/web_inputs/cloud_regional_and_labour_2026-11-02.csv salary_devops_engineer; https://www.paylab.com/bd/salaryinfo/information-technology/devops-engineer?lang=en", access_date: "2026-11-02"}
+    idle_power_w: {value: null, unit: "W at the wall", status: OPEN, source: null, note: "measure with the rented-GPU test"}
+    pue: {value: 1.8, unit: "ratio", status: WEB-SECONDARY, source: "planning/web_inputs/loading_decisions_2026-11-02.md: in-house room (measured small rooms 1.5-2.1); planning/web_inputs/bd_energy_2026-11-02.csv PUE_small_server_rooms_measured; https://bies.lbl.gov/publications/energy-efficiency-small-server-rooms", access_date: "2026-11-02"}
+    pue_low: {value: 1.5, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    pue_high: {value: 2.5, unit: "ratio", status: SCENARIO, source: "planning/web_inputs/loading_decisions_2026-11-02.md", access_date: "2026-11-02"}
+    components:
+      gpu_l40s_48gb_import:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: cif_tti, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        cif_usd: {value: 6599, unit: "USD", status: WEB-SECONDARY, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv l40s_48gb_price_us_new (GPUDojo price tracker); https://gpudojo.com/l40s", access_date: "2026-11-02", note: "non-BD alternative at CIF x (1 + TTI); TTI OPEN"}
+        tti: {value: null, unit: "share of CIF", status: OPEN, source: null, note: "TTI still OPEN (manual NBR lookup, team item B9)"}
+        logistics_bdt: {value: null, unit: BDT, status: OPEN, source: null}
+      cpu_ryzen7_9700x:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 25500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv cpu_ryzen7_9700x_price; https://www.startech.com.bd/amd-ryzen-7-9700x-gaming-processor", access_date: "2026-11-02"}
+      board_am5_b850:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 19100, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv motherboard_am5_b850_price; https://www.pqs.com.bd/motherboard", access_date: "2026-11-02"}
+      ssd_nvme_1tb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 26500, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ssd_nvme_1tb_price; https://www.pqs.com.bd/ssd", access_date: "2026-11-02"}
+      case_atx:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 7799, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv case_atx_midtower_price; https://www.startech.com.bd/deepcool-ch510-wh-atx-casing", access_date: "2026-11-02"}
+      ram_ddr5_64gb:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 67800, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ram_ddr5_64gb_price; https://potakait.com/corsair-vengeance-64gb-6000-mhz-ram", access_date: "2026-11-02"}
+      psu_placeholder:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: computer_hardware
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 12650, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv psu_850w_gold_price; https://www.pqs.com.bd/power-supply", access_date: "2026-11-02", note: "PLACEHOLDER: a >=1,200 W PSU is needed and its price was not collected (flagged in the spec)"}
+      ups_2kva_online:
+        included: {value: true, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md"}
+        tax_class: ups_battery
+        capex_basis: {value: bd_retail, status: ASSUMPTION, source: "planning/web_inputs/loading_decisions_2026-11-02.md (BD retail prices already include duty)"}
+        bd_retail_bdt: {value: 32300, unit: "BDT", status: WEB-RETAIL, source: "planning/web_inputs/bd_hardware_tax_finance_2026-11-02.csv ups_2kva_online_price; https://www.startech.com.bd/online-ups", access_date: "2026-11-02"}

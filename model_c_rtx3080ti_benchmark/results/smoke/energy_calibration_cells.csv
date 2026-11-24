@@ -1,0 +1,3 @@
+model,task,language,concurrency,think,n,energy_j_mean,prompt_eval_count_mean,eval_count_mean,thinking_tokens_mean,prefill_tps_mean,decode_tps_mean,ttft_content_ms_mean,ttft_thinking_ms_mean,e2e_s_mean,gpu_power_mean_w,gpu_power_peak_w,vram_peak_mb,gpu_temp_c_max,t_img_est
+lfm3_1p7b,L2_len_in1200_out400,bn,1,False,1,487.459,1234.0,400.0,0.0,3860.7,292.692,2407.23,NA,3.77353,61.7702,306.313,2198.7,63,NA
+qwen3p5_4b,L2_len_in1200_out400,bn,1,False,1,1071.71,1239.0,400.0,0.0,981.637,144.211,3371.26,NA,6.14474,133.412,347.688,4800.47,66,NA

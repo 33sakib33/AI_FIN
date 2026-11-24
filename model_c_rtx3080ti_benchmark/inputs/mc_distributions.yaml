@@ -1,0 +1,38 @@
+# Monte Carlo and global sensitivity (Sobol) inputs. Run with: python cost_model_4opt.py --mc N [--seed 42]
+# Each parameter: {dist, params, status, source}. dist = null leaves the parameter at its deterministic base value.
+# Supported distributions and params:
+#   uniform    {low, high}             triangular {low, mode, high}
+#   normal     {mean, sd}              lognormal  {mu, sigma}   (of log x)
+#   discrete   {values: [...], probs: [...]}
+# Parameters that end in _multiplier scale the base value (centre them on 1.0). Sampling: Saltelli (A, B, AB_i matrices,
+# N x (d + 2) model runs); estimators: first order S1 = Saltelli (2010), total ST = Jansen (1999); 95% bootstrap intervals.
+# Output: cost per successful task (cost per task when no pass rate exists) at full load, base scenario, per target.
+# Ranges filled 2-Nov-2026 by the lead from planning/web_inputs/loading_decisions_2026-11-02.md (web values accessed
+# 2-Nov-2026; the team still verifies them). A range is not a forecast: it spans the values the evidence allows today.
+
+settings:
+  targets: {value: null, status: OPEN, source: null, note: "list of {option, config, task, subgroup, language}; null = every non-placeholder row of the base scenario"}
+  bootstrap_resamples: {value: 200, status: ASSUMPTION, source: "CI resampling count (method setting, not a cost input)"}
+
+parameters:
+  fx_bdt_per_usd: {dist: triangular, params: {low: 120.0, mode: 123.34, high: 145.0}, status: SCENARIO, source: "mode = Track 1 base 123.34; Bangladesh Bank 124.30 on 1-Nov-2026 (WEB-OFFICIAL) lies inside; high 145 covers about 3 years at the base 4.4%/yr depreciation path or 2 years at 8.8%/yr (loading_decisions FX)"}
+  api_friction_gamma: {dist: uniform, params: {low: 1.0055, high: 1.445}, status: SCENARIO, source: "spans the three gamma scenarios: 1.0055 VAT-registered (FX spread only), 1.156 unregistered SME (15% reverse-charge VAT), 1.445 adds grossed-up 20% withholding (bd_hardware_tax_finance_2026-11-02.csv; legally uncertain). Uniform: payer type is heterogeneity, not a known mix; the feasibility maps also show the three as separate panels"}
+  grid_tariff_multiplier: {dist: triangular, params: {low: 0.90, mode: 1.00, high: 1.26}, status: DERIVED, source: "low = time-of-use off-peak 13.82 / commercial 15.36; high = ToU peak 18.43 / 15.36 x 1.05 VAT on electricity (bd_energy_2026-11-02.csv, WEB-SECONDARY)"}
+  alpha_backup_share: {dist: triangular, params: {low: 0.0, mode: 0.10, high: 0.25}, status: SCENARIO, source: "Track 1 grid 0-0.25, base 0.10 (economics_scenarios.yaml); World Bank Enterprise Survey 2022 implies about 3.6% of hours without grid, 2026 load-shedding peaks higher"}
+  pue_edge: {dist: triangular, params: {low: 1.0, mode: 1.25, high: 1.5}, status: ASSUMPTION, source: "C box in an air-conditioned office: base 1.25, range 1.0-1.5 (loading_decisions C local box). Applies to option C; B (PUE 1.8, range 1.5-2.5) has no cost per task until the rented-GPU test"}
+  k_wall: {dist: uniform, params: {low: 1.0, high: 1.6}, status: ASSUMPTION, source: "base 1.0 counts the GPU board only (lower bound, economics_scenarios.yaml). High 1.6 = engineering estimate: host draw 60-100 W beside a 250-350 W GPU and about 90% PSU efficiency (80 Plus Gold). Uniform because there is no measurement; the smart-plug test (team item C17) replaces it"}
+  utilization_cap: {dist: triangular, params: {low: 0.50, mode: 0.70, high: 0.85}, status: ASSUMPTION, source: "Track 1 base 0.70 (economics_scenarios.yaml); range is the lead's choice (affects full-load capacity only)"}
+  diesel_bdt_per_litre: {dist: uniform, params: {low: 115.0, high: 135.0}, status: SCENARIO, source: "Track 1 base 115 to the current price 135 (since 21-Sep-2026; EMRD notice 29-Oct-2026; bd_energy_2026-11-02.csv)"}
+  generator_sfc_l_per_kwh: {dist: triangular, params: {low: 0.27, mode: 0.35, high: 0.63}, status: WEB-SNIPPET, source: "20-100 kVA sets at 25-100% load; datasheet PDFs not readable, snippet values only (bd_energy_2026-11-02.csv)"}
+  generator_om_bdt_per_kwh: {dist: triangular, params: {low: 0.62, mode: 2.47, high: 3.08}, status: DERIVED, source: "USD 0.005 / 0.020 / 0.025 per kWh (HOMER literature values) x 123.34 BDT/USD"}
+  capex_multiplier: {dist: triangular, params: {low: 0.85, mode: 1.00, high: 1.20}, status: ASSUMPTION, source: "low covers the cheaper RTX 5080 listing (210,000 vs 238,000 BDT; box 0.93x) plus partial duty relief; high covers the high RAM price (66,500 vs 40,000; box 1.07x) plus a possible duty or VAT increase on loose GPUs (HS 8473.30 CD 5%, other lines unknown). Stands in for the import-duty lever until the NBR lookup (team item B9)"}
+  life_years: {dist: triangular, params: {low: 3.0, mode: 3.0, high: 6.0}, status: ASSUMPTION, source: "C base 3 years is the most likely; 5 and 6 are the spreadsheet sensitivity values (Depreciation!B6:B8). Applies to option C (B base 5 stays deterministic)"}
+  salvage_share: {dist: uniform, params: {low: 0.0, high: 0.2}, status: SCENARIO, source: "base 0; 0.1 and 0.2 are the sensitivity values (loading_decisions C local box)"}
+  maintenance_share_per_year: {dist: triangular, params: {low: 0.06, mode: 0.12, high: 0.18}, status: ASSUMPTION, source: "base 12%/yr (Lenovo scenario, hardware_profiles.yaml); +/-50% is the lead's choice"}
+  staff_multiplier: {dist: triangular, params: {low: 0.5, mode: 1.0, high: 1.5}, status: WEB-SECONDARY, source: "Paylab Bangladesh salary ranges against midpoints: sysadmin 16-46k vs 31k (0.52-1.48), DevOps 21-79k vs 50k (0.42-1.58); scales each profile's own staff cost (C 3,100, B 12,500 BDT/month)"}
+  staff_bdt_per_month: {dist: null, params: null, status: OPEN, source: null, note: "superseded by staff_multiplier: an absolute value would give B and C the same staff cost"}
+  api_price_multiplier: {dist: lognormal, params: {mu: 0.0, sigma: 0.354}, status: ASSUMPTION, source: "95% range 0.5x-2.0x around list price: 2x = announced Gemini rises (gemini-4-argon from 1-Dec-2026, gemini-3.8-flash from 1-Jan-2027); 0.5x = DeepSeek off-peak and batch discounts (api_prices_2026-11-02.csv). Static range, not the forecast trend"}
+  gpu_rental_price_multiplier: {dist: triangular, params: {low: 0.37, mode: 1.00, high: 1.38}, status: DERIVED, source: "low = 3-yr commitment / on-demand for A100 80GB Azure Singapore (1.77 / 4.775); high = H100 1-yr rental +38% Oct-2025 to Mar-2026 (SemiAnalysis, WEB-SECONDARY)"}
+  t_think_multiplier: {dist: null, params: null, status: OPEN, source: null, note: "thinking tokens are excluded in the base case (lower bound); the a1_think=on variant is reported deterministically instead"}
+  c_energy_multiplier: {dist: triangular, params: {low: 0.80, mode: 1.00, high: 1.20}, status: ASSUMPTION, source: "transfer of the RTX 3080 Ti energy fit (L2-20261101) to the RTX 5080-class box plus fit uncertainty; narrow it to the OLS confidence intervals where they are tighter"}
+  c_seconds_multiplier: {dist: triangular, params: {low: 0.60, mode: 1.00, high: 1.10}, status: ASSUMPTION, source: "base = measured k=1 seconds per task on the RTX 3080 Ti (the RTX 5080 is assumed at least as fast). Low 0.60 allows the newer card and some concurrency gain (LFM3 k=8 gave 2.2x throughput; Qwen 3.5 was flat); high 1.10 allows thermal or driver slowdowns"}

@@ -1,0 +1,3 @@
+model,concurrency,fit_n,e_req_headline_mean_j,fit_note
+lfm3_1p7b,1,1,487.459,insufficient rows (n=1)
+qwen3p5_4b,1,1,1071.71,insufficient rows (n=1)

@@ -1,0 +1,6 @@
+# Model A1 quality per task: pass rate (share 0-1) of each API model in api_prices.csv on our task x language.
+# HEADER ONLY (null). Lookup order in cost_model_4opt.py: (1) this file; (2) published_reference.csv score where
+# task_registry.csv 'published_benchmark' matches the row's benchmark and the model/language match; (3) pass = 1.0,
+# labelled ASSUMPTION_BOUND (biases the comparison against the local options).
+# subgroup: blank or 'all' applies to every subgroup of the task. n = number of scored items. status: VERIFIED / DERIVED (own run).
+provider,model,task,subgroup,language,pass_rate,n,benchmark,source_url,access_date,status

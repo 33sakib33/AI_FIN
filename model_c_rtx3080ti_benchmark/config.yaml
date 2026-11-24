@@ -1,0 +1,371 @@
+# Model C benchmark suite configuration (Track 2: T2.1 power/thermal, T2.2 throughput).
+# Physics and sampling only. NO prices, tariffs, PUE, TTI or FX here (those live in
+# economics_scenarios.yaml and are read only by analyze_and_export.py).
+
+hardware:
+  gpu_index: 0
+  label: "RTX3080Ti-12GB"          # hardware column in model_c_parameters.csv
+  expected_gpu_name: "NVIDIA GeForce RTX 3080 Ti"
+  tdp_w: 350                        # nameplate; actual power limit is read and recorded, never changed
+
+ollama_url: "http://127.0.0.1:11434"   # not "localhost": on Windows each request then waits ~2.05 s on an IPv6 attempt
+                                       # (measured 31 Oct 2026); the 29 Oct pilot carries that delay in every request window
+seed: 42
+
+# ---- Subsample caps (Section 1.4). N = min(requested, cap). ----
+# Per-dataset `sample_size` (and `lang_sample_size`, which can only lower N for one language) override the
+# global value below; the caps (max_sample_size / anchor_max_sample_size) always apply. Per-dataset `models`
+# restricts a task to those model keys; `think: false` disables thinking-on runs for that task.
+sample_size: 16                   # reduced from 20 to fit the 6 h wall-clock budget
+max_sample_size: 30
+anchor_sample_size: 60            # reduced from 100 to fit the 6 h wall-clock budget
+anchor_max_sample_size: 150
+tokenizer_sample_size: 200
+tokenizer_max_sample_size: 300
+max_total_queries: 4000
+t3_multi_passage_samples: 10      # multi-passage T3 items per language, built from sampled rows only (<= sample_size)
+t3_multi_passage_target_tokens: 1200
+# Thinking-on L3 runs use a smaller, stratified prefix of the SAME seeded sample (6 h wall-clock budget;
+# thinking requests average ~45 s vs ~3-6 s without thinking, measured in the smoke test).
+think_sample_size: 4               # per task (T1, T3, T4, T5, T6); T3 multi-passage items = think_sample_size // 2
+anchor_think_sample_size: 12       # T2 Global-MMLU-Lite pairs with thinking on
+wall_clock_budget_h: 6             # dry-run aborts if the timing-calibrated estimate exceeds this
+
+# ---- Agent / run hygiene ----
+quiet_agent: true
+rest_between_batches_s: 30
+idle_baseline_s: 60
+telemetry_interval_ms: 100
+max_image_side: 1600              # images are downscaled to this longest side before sending (sent dims are logged)
+timeouts: {default_s: 120, large_s: 300}
+max_retries: 1
+dry_run_s_per_query: 20            # spec estimate (Section 1.4)
+dry_run_s_per_query_thinking: 60
+# Timing-calibrated estimate: mean e2e seconds measured on this machine (smoke test + aborted pilot, 29 Oct 2026)
+measured_s_per_query:
+  default: 3.5                     # <= 5B models, thinking off
+  large: 6.5                       # 9B / 12B, thinking off
+  ocr_page_extra: 12               # T4 page images (long transcriptions)
+  thinking: 45                     # 4B thinking on (16384 cap)
+  thinking_large: 90               # 9B thinking on (L2 only)
+  per_1k_prompt_tokens: 0.6        # extra prefill time for long L2 context-sweep prompts
+  per_model_batch_overhead: 175    # 2 x idle baseline + rest + warm-ups/reloads
+
+# ---- Optional inputs (all off/empty by default) ----
+anthropic_count_tokens: false      # NEVER set by the agent. Only the user may enable this.
+moe_model_tag: ""                  # user supplies a verified tag
+anchor_calibration_model: ""       # a model_key (or tag) also scored by Artificial Analysis on Global-MMLU-Lite bn
+wall_meter_csv: ""                 # smart-plug CSV with columns: timestamp (unix s or ISO8601), watts
+api_image_token_formulas: null     # user-provided; otherwise T_img_A = NA
+
+# ---- Model matrix (Section 4). Every tag is verified before use (Section 1.6). ----
+# think_l3: thinking variants for Layer 3 ("auto" -> [false, true] only if the model reports the thinking capability)
+# think_l2: run the L2 thinking-overhead cell
+models:
+  - key: lfm3_1p7b
+    tag: "hf.co/LiquidAI/LFM3-1.7B-GGUF:Q4_K_M"
+    role: tiny_hybrid
+    modality: text
+    think_l3: auto
+    think_l2: auto
+    large: false
+  - key: lfm3_vl_2b
+    tag: "hf.co/LiquidAI/LFM3-VL-2B-GGUF:Q4_K_M"
+    role: hybrid_vl
+    modality: vision
+    think_l3: [false]
+    think_l2: false
+    large: false
+  - key: qwen3p5_4b
+    tag: "qwen3.5:4b"
+    role: mid_transformer
+    modality: vision
+    think_l3: [false, true]
+    think_l2: true
+    large: false
+  - key: qwen3p5_9b
+    tag: "qwen3.5:9b"
+    role: upper_transformer
+    modality: vision
+    think_l3: [false]
+    think_l2: true
+    large: true
+  - key: gemma4_12b
+    tag: "gemma4:12b-it-qat"
+    fallback_tag: "gemma4:12b"      # used ONLY if the QAT tag is not_found; logged in run_manifest.json
+    role: boundary_12gb
+    modality: vision
+    think_l3: [false]
+    think_l2: false
+    large: true
+  - key: gemma4_e4b
+    tag: "gemma4:e4b"
+    role: small_multimodal
+    modality: vision
+    think_l3: [false]
+    think_l2: false
+    large: false
+  - key: glm_ocr
+    tag: "glm-ocr"
+    role: ocr_specialist
+    modality: ocr
+    think_l3: [false]
+    think_l2: false
+    large: false
+    ocr_prompt: "Text Recognition:"
+  - key: easyocr
+    engine: easyocr                 # PyTorch, run by easyocr_baseline.py, not Ollama
+    role: classical_ocr
+    modality: ocr
+    languages: ["bn", "en"]
+
+# Original HF tokenizers per local model (Layer 1 fertility, L2 truncation, thinking-token counts).
+# These repo IDs are verified by verify_env.py; anything not_found is skipped and reported.
+tokenizer_repos:
+  lfm3_1p7b: "LiquidAI/LFM3-1.7B"
+  lfm3_vl_2b: "LiquidAI/LFM3-VL-2B"
+  qwen3p5_4b: "Qwen/Qwen3.5-4B"
+  qwen3p5_9b: "Qwen/Qwen3.5-9B"
+  gemma4_12b: "google/gemma-4-12b-it"
+  gemma4_e4b: "google/gemma-4-e4b-it"
+  glm_ocr: "zai-org/GLM-OCR"
+
+# Model A tokenizer proxies (offline). Labelled "proxy" in every output.
+proxy_tokenizers:
+  o200k: {kind: tiktoken, name: "o200k_base", label: "OpenAI proxy (o200k_base)"}
+  gemma: {kind: hf, repo: "google/gemma-4-12b-it", label: "Gemini proxy (Gemma tokenizer)"}
+  anthropic_count: {kind: anthropic_count, label: "Anthropic count_tokens endpoint"}   # excluded unless anthropic_count_tokens: true
+
+# ---- Datasets (Section 5) ----
+datasets:
+  t1:
+    id: "facebook/belebele"
+    sector: public_service_triage
+    split: test
+    configs: {en: eng_Latn, bn: ben_Beng, bn_latn: ben_Latn}
+    sample_size: 30                 # 1 Nov 2026 plan: en/bn 16 -> 30 (first-N rows, prefix-stable; 16 done rows kept)
+    lang_sample_size: {bn_latn: 16} # bn_latn stays at the 16 rows already run
+    license_note: "CC BY-SA 4.0"
+    num_ctx: 4096
+    num_predict: 256
+    num_predict_think: 16384        # thinking runs: smoke tests truncated 14/24 at 2048 and 6/24 at 8192
+    num_ctx_think: 20480            # prompt + thinking + answer must fit in the context
+  t2:
+    id: "CohereLabs/Global-MMLU-Lite"
+    sector: anchor_model_a_comparison
+    split: test
+    configs: {en: en, bn: bn}
+    id_column: sample_id
+    num_ctx: 2048
+    num_predict: 256                # 8 and 32 truncated LFM3 / LFM3-VL, which restate the question before the letter
+                                    # (smoke test; pilot 29 Oct: 82/120 and 96/120 rows hit 32). Compliant models stop at 1-2 tokens.
+    num_predict_think: 16384
+    num_ctx_think: 18432
+  t3:
+    id: "csebuetnlp/xlsum"
+    sector: document_workflows
+    split: test
+    configs: {en: english, bn: bengali}
+    num_ctx: 8192
+    num_predict: 200
+    num_predict_think: 16384
+    num_ctx_think: 24576
+  t4:
+    id: "arobin79/bangla-ocr-validation_data_printed"
+    sector: document_digitisation
+    split: train
+    languages: [bn]
+    type_column: type
+    text_column: null               # auto-detect (first string column other than type) if null
+    image_column: null              # auto-detect if null
+    num_ctx: 8192
+    num_predict: 2048
+    num_predict_think: 16384
+    num_ctx_think: 24576
+  t5:
+    id: "naver-clova-ix/cord-v2"
+    sector: fintech_mfi
+    split: test
+    languages: [en]
+    sample_size: 30                 # 1 Nov 2026 plan: 16 -> 30 (streaming islice, prefix-stable; 16 done rows kept)
+    license_note: "CC BY 4.0"
+    num_ctx: 8192
+    num_predict: 1024
+    num_predict_think: 16384
+    num_ctx_think: 24576
+  t6:
+    id: "introvoyz043/mvtec-ad"
+    sector: rmg_quality_control
+    categories: [carpet, leather, grid]
+    languages: [en, bn]
+    license_note: "MVTec AD is licensed CC BY-NC-SA 4.0 (non-commercial)."
+    num_ctx: 8192
+    num_predict: 400
+    num_predict_think: 16384
+    num_ctx_think: 24576
+
+  # ---- Bangladesh task set (decided 1 Nov 2026; planning/Final_Plan_and_Team_Requests.md Section 2) ----
+  # All new tasks: thinking off, explicit model set, seeded prefix-stable samples (raising N only adds items).
+  t4b:                              # printed Bangla OCR (licensed replacement for t4; t4 stays as appendix)
+    id: "sarvamai/indic-ocr-bench"
+    sector: document_digitisation
+    split: test                     # 271 Bengali text-block crops (column-select on `language`)
+    language_filter: Bengali
+    languages: [bn]
+    sample_size: 30
+    models: [lfm3_vl_2b, qwen3p5_4b, gemma4_e4b, gemma4_12b, glm_ocr]
+    think: false
+    license_note: "Apache-2.0."
+    num_ctx: 8192
+    num_predict: 2048               # multi-line blocks (same budget as t4 pages)
+  t6b:                              # knit-fabric fault type (replaces MVTec t6, which stays as appendix)
+    id: "fabricfaultdetection/isl"
+    sector: rmg_quality_control
+    split: test                     # YOLO label files -> per-image class set; single-class images only
+    languages: [en, bn]             # prompt languages; the same images in both
+    sample_size: 20
+    label_scan: 280                 # fixed number of seeded label files read (independent of N -> prefix-stable)
+    models: [lfm3_vl_2b, qwen3p5_4b, gemma4_e4b, gemma4_12b]
+    think: false
+    license_note: "MIT per Hub tag (README empty); link to ISL-Knit (Bangladeshi knit mills) inferred, not confirmed."
+    num_ctx: 8192
+    num_predict: 128
+  t7:                               # handwritten Bangla lines
+    id: "swapnillo/BN-HTR-Handwritten-Dataset"
+    sector: document_digitisation
+    split: train
+    languages: [bn]
+    sample_size: 30
+    prefix_row_groups: 2            # bounded prefix: first 2 row groups of shard 0 (5,330 rows; class=='line' only)
+    models: [lfm3_vl_2b, qwen3p5_4b, gemma4_e4b, gemma4_12b, glm_ocr]
+    think: false
+    license_note: "No licence on the Hub; provenance unconfirmed (BN-HTRd-like structure, an inference)."
+    num_ctx: 8192
+    num_predict: 512
+  t8:                               # Bangladeshi government form key -> value extraction
+    id: "Mausul/bafco"
+    sector: public_service_forms
+    split: kie                      # bafco_kie/{bn,en}_annotations.json (label index) + per-page images
+    kie_dir: bafco_kie
+    languages: [bn, en]
+    sample_size: 15                 # per language; one item per distinct form first (round-robin over forms).
+                                    # 30 -> 15 (1 Nov 2026) to keep the suite under max_total_queries: smoke scores were ~0
+                                    # at full page (1,600 px), so extra items add little; full-page KIE is kept as the realistic task
+    models: [lfm3_vl_2b, qwen3p5_4b, gemma4_e4b, gemma4_12b]
+    think: false
+    license_note: "CC BY-NC 4.0 (non-commercial)."
+    num_ctx: 8192
+    num_predict: 256
+  t9:                               # bank / MFS chat intent routing
+    id: "Badhon/BankChatIntent"
+    sector: banking_customer_service
+    split: test
+    file: test.csv                  # read directly (the Hub ClassLabel cast fails)
+    languages: [bn, bl, en]         # script strata; mx (code-mixed) dropped
+    sample_size: 25                 # per stratum, round-robin over the 17 intents; 30 -> 25 (1 Nov 2026) for the query cap
+    models: [lfm3_1p7b, gemma4_e4b, qwen3p5_4b, gemma4_12b]
+    think: false
+    license_note: "CC BY-NC-SA 4.0 (non-commercial); SYNTHETIC template data, single annotator."
+    num_ctx: 4096
+    num_predict: 128
+  t10:                              # customer sentiment (common polarity: positive / negative / neutral)
+    id: "aplycaebous/BnSentMix"     # bl: Banglish / code-mixed (Latin-script rows only; label 4 'Mixed' excluded)
+    extra_ids: ["khondoker/SentNoB"]   # bn: Bangla script (Test.csv)
+    sector: customer_feedback
+    sources:
+      bl: {id: "aplycaebous/BnSentMix", file: "default/train/0000.parquet", revision: "refs/convert/parquet",
+           text_column: Sentence, label_column: Label,
+           label_map: {1: positive, 2: negative, 3: neutral}}   # card / arXiv 2408.08964: 1 Pos, 2 Neg, 3 Neu, 4 Mixed
+      bn: {id: "khondoker/SentNoB", file: "Test.csv", text_column: Data, label_column: Label,
+           label_map: {0: neutral, 1: positive, 2: negative}}   # card: positive (1), negative (2), neutral (0)
+    candidate_pool_per_label: 40    # fixed seeded pool per label before the script filter (prefix-stable)
+    languages: [bl, bn]
+    sample_size: 30                 # per language, round-robin over the 3 polarities
+    models: [lfm3_1p7b, gemma4_e4b, qwen3p5_4b, gemma4_12b]
+    think: false
+    license_note: "BnSentMix MIT; SentNoB author copy CC BY-ND 4.0 (no redistribution of adaptations)."
+    num_ctx: 4096
+    num_predict: 128
+  t11:                              # Bangladesh Bar Council enrolment exam MCQ (Bangla only; English side is MT)
+    id: "momahadi/bangladesh-bar-council-exam-dataset"
+    sector: legal
+    split: "evaluation/bar_exam_{year}_bangla.json"
+    years: [2022, 2023]             # cancelled items (answer key 'বাতিল') skipped
+    languages: [bn]
+    sample_size: 30                 # round-robin over the two papers
+    models: [lfm3_1p7b, gemma4_e4b, qwen3p5_4b, gemma4_12b]
+    think: false
+    license_note: "Hub licence 'other': uploader claims no copyright over the exam questions (LICENSE.md)."
+    num_ctx: 4096
+    num_predict: 128
+  t12:                              # EN<->BN translation; the same sentences in both directions
+    id: "davidstap/NTREX"
+    sector: office_translation
+    split: newstest2019-ref
+    files: {bn: "data/ben_Beng/newstest2019-ref.ben.txt", en: "data/eng_Latn/newstest2019-ref.eng.txt"}
+    prefix_lines: 400               # bounded prefix (islice) of both line-aligned files
+    min_words: 8                    # English sentence length filter (drops headlines / fragments)
+    max_words: 50
+    languages: [en2bn, bn2en]       # language column holds the direction (subgroup repeats it)
+    sample_size: 20
+    models: [lfm3_1p7b, gemma4_e4b, qwen3p5_4b, gemma4_12b]
+    think: false
+    license_note: "CC BY-SA 4.0 (NTREX-128)."
+    num_ctx: 4096
+    num_predict: 256
+  t13:                              # Bangladesh knowledge MCQ (INCLUDE, Bengali, country == Bangladesh)
+    id: "CohereLabs/include-base-44"
+    sector: public_service_information
+    split: test
+    config: Bengali
+    country: Bangladesh
+    languages: [bn]
+    sample_size: 30
+    models: [lfm3_1p7b, gemma4_e4b, qwen3p5_4b, gemma4_12b]
+    think: false
+    license_note: "Apache-2.0."
+    num_ctx: 4096
+    num_predict: 128
+  flores:
+    id: "openlanguagedata/flores_plus"
+    splits_preference: [devtest, dev]
+    configs: {en: eng_Latn, bn: ben_Beng}
+
+ocr_models_run_t5: false           # glm-ocr / easyocr emit plain text the T5 JSON parser cannot score -> NA
+
+# ---- Layer 1 ----
+tokenizer_study:
+  bootstrap_resamples: 2000
+  phi_in_corpus: flores_plus        # fallback order used by analysis if missing: belebele_passage
+  phi_out_corpus: belebele_options  # verbosity-free output fertility
+  standard_query_template_task: t3
+
+# ---- Layer 2 (Section 7) ----
+calibration:
+  languages: [en, bn]
+  t_in: [256, 1200, 4096]
+  t_out: [64, 400]
+  repeats: 3
+  headline: {t_in: 1200, t_out: 400, repeats: 5}
+  length_num_ctx: 8192              # fixed per model session so num_ctx never forces a reload mid-grid
+  context_sweep:
+    models: [lfm3_1p7b, qwen3p5_4b, gemma4_12b]
+    contexts: [2048, 8192, 32768]
+    t_out: 64
+    languages: [en, bn]
+    repeats: 1
+  concurrency_sweep:
+    models: [lfm3_1p7b, qwen3p5_4b, qwen3p5_9b]
+    k: [1, 4, 8]
+    num_ctx: 4096
+    repeats: 5
+    languages: [bn]
+  thinking:
+    repeats: 3
+    languages: [en, bn]
+    num_predict: 16384
+    num_ctx: 20480                  # headline T_in 1200 + up to 16384 thinking/answer tokens
+  vl_image:
+    resolutions: [[448, 448], [896, 896]]
+    prompt: "Describe this image in one sentence."
+    num_predict: 32

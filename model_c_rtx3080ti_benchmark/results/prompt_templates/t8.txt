@@ -1,0 +1,7 @@
+### language=bn
+এটি একটি বাংলাদেশি সরকারি বা প্রাতিষ্ঠানিক ফরমের একটি পৃষ্ঠা। ফরমে "" ঘরে যে মান লেখা আছে, তা ফরমে যেমন লেখা আছে হুবহু তেমনভাবে দিন। শুধু JSON দিন: {"value": "..."}। ঘরটি ফাঁকা থাকলে "" দিন।
+{"type": "object", "properties": {"value": {"type": "string"}}, "required": ["value"]}
+
+### language=en
+This is a page of a Bangladeshi government or institutional form. Return the value written in the field labelled "", copied exactly as it appears on the form. Respond ONLY with JSON: {"value": "..."}. Use "" if the field is empty.
+{"type": "object", "properties": {"value": {"type": "string"}}, "required": ["value"]}

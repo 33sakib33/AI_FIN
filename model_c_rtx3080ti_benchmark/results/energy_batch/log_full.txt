@@ -1,0 +1,156 @@
+﻿[energy] run E-20261106T204516-9a4660; CPU package counter on
+[idle] pc_on_start none: GPU 27.1 W, CPU 40.4 W, 300 s
+[idle] no_model qwen3p5_9b: GPU 27.8 W, CPU 40.8 W, 60 s
+[idle] model_loaded qwen3p5_9b: GPU 28.4 W, CPU 40.2 W, 60 s
+[batch] r0 qwen3p5_9b t2 en: 25.2 J/task GPU, 8.2 J/task CPU, 0.110 s/task, n=300 err=0 229 W
+[batch] r0 qwen3p5_9b t2 bn: 24.1 J/task GPU, 8.4 J/task CPU, 0.115 s/task, n=300 err=0 209 W
+[batch] r0 qwen3p5_9b t1 en: 160.0 J/task GPU, 30.8 J/task CPU, 0.485 s/task, n=90 err=0 330 W
+[batch] r0 qwen3p5_9b t1 bn: 285.6 J/task GPU, 53.4 J/task CPU, 0.859 s/task, n=60 err=0 333 W
+[batch] r0 qwen3p5_9b t1 bn_latn: 256.1 J/task GPU, 48.6 J/task CPU, 0.780 s/task, n=48 err=0 328 W
+[batch] r0 qwen3p5_9b t5 en: 741.0 J/task GPU, 136.1 J/task CPU, 2.245 s/task, n=30 err=0 330 W
+[batch] r0 qwen3p5_9b t3 en: 319.8 J/task GPU, 59.6 J/task CPU, 0.956 s/task, n=48 err=0 335 W
+[batch] r0 qwen3p5_9b t3 bn: 557.6 J/task GPU, 103.0 J/task CPU, 1.681 s/task, n=24 err=0 332 W
+[idle] no_model glm_ocr: GPU 29.1 W, CPU 41.1 W, 60 s
+[idle] model_loaded glm_ocr: GPU 27.8 W, CPU 40.2 W, 60 s
+[batch] r0 glm_ocr t4b bn: 231.8 J/task GPU, 43.6 J/task CPU, 0.695 s/task, n=60 err=0 333 W
+[batch] r0 glm_ocr t7 bn: 147.2 J/task GPU, 28.9 J/task CPU, 0.448 s/task, n=90 err=0 329 W
+[idle] no_model lfm3_vl_2b: GPU 28.9 W, CPU 40.7 W, 60 s
+[idle] model_loaded lfm3_vl_2b: GPU 27.6 W, CPU 40.8 W, 60 s
+[batch] r0 lfm3_vl_2b t2 bn: 192.4 J/task GPU, 37.7 J/task CPU, 0.593 s/task, n=60 err=0 324 W
+[batch] r0 lfm3_vl_2b t2 en: 198.6 J/task GPU, 38.0 J/task CPU, 0.593 s/task, n=60 err=0 335 W
+[batch] r0 lfm3_vl_2b t1 bn_latn: 61.8 J/task GPU, 14.2 J/task CPU, 0.206 s/task, n=160 err=0 301 W
+[batch] r0 lfm3_vl_2b t1 en: 58.4 J/task GPU, 13.2 J/task CPU, 0.194 s/task, n=180 err=0 302 W
+[batch] r0 lfm3_vl_2b t1 bn: 67.9 J/task GPU, 15.1 J/task CPU, 0.225 s/task, n=150 err=0 302 W
+[batch] r0 lfm3_vl_2b t5 en: 216.9 J/task GPU, 45.9 J/task CPU, 0.726 s/task, n=60 err=0 299 W
+[batch] r0 lfm3_vl_2b t6b bn: 127.4 J/task GPU, 32.2 J/task CPU, 0.510 s/task, n=60 err=0 250 W
+[batch] r0 lfm3_vl_2b t4b bn: 159.3 J/task GPU, 31.2 J/task CPU, 0.488 s/task, n=90 err=0 326 W
+[batch] r0 lfm3_vl_2b t8 bn: 106.7 J/task GPU, 24.4 J/task CPU, 0.377 s/task, n=90 err=0 283 W
+[batch] r0 lfm3_vl_2b t7 bn: 61.2 J/task GPU, 14.3 J/task CPU, 0.205 s/task, n=150 err=0 299 W
+[batch] r0 lfm3_vl_2b t6b en: 124.1 J/task GPU, 32.5 J/task CPU, 0.509 s/task, n=60 err=0 244 W
+[batch] r0 lfm3_vl_2b t3 bn: 187.1 J/task GPU, 37.8 J/task CPU, 0.577 s/task, n=72 err=0 324 W
+[batch] r0 lfm3_vl_2b t8 en: 109.7 J/task GPU, 25.2 J/task CPU, 0.397 s/task, n=90 err=0 277 W
+[batch] r0 lfm3_vl_2b t3 en: 107.1 J/task GPU, 22.6 J/task CPU, 0.337 s/task, n=96 err=0 318 W
+[idle] no_model lfm3_1p7b: GPU 29.4 W, CPU 41.8 W, 60 s
+[idle] model_loaded lfm3_1p7b: GPU 28.3 W, CPU 42.0 W, 60 s
+[batch] r0 lfm3_1p7b t2 bn: 280.3 J/task GPU, 56.5 J/task CPU, 0.845 s/task, n=60 err=0 332 W
+[batch] r0 lfm3_1p7b t2 en: 113.6 J/task GPU, 23.2 J/task CPU, 0.343 s/task, n=120 err=0 331 W
+[batch] r0 lfm3_1p7b t10 bn: 18.5 J/task GPU, 5.1 J/task CPU, 0.067 s/task, n=480 err=0 279 W
+[batch] r0 lfm3_1p7b t10 bl: 16.9 J/task GPU, 4.9 J/task CPU, 0.062 s/task, n=510 err=0 271 W
+[batch] r0 lfm3_1p7b t1 en: 76.3 J/task GPU, 16.3 J/task CPU, 0.235 s/task, n=150 err=0 325 W
+[batch] r0 lfm3_1p7b t9 en: 19.2 J/task GPU, 5.3 J/task CPU, 0.068 s/task, n=450 err=0 283 W
+[batch] r0 lfm3_1p7b t1 bn_latn: 95.4 J/task GPU, 20.3 J/task CPU, 0.296 s/task, n=112 err=0 323 W
+[batch] r0 lfm3_1p7b t11 bn: 18.5 J/task GPU, 5.1 J/task CPU, 0.064 s/task, n=480 err=0 287 W
+[batch] r0 lfm3_1p7b t9 bn: 20.3 J/task GPU, 5.5 J/task CPU, 0.070 s/task, n=450 err=0 292 W
+[batch] r0 lfm3_1p7b t13 bn: 18.9 J/task GPU, 5.3 J/task CPU, 0.068 s/task, n=450 err=0 277 W
+[batch] r0 lfm3_1p7b t12 en2bn: 131.7 J/task GPU, 27.3 J/task CPU, 0.403 s/task, n=80 err=0 327 W
+[batch] r0 lfm3_1p7b t9 bl: 19.9 J/task GPU, 5.4 J/task CPU, 0.068 s/task, n=450 err=0 291 W
+[batch] r0 lfm3_1p7b t12 bn2en: 66.9 J/task GPU, 14.6 J/task CPU, 0.209 s/task, n=160 err=0 320 W
+[batch] r0 lfm3_1p7b t1 bn: 89.7 J/task GPU, 19.5 J/task CPU, 0.286 s/task, n=120 err=0 313 W
+[batch] r0 lfm3_1p7b t3 bn: 243.5 J/task GPU, 50.0 J/task CPU, 0.755 s/task, n=48 err=0 323 W
+[batch] r0 lfm3_1p7b t3 en: 130.4 J/task GPU, 27.8 J/task CPU, 0.411 s/task, n=96 err=0 317 W
+[idle] no_model gemma4_e4b: GPU 29.7 W, CPU 41.2 W, 60 s
+[idle] model_loaded gemma4_e4b: GPU 28.2 W, CPU 40.5 W, 60 s
+[batch] r0 gemma4_e4b t2 en: 18.8 J/task GPU, 6.0 J/task CPU, 0.077 s/task, n=420 err=0 243 W
+[batch] r0 gemma4_e4b t2 bn: 18.8 J/task GPU, 5.9 J/task CPU, 0.076 s/task, n=420 err=0 249 W
+[batch] r0 gemma4_e4b t12 bn2en: 62.4 J/task GPU, 14.1 J/task CPU, 0.197 s/task, n=160 err=0 317 W
+[batch] r0 gemma4_e4b t10 bl: 27.5 J/task GPU, 7.6 J/task CPU, 0.099 s/task, n=330 err=0 277 W
+[batch] r0 gemma4_e4b t1 en: 85.4 J/task GPU, 19.7 J/task CPU, 0.288 s/task, n=120 err=0 297 W
+[batch] r0 gemma4_e4b t13 bn: 31.4 J/task GPU, 9.1 J/task CPU, 0.123 s/task, n=270 err=0 254 W
+[batch] r0 gemma4_e4b t9 bn: 30.1 J/task GPU, 7.5 J/task CPU, 0.100 s/task, n=300 err=0 300 W
+[batch] r0 gemma4_e4b t1 bn_latn: 109.9 J/task GPU, 24.1 J/task CPU, 0.361 s/task, n=96 err=0 305 W
+[batch] r0 gemma4_e4b t10 bn: 26.3 J/task GPU, 7.1 J/task CPU, 0.092 s/task, n=330 err=0 287 W
+[batch] r0 gemma4_e4b t12 en2bn: 100.4 J/task GPU, 21.3 J/task CPU, 0.310 s/task, n=100 err=0 324 W
+[batch] r0 gemma4_e4b t9 en: 29.8 J/task GPU, 7.4 J/task CPU, 0.098 s/task, n=325 err=0 303 W
+[batch] r0 gemma4_e4b t9 bl: 30.2 J/task GPU, 7.5 J/task CPU, 0.100 s/task, n=300 err=0 301 W
+[batch] r0 gemma4_e4b t11 bn: 32.5 J/task GPU, 9.3 J/task CPU, 0.127 s/task, n=240 err=0 257 W
+[batch] r0 gemma4_e4b t1 bn: 104.8 J/task GPU, 23.8 J/task CPU, 0.344 s/task, n=90 err=0 305 W
+[batch] r0 gemma4_e4b t8 bn: 70.4 J/task GPU, 22.4 J/task CPU, 0.338 s/task, n=90 err=6 208 W
+[batch] r0 gemma4_e4b t6b bn: 107.3 J/task GPU, 32.7 J/task CPU, 0.507 s/task, n=60 err=0 212 W
+[batch] r0 gemma4_e4b t3 en: 142.7 J/task GPU, 31.1 J/task CPU, 0.451 s/task, n=72 err=0 316 W
+[batch] r0 gemma4_e4b t5 en: 229.2 J/task GPU, 50.0 J/task CPU, 0.765 s/task, n=60 err=0 300 W
+[batch] r0 gemma4_e4b t8 en: 42.9 J/task GPU, 18.8 J/task CPU, 0.281 s/task, n=120 err=0 153 W
+[batch] r0 gemma4_e4b t3 bn: 162.4 J/task GPU, 33.1 J/task CPU, 0.514 s/task, n=72 err=0 316 W
+[batch] r0 gemma4_e4b t7 bn: 138.4 J/task GPU, 28.3 J/task CPU, 0.434 s/task, n=90 err=6 319 W
+[batch] r0 gemma4_e4b t4b bn: 183.1 J/task GPU, 37.2 J/task CPU, 0.574 s/task, n=60 err=0 319 W
+[batch] r0 gemma4_e4b t6b en: 99.3 J/task GPU, 30.8 J/task CPU, 0.472 s/task, n=80 err=0 210 W
+[idle] no_model qwen3p5_4b: GPU 28.9 W, CPU 41.6 W, 60 s
+[idle] model_loaded qwen3p5_4b: GPU 28.0 W, CPU 41.3 W, 60 s
+[batch] r0 qwen3p5_4b t2 en: 17.0 J/task GPU, 7.7 J/task CPU, 0.101 s/task, n=300 err=0 169 W
+[batch] r0 qwen3p5_4b t2 bn: 16.2 J/task GPU, 8.5 J/task CPU, 0.114 s/task, n=300 err=0 142 W
+[batch] r0 qwen3p5_4b t9 bl: 36.0 J/task GPU, 8.8 J/task CPU, 0.119 s/task, n=275 err=0 304 W
+[batch] r0 qwen3p5_4b t10 bl: 33.6 J/task GPU, 8.2 J/task CPU, 0.111 s/task, n=300 err=0 303 W
+[batch] r0 qwen3p5_4b t11 bn: 34.7 J/task GPU, 8.9 J/task CPU, 0.120 s/task, n=270 err=0 290 W
+[batch] r0 qwen3p5_4b t13 bn: 33.2 J/task GPU, 8.7 J/task CPU, 0.116 s/task, n=270 err=0 287 W
+[batch] r0 qwen3p5_4b t9 en: 35.9 J/task GPU, 8.6 J/task CPU, 0.116 s/task, n=275 err=0 310 W
+[batch] r0 qwen3p5_4b t12 bn2en: 86.0 J/task GPU, 19.3 J/task CPU, 0.286 s/task, n=120 err=0 301 W
+[batch] r0 qwen3p5_4b t10 bn: 35.3 J/task GPU, 8.7 J/task CPU, 0.118 s/task, n=270 err=0 298 W
+[batch] r0 qwen3p5_4b t1 en: 114.9 J/task GPU, 24.3 J/task CPU, 0.368 s/task, n=90 err=0 312 W
+[batch] r0 qwen3p5_4b t1 bn: 181.7 J/task GPU, 37.5 J/task CPU, 0.580 s/task, n=60 err=0 313 W
+[batch] r0 qwen3p5_4b t9 bn: 41.3 J/task GPU, 10.2 J/task CPU, 0.144 s/task, n=225 err=0 286 W
+[batch] r0 qwen3p5_4b t12 en2bn: 178.6 J/task GPU, 37.6 J/task CPU, 0.566 s/task, n=60 err=0 315 W
+[batch] r0 qwen3p5_4b t1 bn_latn: 156.1 J/task GPU, 33.3 J/task CPU, 0.509 s/task, n=64 err=0 306 W
+[batch] r0 qwen3p5_4b t7 bn: 93.9 J/task GPU, 21.3 J/task CPU, 0.315 s/task, n=120 err=0 298 W
+[batch] r0 qwen3p5_4b t3 en: 214.9 J/task GPU, 44.2 J/task CPU, 0.669 s/task, n=48 err=0 321 W
+[batch] r0 qwen3p5_4b t8 bn: 75.3 J/task GPU, 21.2 J/task CPU, 0.319 s/task, n=105 err=0 236 W
+[batch] r0 qwen3p5_4b t4b bn: 264.4 J/task GPU, 51.1 J/task CPU, 0.812 s/task, n=60 err=0 326 W
+[batch] r0 qwen3p5_4b t6b en: 148.9 J/task GPU, 38.0 J/task CPU, 0.585 s/task, n=60 err=0 255 W
+[batch] r0 qwen3p5_4b t6b bn: 232.8 J/task GPU, 51.9 J/task CPU, 0.833 s/task, n=40 err=0 280 W
+[batch] r0 qwen3p5_4b t3 bn: 369.9 J/task GPU, 72.7 J/task CPU, 1.157 s/task, n=48 err=0 320 W
+[batch] r0 qwen3p5_4b t5 en: 516.6 J/task GPU, 101.1 J/task CPU, 1.624 s/task, n=30 err=0 318 W
+[batch] r0 qwen3p5_4b t8 en: 74.5 J/task GPU, 21.7 J/task CPU, 0.334 s/task, n=90 err=0 224 W
+[idle] no_model gemma4_12b: GPU 29.8 W, CPU 42.1 W, 60 s
+[idle] model_loaded gemma4_12b: GPU 28.6 W, CPU 42.7 W, 60 s
+[batch] r0 gemma4_12b t2 en: 121.0 J/task GPU, 26.2 J/task CPU, 0.398 s/task, n=120 err=0 304 W
+[batch] r0 gemma4_12b t2 bn: 107.7 J/task GPU, 23.9 J/task CPU, 0.357 s/task, n=120 err=0 301 W
+[batch] r0 gemma4_12b t12 en2bn: 165.7 J/task GPU, 32.9 J/task CPU, 0.507 s/task, n=60 err=0 327 W
+[batch] r0 gemma4_12b t10 bn: 54.5 J/task GPU, 12.7 J/task CPU, 0.182 s/task, n=180 err=0 299 W
+[batch] r0 gemma4_12b t9 en: 67.5 J/task GPU, 14.9 J/task CPU, 0.219 s/task, n=150 err=0 308 W
+[batch] r0 gemma4_12b t11 bn: 58.2 J/task GPU, 14.1 J/task CPU, 0.201 s/task, n=150 err=0 290 W
+[batch] r0 gemma4_12b t1 bn: 226.4 J/task GPU, 45.4 J/task CPU, 0.718 s/task, n=60 err=0 315 W
+[batch] r0 gemma4_12b t12 bn2en: 137.9 J/task GPU, 28.6 J/task CPU, 0.432 s/task, n=80 err=0 319 W
+[batch] r0 gemma4_12b t1 en: 214.9 J/task GPU, 44.6 J/task CPU, 0.685 s/task, n=60 err=0 314 W
+[batch] r0 gemma4_12b t9 bn: 70.2 J/task GPU, 15.7 J/task CPU, 0.227 s/task, n=150 err=0 309 W
+[batch] r0 gemma4_12b t1 bn_latn: 255.0 J/task GPU, 51.2 J/task CPU, 0.817 s/task, n=48 err=0 312 W
+[batch] r0 gemma4_12b t10 bl: 56.5 J/task GPU, 12.7 J/task CPU, 0.185 s/task, n=180 err=0 305 W
+[batch] r0 gemma4_12b t9 bl: 66.4 J/task GPU, 14.5 J/task CPU, 0.210 s/task, n=150 err=0 316 W
+[batch] r0 gemma4_12b t13 bn: 57.4 J/task GPU, 13.5 J/task CPU, 0.191 s/task, n=180 err=0 300 W
+[batch] r0 gemma4_12b t4b bn: 296.9 J/task GPU, 58.7 J/task CPU, 0.916 s/task, n=60 err=0 324 W
+[batch] r0 gemma4_12b t8 bn: 220.1 J/task GPU, 55.6 J/task CPU, 0.863 s/task, n=45 err=2 255 W
+[batch] r0 gemma4_12b t3 en: 373.7 J/task GPU, 76.0 J/task CPU, 1.195 s/task, n=48 err=0 313 W
+[batch] r0 gemma4_12b t6b bn: 261.3 J/task GPU, 66.8 J/task CPU, 1.032 s/task, n=40 err=0 253 W
+[batch] r0 gemma4_12b t7 bn: 209.0 J/task GPU, 42.3 J/task CPU, 0.661 s/task, n=60 err=0 316 W
+[batch] r0 gemma4_12b t6b en: 254.8 J/task GPU, 63.6 J/task CPU, 1.005 s/task, n=40 err=0 254 W
+[batch] r0 gemma4_12b t3 bn: 374.9 J/task GPU, 76.1 J/task CPU, 1.208 s/task, n=48 err=0 310 W
+[batch] r0 gemma4_12b t5 en: 581.1 J/task GPU, 116.5 J/task CPU, 1.862 s/task, n=30 err=0 312 W
+[batch] r0 gemma4_12b t8 en: 164.8 J/task GPU, 44.8 J/task CPU, 0.681 s/task, n=45 err=0 242 W
+[idle] no_model qwen3p5_4b: GPU 29.7 W, CPU 41.7 W, 60 s
+[idle] model_loaded qwen3p5_4b: GPU 28.5 W, CPU 41.4 W, 60 s
+[batch] r1 qwen3p5_4b t2 en: 17.0 J/task GPU, 7.6 J/task CPU, 0.100 s/task, n=300 err=0 169 W
+[batch] r1 qwen3p5_4b t2 bn: 15.6 J/task GPU, 8.3 J/task CPU, 0.109 s/task, n=300 err=0 143 W
+[batch] r1 qwen3p5_4b t11 bn: 34.3 J/task GPU, 9.0 J/task CPU, 0.120 s/task, n=270 err=0 285 W
+[batch] r1 qwen3p5_4b t1 en: 114.9 J/task GPU, 25.0 J/task CPU, 0.367 s/task, n=90 err=0 313 W
+[batch] r1 qwen3p5_4b t13 bn: 33.0 J/task GPU, 8.8 J/task CPU, 0.116 s/task, n=270 err=0 285 W
+[batch] r1 qwen3p5_4b t12 en2bn: 174.7 J/task GPU, 35.6 J/task CPU, 0.542 s/task, n=60 err=0 322 W
+[batch] r1 qwen3p5_4b t10 bl: 33.6 J/task GPU, 8.3 J/task CPU, 0.111 s/task, n=270 err=0 302 W
+[batch] r1 qwen3p5_4b t1 bn_latn: 152.0 J/task GPU, 31.6 J/task CPU, 0.484 s/task, n=64 err=0 314 W
+[batch] r1 qwen3p5_4b t9 bl: 36.5 J/task GPU, 8.9 J/task CPU, 0.119 s/task, n=275 err=0 307 W
+[batch] r1 qwen3p5_4b t12 bn2en: 86.1 J/task GPU, 19.3 J/task CPU, 0.285 s/task, n=120 err=0 302 W
+[batch] r1 qwen3p5_4b t9 bn: 38.5 J/task GPU, 9.0 J/task CPU, 0.125 s/task, n=250 err=0 308 W
+[batch] r1 qwen3p5_4b t10 bn: 35.1 J/task GPU, 9.1 J/task CPU, 0.118 s/task, n=270 err=0 297 W
+[batch] r1 qwen3p5_4b t9 en: 35.7 J/task GPU, 8.7 J/task CPU, 0.116 s/task, n=275 err=0 307 W
+[batch] r1 qwen3p5_4b t1 bn: 183.8 J/task GPU, 37.8 J/task CPU, 0.583 s/task, n=60 err=0 315 W
+[batch] r1 qwen3p5_4b t5 en: 529.6 J/task GPU, 101.5 J/task CPU, 1.648 s/task, n=30 err=0 321 W
+[batch] r1 qwen3p5_4b t3 bn: 399.8 J/task GPU, 80.0 J/task CPU, 1.267 s/task, n=24 err=0 316 W
+[batch] r1 qwen3p5_4b t8 en: 72.8 J/task GPU, 21.6 J/task CPU, 0.334 s/task, n=90 err=0 218 W
+[batch] r1 qwen3p5_4b t3 en: 219.4 J/task GPU, 44.4 J/task CPU, 0.676 s/task, n=48 err=0 325 W
+[batch] r1 qwen3p5_4b t7 bn: 94.7 J/task GPU, 20.5 J/task CPU, 0.319 s/task, n=120 err=0 297 W
+[batch] r1 qwen3p5_4b t6b en: 150.1 J/task GPU, 37.9 J/task CPU, 0.592 s/task, n=60 err=0 253 W
+[batch] r1 qwen3p5_4b t8 bn: 75.1 J/task GPU, 20.7 J/task CPU, 0.316 s/task, n=105 err=0 237 W
+[batch] r1 qwen3p5_4b t4b bn: 261.9 J/task GPU, 52.3 J/task CPU, 0.803 s/task, n=60 err=0 326 W
+[batch] r1 qwen3p5_4b t6b bn: 231.2 J/task GPU, 52.9 J/task CPU, 0.823 s/task, n=40 err=0 281 W
+[idle] no_model lfm3_vl_2b: GPU 30.1 W, CPU 41.4 W, 60 s
+[idle] model_loaded lfm3_vl_2b: GPU 28.7 W, CPU 41.3 W, 60 s
+[batch] r1 lfm3_vl_2b t2 en: 193.4 J/task GPU, 39.3 J/task CPU, 0.591 s/task, n=60 err=0 327 W
+[batch] r1 lfm3_vl_2b t2 bn: 205.1 J/task GPU, 41.5 J/task CPU, 0.610 s/task, n=60 err=0 336 W
+[batch] r1 lfm3_vl_2b t1 en: 58.6 J/task GPU, 13.8 J/task CPU, 0.196 s/task, n=180 err=0 298 W
+[batch] r1 lfm3_vl_2b t1 bn: 66.6 J/task GPU, 15.3 J/task CPU, 0.223 s/task, n=150 err=0 299 W

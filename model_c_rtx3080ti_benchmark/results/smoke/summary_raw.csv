@@ -1,0 +1,15 @@
+layer,phase,model,status,rows
+L2,measure,lfm3_1p7b,ok,1
+L2,measure,qwen3p5_4b,ok,1
+L2,warmup,lfm3_1p7b,ok,1
+L2,warmup,qwen3p5_4b,ok,1
+L3,measure,gemma4_e4b,ok,54
+L3,measure,glm_ocr,ok,4
+L3,measure,lfm3_1p7b,ok,50
+L3,measure,lfm3_vl_2b,ok,36
+L3,measure,qwen3p5_4b,ok,78
+L3,warmup,gemma4_e4b,ok,5
+L3,warmup,glm_ocr,ok,1
+L3,warmup,lfm3_1p7b,ok,7
+L3,warmup,lfm3_vl_2b,ok,4
+L3,warmup,qwen3p5_4b,ok,29

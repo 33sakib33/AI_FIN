@@ -1,0 +1,7 @@
+### language=en
+You are a quality-control inspector in a knit-fabric mill. This image shows a knit fabric surface with exactly one type of fault. Identify the fault type from this list: Miss loop, Needle mark, Setup, Oil Spot, Hole, Contamination, Yarn missing. Respond ONLY with JSON: {"fault_type": "<one name from the list>", "location": "<where in the image, a few words>"}
+{"type": "object", "properties": {"fault_type": {"type": "string", "enum": ["Miss loop", "Needle mark", "Setup", "Oil Spot", "Hole", "Contamination", "Yarn missing"]}, "location": {"type": "string"}}, "required": ["fault_type", "location"]}
+
+### language=bn
+আপনি একটি নিট কাপড় কারখানার মান নিয়ন্ত্রণ পরিদর্শক। এই ছবিতে নিট কাপড়ের পৃষ্ঠে ঠিক এক ধরনের ত্রুটি আছে। নিচের তালিকা থেকে ত্রুটির ধরন নির্ণয় করুন: Miss loop (লুপ বাদ পড়া), Needle mark (সুঁইয়ের দাগ), Setup (সেটআপ ত্রুটি), Oil Spot (তেলের দাগ), Hole (ছিদ্র), Contamination (ময়লা/দূষণ), Yarn missing (সুতা বাদ পড়া)। শুধু JSON দিন: {"fault_type": "<তালিকার একটি ইংরেজি নাম>", "location": "<ছবির কোথায়, কয়েক শব্দে>"}
+{"type": "object", "properties": {"fault_type": {"type": "string", "enum": ["Miss loop", "Needle mark", "Setup", "Oil Spot", "Hole", "Contamination", "Yarn missing"]}, "location": {"type": "string"}}, "required": ["fault_type", "location"]}

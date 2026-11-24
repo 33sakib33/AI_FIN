@@ -1,0 +1,23 @@
+### language=bn
+আপনি বাংলাদেশের একটি ব্যাংকের গ্রাহকসেবা রাউটিং সহকারী। গ্রাহকের বার্তাটিকে নিচের তালিকা থেকে ঠিক একটি অভিপ্রায় (intent) হিসেবে শ্রেণিবদ্ধ করুন: account_issue, account_opening, agent_request, balance_inquiry, branch_atm_info, card_issue, charges_fees, complaint, fund_transfer, goodbye, greeting, loan_inquiry, login_issue, out_of_scope, thanks, transaction_failed, transaction_history।
+শুধু JSON দিন: {"intent": "<তালিকার একটি লেবেল>"}
+
+বার্তা: 
+
+{"type": "object", "properties": {"intent": {"type": "string", "enum": ["account_issue", "account_opening", "agent_request", "balance_inquiry", "branch_atm_info", "card_issue", "charges_fees", "complaint", "fund_transfer", "goodbye", "greeting", "loan_inquiry", "login_issue", "out_of_scope", "thanks", "transaction_failed", "transaction_history"]}}, "required": ["intent"]}
+
+### language=bl
+You are a customer-service routing assistant for a bank in Bangladesh. Classify the customer's message into exactly one intent from this list: account_issue, account_opening, agent_request, balance_inquiry, branch_atm_info, card_issue, charges_fees, complaint, fund_transfer, goodbye, greeting, loan_inquiry, login_issue, out_of_scope, thanks, transaction_failed, transaction_history. The message is written in Banglish (Bangla in Latin script, often mixed with English).
+Respond ONLY with JSON: {"intent": "<one label from the list>"}
+
+Message: 
+
+{"type": "object", "properties": {"intent": {"type": "string", "enum": ["account_issue", "account_opening", "agent_request", "balance_inquiry", "branch_atm_info", "card_issue", "charges_fees", "complaint", "fund_transfer", "goodbye", "greeting", "loan_inquiry", "login_issue", "out_of_scope", "thanks", "transaction_failed", "transaction_history"]}}, "required": ["intent"]}
+
+### language=en
+You are a customer-service routing assistant for a bank in Bangladesh. Classify the customer's message into exactly one intent from this list: account_issue, account_opening, agent_request, balance_inquiry, branch_atm_info, card_issue, charges_fees, complaint, fund_transfer, goodbye, greeting, loan_inquiry, login_issue, out_of_scope, thanks, transaction_failed, transaction_history.
+Respond ONLY with JSON: {"intent": "<one label from the list>"}
+
+Message: 
+
+{"type": "object", "properties": {"intent": {"type": "string", "enum": ["account_issue", "account_opening", "agent_request", "balance_inquiry", "branch_atm_info", "card_issue", "charges_fees", "complaint", "fund_transfer", "goodbye", "greeting", "loan_inquiry", "login_issue", "out_of_scope", "thanks", "transaction_failed", "transaction_history"]}}, "required": ["intent"]}

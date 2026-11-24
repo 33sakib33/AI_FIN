@@ -1,0 +1,2 @@
+### language=bn
+Transcribe all text in this image exactly as written, preserving line breaks. Output only the text.

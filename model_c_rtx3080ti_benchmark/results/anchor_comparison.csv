@@ -1,0 +1,17 @@
+source,model,think,language,score,ci_lo,ci_hi,n
+local (this harness),gemma4_12b,False,bn,0.55,0.4166666666666667,0.6833333333333333,60
+local (this harness),gemma4_12b,False,en,0.7666666666666667,0.6666666666666666,0.8666666666666667,60
+local (this harness),gemma4_e4b,False,bn,0.5833333333333334,0.4666666666666667,0.7166666666666667,60
+local (this harness),gemma4_e4b,False,en,0.75,0.6333333333333333,0.85,60
+local (this harness),lfm3_1p7b,False,bn,0.21666666666666667,0.11666666666666667,0.31666666666666665,60
+local (this harness),lfm3_1p7b,True,bn,0.5,0.25,0.75,12
+local (this harness),lfm3_1p7b,False,en,0.36666666666666664,0.25,0.48333333333333334,60
+local (this harness),lfm3_1p7b,True,en,0.75,0.5,1.0,12
+local (this harness),lfm3_vl_2b,False,bn,0.15,0.06666666666666667,0.23333333333333334,60
+local (this harness),lfm3_vl_2b,False,en,0.5333333333333333,0.4,0.6504166666666644,60
+local (this harness),qwen3p5_4b,False,bn,0.5,0.38333333333333336,0.6166666666666667,60
+local (this harness),qwen3p5_4b,True,bn,0.6666666666666666,0.4166666666666667,0.9166666666666666,12
+local (this harness),qwen3p5_4b,False,en,0.6833333333333333,0.5666666666666667,0.8,60
+local (this harness),qwen3p5_4b,True,en,0.8333333333333334,0.5833333333333334,1.0,12
+local (this harness),qwen3p5_9b,False,bn,0.5666666666666667,0.43333333333333335,0.7,60
+local (this harness),qwen3p5_9b,False,en,0.8,0.6833333333333333,0.9,60

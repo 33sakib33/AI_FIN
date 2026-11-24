@@ -1,0 +1,2 @@
+### language=bn
+This image shows one line of handwritten Bangla text. Transcribe it exactly as written, in Bengali script. Output only the text.

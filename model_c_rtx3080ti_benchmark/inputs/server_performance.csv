@@ -1,0 +1,9 @@
+# Measured performance of option A2 (rented cloud GPU) and option B (owned/colocated server) configurations.
+# HEADER ONLY: no measurement exists yet, so A2/B capacity and B energy are NA (traced). Never fill from vendor marketing figures.
+# One row per hardware x model x task x language. option: A2 | B.
+#   hardware_id: A2 -> "<provider>/<sku>" exactly as in gpu_rental_prices.csv; B -> profile id in hardware_profiles.yaml.
+# Units: seconds_per_task = effective wall seconds per task = 1 / throughput (tasks/s) at the stated concurrency (s/task);
+#   energy_wh_per_task = wall-plug Wh per task (B only; A2 energy is inside the rental price);
+#   pass_rate = share of tasks passed (0-1). Blank pass_rate -> the Model C L3 pass rate is reused when the same model key
+#   was measured there (DERIVED; quantisation may differ). subgroup blank = all.
+option,hardware_id,model,task,subgroup,language,concurrency,seconds_per_task,energy_wh_per_task,pass_rate,status,source,access_date,note
